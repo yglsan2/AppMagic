@@ -133,6 +133,8 @@ const Map<String, String> catalogLv = {
   'settings_haptic': 'Vibrācija',
   'settings_no_end_turn': 'Bez gājiena beigām',
   'settings_no_end_turn_subtitle': 'Poga pazūd. Dzīvības zaudēšana izceļ tā spēlētāja paneli.',
+  'settings_keep_awake': 'Ekrāns vienmēr ieslēgts',
+  'settings_keep_awake_subtitle': 'Spēles laikā ekrāns neaizmidzas. Ja tālrunis miega aizturi zaudē, to ieslēdz atkārtoti.',
   'settings_reset_mana': 'Notīrīt manu gājiena beigās',
   'settings_reset_storm': 'Nullēt vētru gājiena beigās',
   'settings_timer': 'Taimeris',

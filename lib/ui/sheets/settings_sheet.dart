@@ -284,6 +284,13 @@ class _SettingsSheetState extends State<SettingsSheet> {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
+          title: Text(context.t('settings_keep_awake')),
+          subtitle: Text(context.t('settings_keep_awake_subtitle')),
+          value: _settings.keepAwake,
+          onChanged: (value) => _update(_settings.copyWith(keepAwake: value)),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_beginner_tips')),
           subtitle: const Text(
             'Éteintes, la table reste nette. Allumées, un maintien ou le i '

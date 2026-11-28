@@ -235,6 +235,13 @@ add(
     "The button is hidden. Losing life highlights that player’s panel.",
     "Poga pazūd. Dzīvības zaudēšana izceļ tā spēlētāja paneli.",
 )
+add("settings_keep_awake", "Écran toujours allumé", "Keep screen on", "Ekrāns vienmēr ieslēgts")
+add(
+    "settings_keep_awake_subtitle",
+    "Pendant la partie, l’écran ne s’éteint pas. Le réglage est réappliqué automatiquement si le téléphone perd le verrouillage.",
+    "During a game the screen stays on. Re-applied automatically if the phone drops the wake lock.",
+    "Spēles laikā ekrāns neaizmidzas. Ja tālrunis miega aizturi zaudē, to ieslēdz atkārtoti.",
+)
 add("settings_all_sounds", "Tous les sons", "All sounds", "Visas skaņas")
 add("settings_effect_sounds", "Bruitages", "Sound effects", "Efekti")
 add(

@@ -133,6 +133,8 @@ const Map<String, String> catalogFr = {
   'settings_haptic': 'Vibrations',
   'settings_no_end_turn': 'Sans fin de tour',
   'settings_no_end_turn_subtitle': 'Le bouton disparaît. Un retrait de points met en évidence le compte de celui qui les perd.',
+  'settings_keep_awake': 'Écran toujours allumé',
+  'settings_keep_awake_subtitle': 'Pendant la partie, l’écran ne s’éteint pas. Le réglage est réappliqué automatiquement si le téléphone perd le verrouillage.',
   'settings_reset_mana': 'Vider le mana en fin de tour',
   'settings_reset_storm': 'Remettre la tempête à zéro en fin de tour',
   'settings_timer': 'Chronomètre',

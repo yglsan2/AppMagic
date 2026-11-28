@@ -1618,6 +1618,7 @@ class AppSettings {
     this.sounds = true,
     this.effectSounds = true,
     this.touchSounds = true,
+    this.keepAwake = true,
     this.lang = AppLang.fr,
   });
 
@@ -1654,6 +1655,7 @@ class AppSettings {
     sounds: true,
     effectSounds: true,
     touchSounds: true,
+    keepAwake: true,
     lang: AppLang.fr,
   );
 
@@ -1718,6 +1720,8 @@ class AppSettings {
 
   /// Clics des touches et frottement des glissements.
   final bool touchSounds;
+  /// Écran toujours allumé pendant la partie (wakelock).
+  final bool keepAwake;
   final AppLang lang;
   final String epitaphPoison;
   final String epitaphCommander;
@@ -1793,6 +1797,7 @@ class AppSettings {
     bool? sounds,
     bool? effectSounds,
     bool? touchSounds,
+    bool? keepAwake,
     AppLang? lang,
   }) {
     return AppSettings(
@@ -1831,6 +1836,7 @@ class AppSettings {
       sounds: sounds ?? this.sounds,
       effectSounds: effectSounds ?? this.effectSounds,
       touchSounds: touchSounds ?? this.touchSounds,
+      keepAwake: keepAwake ?? this.keepAwake,
       lang: lang ?? this.lang,
     );
   }
@@ -1869,6 +1875,7 @@ class AppSettings {
     'sounds': sounds,
     'effectSounds': effectSounds,
     'touchSounds': touchSounds,
+    'keepAwake': keepAwake,
     'lang': lang.code,
     'namedPanes': {
       for (final entry in namedPanes.entries) entry.key: entry.value.name,
@@ -1930,6 +1937,7 @@ class AppSettings {
       sounds: json['sounds'] as bool? ?? true,
       effectSounds: json['effectSounds'] as bool? ?? (json['sounds'] as bool? ?? true),
       touchSounds: json['touchSounds'] as bool? ?? (json['sounds'] as bool? ?? true),
+      keepAwake: json['keepAwake'] as bool? ?? true,
       lang: AppLang.fromCode(json['lang'] as String?),
     );
   }

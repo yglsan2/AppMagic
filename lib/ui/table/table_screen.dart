@@ -142,7 +142,8 @@ class _CombatCrownAsk extends StatelessWidget {
   }
 }
 
-class _TableScreenState extends State<TableScreen> {
+class _TableScreenState extends State<TableScreen>
+    with WidgetsBindingObserver {
   Timer? _toastTimer;
   String? _toast;
   int _seenFlash = 0;
@@ -158,15 +159,45 @@ class _TableScreenState extends State<TableScreen> {
   /// Siège affiché en mode Focus (indépendant du tour actif).
   String? _focusPlayerId;
 
+  Timer? _wakelockTimer;
+
+  /// (Ré)active le wakelock selon le réglage. Le heartbeat ci-dessous
+  /// et le lifecycle observer le rappellent : certains Android (doze,
+  /// économie d'énergie, retour au premier plan) perdent le wakelock.
+  void _syncWakelock() {
+    final on = widget.settings.keepAwake;
+    unawaited(
+      (on ? WakelockPlus.enable() : WakelockPlus.disable())
+          .catchError((_) {}),
+    );
+  }
+
+  Future<void> _reassertWakelock() async {
+    if (!widget.settings.keepAwake) return;
+    try {
+      if (!await WakelockPlus.enabled) await WakelockPlus.enable();
+    } catch (_) {}
+  }
+
   @override
   void initState() {
     super.initState();
-    unawaited(WakelockPlus.enable().catchError((_) {}));
+    WidgetsBinding.instance.addObserver(this);
+    _syncWakelock();
+    // Contournement : le wakelock peut être perdu (doze, batterie faible).
+    _wakelockTimer = Timer.periodic(const Duration(seconds: 20), (_) {
+      unawaited(_reassertWakelock());
+    });
     widget.controller.addListener(_onGame);
     widget.link?.addListener(_onLink);
     widget.link?.onSession = _onRemoteSession;
     _coachTurn = widget.controller.game.turnCount;
     _trackedDay = widget.controller.game.dayState;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _syncWakelock();
   }
 
   @override
@@ -187,6 +218,9 @@ class _TableScreenState extends State<TableScreen> {
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller.removeListener(_onGame);
       widget.controller.addListener(_onGame);
+    }
+    if (oldWidget.settings.keepAwake != widget.settings.keepAwake) {
+      _syncWakelock();
     }
     if (!widget.settings.beginnerTips) {
       _coachLines = const [];
@@ -455,12 +489,16 @@ class _TableScreenState extends State<TableScreen> {
       SystemChrome.setPreferredOrientations(DeviceOrientation.values);
     }
     _toastTimer?.cancel();
+    _wakelockTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     widget.controller.removeListener(_onGame);
     widget.link?.removeListener(_onLink);
     if (widget.link?.onSession == _onRemoteSession) {
       widget.link?.onSession = null;
     }
-    unawaited(WakelockPlus.disable().catchError((_) {}));
+    if (widget.settings.keepAwake) {
+      unawaited(WakelockPlus.disable().catchError((_) {}));
+    }
     super.dispose();
   }
 

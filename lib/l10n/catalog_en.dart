@@ -133,6 +133,8 @@ const Map<String, String> catalogEn = {
   'settings_haptic': 'Haptics',
   'settings_no_end_turn': 'No end turn',
   'settings_no_end_turn_subtitle': 'The button is hidden. Losing life highlights that player’s panel.',
+  'settings_keep_awake': 'Keep screen on',
+  'settings_keep_awake_subtitle': 'During a game the screen stays on. Re-applied automatically if the phone drops the wake lock.',
   'settings_reset_mana': 'Clear mana at end of turn',
   'settings_reset_storm': 'Reset storm at end of turn',
   'settings_timer': 'Timer',

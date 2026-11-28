@@ -1,6 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/models.dart';
+import 'package:mtg_table/theme/app_theme.dart';
+import 'package:mtg_table/ui/sheets/settings_sheet.dart';
 
 GameController pod({int players = 4, int life = 40}) {
   return GameController(
@@ -128,6 +131,51 @@ void main() {
     c2.addCommanderDamage(defenderId: x.id, commanderId: y.commanders.first.id, delta: 20);
     c2.addCommanderDamage(defenderId: x.id, commanderId: z.commanders.first.id, delta: 20);
     expect(c2.game.isDefeated(c2.playerById(x.id)), isFalse);
+  });
+
+  test('keepAwake persiste en JSON et vaut true par défaut', () {
+    final off = AppSettings.defaults.copyWith(keepAwake: false);
+    expect(AppSettings.fromJson(off.toJson()).keepAwake, isFalse);
+    expect(AppSettings.fromJson(const {}).keepAwake, isTrue);
+    expect(AppSettings.defaults.keepAwake, isTrue);
+  });
+
+  testWidgets('le réglage écran toujours allumé est dans les réglages', (
+    tester,
+  ) async {
+    var current = AppSettings.defaults;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(),
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, setState) => SettingsSheet(
+              settings: current,
+              onChanged: (next) => setState(() => current = next),
+              cast: CastTone.standard,
+              onCast: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.scrollUntilVisible(
+      find.text('Écran toujours allumé'),
+      120,
+      scrollable: find.byType(Scrollable),
+    );
+    await tester.pump();
+    expect(find.text('Écran toujours allumé'), findsOneWidget);
+    final tile = find.ancestor(
+      of: find.text('Écran toujours allumé'),
+      matching: find.byType(SwitchListTile),
+    );
+    expect(tester.widget<SwitchListTile>(tile).value, isTrue);
+    await tester.tap(tile);
+    await tester.pump();
+    expect(tester.widget<SwitchListTile>(tile).value, isFalse);
+    expect(current.keepAwake, isFalse);
   });
 
   test('seatVersion ne bump que le siège touché', () {
