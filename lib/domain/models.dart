@@ -1632,11 +1632,13 @@ class AppSettings {
 
   ScorePane paneNamed(String name) {
     final key = playerNameKey(name);
-    if (key.isEmpty) return scorePane;
-    for (final entry in namedPanes.entries) {
-      if (playerNameKey(entry.key) == key) return entry.value;
+    if (key.isNotEmpty) {
+      for (final entry in namedPanes.entries) {
+        if (playerNameKey(entry.key) == key) return entry.value;
+      }
     }
-    return scorePane;
+    // Sans choix explicite dans les réglages, la table montre « Mes PV ».
+    return scorePaneChosen ? scorePane : ScorePane.own;
   }
 
   AppSettings savingPane(String name, ScorePane pane) {

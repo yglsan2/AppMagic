@@ -227,7 +227,6 @@ class _TableScreenState extends State<TableScreen> {
     if (_layout != _BoardLayout.auto) return _layout;
     // Comme Lotus : dès 5 joueurs, places autour de l’écran (poker),
     // pas des bandes empilées illisibles.
-    if (players >= 5) return _BoardLayout.phone;
     return _BoardLayout.phone;
   }
 

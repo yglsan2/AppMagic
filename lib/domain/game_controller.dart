@@ -452,7 +452,16 @@ class GameController extends ChangeNotifier {
   List<int> lifeSeries(String playerId) {
     final series = <int>[];
     for (final trail in undoStack) {
-      series.add(Game.fromJson(trail.before).playerById(playerId).life);
+      final raw = trail.before;
+      final players = raw['players'];
+      if (players is List) {
+        for (final p in players) {
+          if (p is Map && p['id'] == playerId) {
+            series.add(asInt(p['life']));
+            break;
+          }
+        }
+      }
     }
     series.add(game.playerById(playerId).life);
     return series;
@@ -1463,16 +1472,9 @@ class GameController extends ChangeNotifier {
 
   void toggleBlessing(String playerId) {
     final player = playerById(playerId);
-    if (player.blessing) {
-      flash('${player.name} garde la bénédiction pour la partie');
-      return;
-    }
-    _commit(
-      player.blessing
-          ? '${player.name} perd la bénédiction'
-          : '${player.name} a la bénédiction',
-      () => player.blessing = !player.blessing,
-    );
+    // La bénédiction ne se retire pas une fois acquise (CR 702.153).
+    if (player.blessing) return;
+    _commit('${player.name} a la bénédiction', () => player.blessing = true);
   }
 
   void toggleMonarch(String playerId) {
@@ -1846,6 +1848,12 @@ class GameController extends ChangeNotifier {
       player.speed = 0;
       player.treasure = 0;
       player.storm = 0;
+      player.clue = 0;
+      player.food = 0;
+      player.blood = 0;
+      player.trail = 0;
+      player.gold = 0;
+      player.powerstone = 0;
       player.signatureCasts = 0;
       player.blessing = false;
       player.ring = 0;

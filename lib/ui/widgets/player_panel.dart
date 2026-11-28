@@ -85,7 +85,8 @@ class SeatPanes extends InheritedWidget {
   final void Function(String playerId) onSave;
 
   static ScorePane paneOf(BuildContext context, String playerId) {
-    return ScorePane.own;
+    final panes = context.dependOnInheritedWidgetOfExactType<SeatPanes>();
+    return panes?.byId[playerId] ?? ScorePane.own;
   }
 
   static SeatPanes? maybeOf(BuildContext context) =>
