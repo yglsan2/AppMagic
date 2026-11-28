@@ -360,6 +360,13 @@ class Commander {
 
   int get tax => casts * 2;
 
+  Commander clone() => Commander(
+    id: id,
+    name: name,
+    casts: casts,
+    artUrl: artUrl,
+  );
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
@@ -383,6 +390,8 @@ class NamedCounter {
   final String id;
   String name;
   int value;
+
+  NamedCounter clone() => NamedCounter(id: id, name: name, value: value);
 
   Map<String, dynamic> toJson() => {'id': id, 'name': name, 'value': value};
 
@@ -571,6 +580,50 @@ class Player {
         signatureCasts = value;
     }
   }
+
+  /// Copie profonde rapide : évite le passage par JSON pour l'undo.
+  Player clone() => Player(
+    id: id,
+    name: name,
+    color: color,
+    inks: List<String>.from(inks),
+    cast: cast,
+    life: life,
+    mana: Map<String, int>.from(mana),
+    commanders: [for (final c in commanders) c.clone()],
+    damageTaken: Map<String, int>.from(damageTaken),
+    lifeDrainedByCommander: Map<String, int>.from(lifeDrainedByCommander),
+    custom: [for (final c in custom) c.clone()],
+    poison: poison,
+    energy: energy,
+    experience: experience,
+    rad: rad,
+    speed: speed,
+    treasure: treasure,
+    storm: storm,
+    clue: clue,
+    food: food,
+    blood: blood,
+    trail: trail,
+    gold: gold,
+    powerstone: powerstone,
+    signatureCasts: signatureCasts,
+    signatureName: signatureName,
+    blessing: blessing,
+    ring: ring,
+    dungeonId: dungeonId,
+    roomId: roomId,
+    speedGainTurn: speedGainTurn,
+    bountyIndex: bountyIndex,
+    conceded: conceded,
+    treacheryRole: treacheryRole,
+    treacheryRevealed: treacheryRevealed,
+    deckBracket: deckBracket,
+    handicapLifeDelta: handicapLifeDelta,
+    panelArtUrl: panelArtUrl,
+    clockBankMs: clockBankMs,
+    timeSpentMs: timeSpentMs,
+  );
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -1044,6 +1097,47 @@ class Game {
   BountyCard get currentBounty => bountyAtLevel(bountyLevel);
 
   bool get tracksCommanders => trackCommanderDamage || trackCommanderTax;
+
+  /// Copie profonde rapide : évite le passage par JSON pour l'undo.
+  Game clone() => Game(
+    format: format,
+    startingLife: startingLife,
+    commanderThreshold: commanderThreshold,
+    poisonThreshold: poisonThreshold,
+    trackCommanderDamage: trackCommanderDamage,
+    trackCommanderTax: trackCommanderTax,
+    sharedLife: sharedLife,
+    linkDamageToLife: linkDamageToLife,
+    resetManaOnTurn: resetManaOnTurn,
+    resetStormOnTurn: resetStormOnTurn,
+    turnAlertSeconds: turnAlertSeconds,
+    players: [for (final p in players) p.clone()],
+    planes: List<String>.from(planes),
+    schemes: List<String>.from(schemes),
+    activeIndex: activeIndex,
+    roundNumber: roundNumber,
+    turnCount: turnCount,
+    monarchId: monarchId,
+    initiativeId: initiativeId,
+    dayState: dayState,
+    planechase: planechase,
+    planeIndex: planeIndex,
+    planarRolls: planarRolls,
+    archenemy: archenemy,
+    archenemyId: archenemyId,
+    schemeIndex: schemeIndex,
+    schemeNumber: schemeNumber,
+    bounty: bounty,
+    bountyLevel: bountyLevel,
+    seatShift: seatShift,
+    phonePanels: phonePanels,
+    handicapsEnabled: handicapsEnabled,
+    timerMode: timerMode,
+    timersEnabled: timersEnabled,
+    tournament: tournament,
+    chessBankSeconds: chessBankSeconds,
+    chessBonusSeconds: chessBonusSeconds,
+  );
 
   Map<String, dynamic> toJson() => {
     'format': format.name,

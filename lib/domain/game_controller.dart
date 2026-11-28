@@ -11,18 +11,16 @@ class Trail {
   Trail(this.label, this.before);
 
   final String label;
-  final Map<String, dynamic> before;
+  final Game before;
 
-  Map<String, dynamic> toJson() => {'label': label, 'before': before};
+  Map<String, dynamic> toJson() => {'label': label, 'before': before.toJson()};
 
   factory Trail.fromJson(Map<String, dynamic> json) {
     final raw = json['before'];
-    return Trail(
-      json['label'] as String? ?? '',
-      raw is Map<String, dynamic>
-          ? raw
-          : Map<String, dynamic>.from(raw as Map? ?? {}),
-    );
+    final game = raw is Map<String, dynamic>
+        ? Game.fromJson(raw)
+        : Game.fromJson(Map<String, dynamic>.from(raw as Map? ?? {}));
+    return Trail(json['label'] as String? ?? '', game);
   }
 }
 
@@ -162,7 +160,7 @@ class GameController extends ChangeNotifier {
       ..stop()
       ..reset();
     clockPaused = true;
-    notifyListeners();
+    _notify();
   }
 
   void resumeClock() {
@@ -170,7 +168,7 @@ class GameController extends ChangeNotifier {
     clockPaused = false;
     _turnWatch.start();
     _matchWatch.start();
-    notifyListeners();
+    _notify();
   }
 
   void _pushLifeChange(LifeChange change) {
@@ -373,17 +371,55 @@ class GameController extends ChangeNotifier {
     flashText = text;
     flashId++;
     lastLabel = text;
-    notifyListeners();
+    _notify();
   }
 
-  void _commit(String label, void Function() change) {
-    final before = game.toJson();
+  void _commit(String label, void Function() change, {String? seat}) {
+    // Snapshot par copie structurelle : bien moins cher qu'un toJson à chaque tap.
+    final before = game.clone();
     change();
     undoStack.add(Trail(label, before));
     if (undoStack.length > 80) undoStack.removeAt(0);
     redoStack.clear();
     lastLabel = label;
     _rememberFallen();
+    _notify(seat: seat);
+  }
+
+  void _commitSeat(String playerId, String label, void Function() change) =>
+      _commit(label, change, seat: playerId);
+
+  /// Compteur de version par siège : un panneau n'est rebuilt que si SON siège a changé.
+  final Map<String, ValueNotifier<int>> _seatVersions = {};
+  Set<String> _touchedSeats = const {};
+
+  ValueNotifier<int> seatVersion(String playerId) =>
+      _seatVersions.putIfAbsent(playerId, () => ValueNotifier<int>(0));
+
+  /// Sièges touchés par la dernière notification (vide = changement global).
+  Set<String> get lastTouchedSeats => _touchedSeats;
+
+  void _bumpSeat(String playerId) {
+    final notifier = _seatVersions[playerId];
+    if (notifier != null) notifier.value++;
+  }
+
+  void _notify({String? seat}) {
+    // Un changement qui déborde du siège (défaite, couronne, combat) reste global.
+    final global =
+        seat == null ||
+        lastFallenId != null ||
+        crownChange != null ||
+        combatAsk != null;
+    if (global) {
+      _touchedSeats = const {};
+      for (final id in _seatVersions.keys) {
+        _seatVersions[id]!.value++;
+      }
+    } else {
+      _touchedSeats = {seat};
+      _bumpSeat(seat);
+    }
     notifyListeners();
     onChanged?.call();
   }
@@ -407,8 +443,9 @@ class GameController extends ChangeNotifier {
       if (undoStack.isEmpty) break;
       final trail = undoStack.removeLast();
       final lives = {for (final player in game.players) player.id: player.life};
-      redoStack.add(Trail(trail.label, game.toJson()));
-      game = Game.fromJson(trail.before);
+      redoStack.add(Trail(trail.label, game.clone()));
+      // On restaure un clone : le snapshot du trail ne doit pas être muté.
+      game = trail.before.clone();
       for (final player in game.players) {
         if (lives[player.id] != player.life) {
           _markLife(player.id, retracted: true);
@@ -424,16 +461,15 @@ class GameController extends ChangeNotifier {
     crownChange = null;
     combatAsk = null;
     turnStarted = DateTime.now();
-    notifyListeners();
-    onChanged?.call();
+    _notify();
   }
 
   void redo() {
     if (redoStack.isEmpty) return;
     final trail = redoStack.removeLast();
     final lives = {for (final player in game.players) player.id: player.life};
-    undoStack.add(Trail(trail.label, game.toJson()));
-    game = Game.fromJson(trail.before);
+    undoStack.add(Trail(trail.label, game.clone()));
+    game = trail.before.clone();
     for (final player in game.players) {
       if (lives[player.id] != player.life) {
         _markLife(player.id, retracted: false);
@@ -445,21 +481,16 @@ class GameController extends ChangeNotifier {
     crownChange = null;
     combatAsk = null;
     turnStarted = DateTime.now();
-    notifyListeners();
-    onChanged?.call();
+    _notify();
   }
 
   List<int> lifeSeries(String playerId) {
     final series = <int>[];
     for (final trail in undoStack) {
-      final raw = trail.before;
-      final players = raw['players'];
-      if (players is List) {
-        for (final p in players) {
-          if (p is Map && p['id'] == playerId) {
-            series.add(asInt(p['life']));
-            break;
-          }
+      for (final p in trail.before.players) {
+        if (p.id == playerId) {
+          series.add(p.life);
+          break;
         }
       }
     }
@@ -609,7 +640,7 @@ class GameController extends ChangeNotifier {
       monarchId: defenderId,
       attackerId: attacker,
     );
-    notifyListeners();
+    _notify();
   }
 
   /// [attackerId] null : ce n’était pas une blessure de combat.
@@ -617,17 +648,17 @@ class GameController extends ChangeNotifier {
     final ask = combatAsk;
     combatAsk = null;
     if (ask == null) {
-      notifyListeners();
+      _notify();
       return;
     }
     final defender = ask.monarchId;
     if (game.indexOf(defender) < 0) {
-      notifyListeners();
+      _notify();
       return;
     }
     if (attackerId == null || attackerId == defender) {
       _combatDeclinedTurn = game.turnCount;
-      notifyListeners();
+      _notify();
       return;
     }
     final before = game.monarchId;
@@ -635,7 +666,7 @@ class GameController extends ChangeNotifier {
     final wasCrown = before == defender;
     final hadInitiative = initiativeBefore == defender;
     if (!wasCrown && !hadInitiative) {
-      notifyListeners();
+      _notify();
       return;
     }
     final name = playerById(attackerId).name;
@@ -661,7 +692,7 @@ class GameController extends ChangeNotifier {
     final label =
         '${_groupLabel(player)} $before → $next (${next > before ? '+' : ''}${next - before})';
     final source = dealtBy != null && dealtBy != player.id ? dealtBy : null;
-    _commit(label, () {
+    _commitSeat(playerId, label, () {
       _setLife(player, next);
       _rehomeCrown();
       _rehomeInitiative();
@@ -809,8 +840,7 @@ class GameController extends ChangeNotifier {
     journal.insert(0, event);
     if (journal.length > 120) journal.removeLast();
     lastLabel = event.label;
-    notifyListeners();
-    onChanged?.call();
+    _notify();
   }
 
   void _applyDeltaSilent(AppliedDelta delta) {
@@ -1098,7 +1128,7 @@ class GameController extends ChangeNotifier {
     final initiativeHeir = initiativeBefore == playerId
         ? _crownHeir(playerId)
         : null;
-    _commit('${player.name} quitte la table', () {
+    _commitSeat(playerId, '${player.name} quitte la table', () {
       final commanderIds = [for (final c in player.commanders) c.id];
       game.players.removeAt(index);
       for (final other in game.players) {
@@ -1247,7 +1277,7 @@ class GameController extends ChangeNotifier {
         ? 'Commandant ${player.commanders.length + 1}'
         : name.trim();
     final commander = Commander(id: newId('cmd'), name: label);
-    _commit('${player.name} : commandant $label', () {
+    _commitSeat(playerId, '${player.name} : commandant $label', () {
       player.commanders.add(commander);
     });
   }
@@ -1270,8 +1300,7 @@ class GameController extends ChangeNotifier {
     final found = findCommander(commanderId);
     if (found == null || found.commander.artUrl == artUrl) return;
     found.commander.artUrl = artUrl;
-    notifyListeners();
-    onChanged?.call();
+    _notify();
   }
 
   void dealTreacheryRoles() {
@@ -1306,7 +1335,7 @@ class GameController extends ChangeNotifier {
     if (player.treacheryRole == TreacheryRole.none || player.treacheryRevealed) {
       return;
     }
-    _commit(
+    _commitSeat(playerId, 
       '${player.name} révèle ${treacheryRoleLabel(player.treacheryRole)}',
       () => player.treacheryRevealed = true,
     );
@@ -1343,19 +1372,19 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed == player.name) return;
-    _commit('${player.name} devient $trimmed', () => player.name = trimmed);
+    _commitSeat(playerId, '${player.name} devient $trimmed', () => player.name = trimmed);
   }
 
   void setColor(String playerId, int color) {
     final player = playerById(playerId);
     if (player.color == color) return;
-    _commit('Couleur de ${player.name}', () => player.color = color);
+    _commitSeat(playerId, 'Couleur de ${player.name}', () => player.color = color);
   }
 
   void setCast(String playerId, CastTone cast) {
     final player = playerById(playerId);
     if (player.cast == cast) return;
-    _commit('Animations de ${player.name}', () => player.cast = cast);
+    _commitSeat(playerId, 'Animations de ${player.name}', () => player.cast = cast);
   }
 
   void setCastAll(CastTone cast) {
@@ -1378,7 +1407,7 @@ class GameController extends ChangeNotifier {
         next.every(player.inks.contains)) {
       return;
     }
-    _commit('Couleurs de ${player.name}', () => player.inks = next);
+    _commitSeat(playerId, 'Couleurs de ${player.name}', () => player.inks = next);
   }
 
   void bumpStat(String playerId, Stat stat, int delta) {
@@ -1398,7 +1427,7 @@ class GameController extends ChangeNotifier {
     if (next == current) return;
     final monarchBefore = game.monarchId;
     final initiativeBefore = game.initiativeId;
-    _commit('${player.name} · ${statLabel(stat)} $current → $next', () {
+    _commitSeat(playerId, '${player.name} · ${statLabel(stat)} $current → $next', () {
       player.writeStat(stat, next);
       if (stat == Stat.speed && next > current) {
         player.speedGainTurn = game.turnCount;
@@ -1420,7 +1449,7 @@ class GameController extends ChangeNotifier {
     final current = player.mana[color] ?? 0;
     final next = (current + delta).clamp(0, 99);
     if (next == current) return;
-    _commit('${player.name} · mana $color $current → $next', () {
+    _commitSeat(playerId, '${player.name} · mana $color $current → $next', () {
       player.mana[color] = next;
     });
   }
@@ -1430,7 +1459,7 @@ class GameController extends ChangeNotifier {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return;
     final counter = NamedCounter(id: newId('cnt'), name: trimmed);
-    _commit(
+    _commitSeat(playerId, 
       '${player.name} · suivi $trimmed',
       () => player.custom.add(counter),
     );
@@ -1446,7 +1475,7 @@ class GameController extends ChangeNotifier {
     final counter = player.custom[index];
     final next = (counter.value + delta).clamp(0, 99);
     if (next == counter.value) return;
-    _commit('${player.name} · ${counter.name} ${counter.value} → $next', () {
+    _commitSeat(playerId, '${player.name} · ${counter.name} ${counter.value} → $next', () {
       counter.value = next;
     });
   }
@@ -1458,7 +1487,7 @@ class GameController extends ChangeNotifier {
     );
     if (index < 0) return;
     final name = player.custom[index].name;
-    _commit('${player.name} retire $name', () {
+    _commitSeat(playerId, '${player.name} retire $name', () {
       player.custom.removeAt(index);
     });
   }
@@ -1467,37 +1496,37 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final next = value.clamp(0, 4);
     if (next == player.ring) return;
-    _commit('${player.name} · anneau $next', () => player.ring = next);
+    _commitSeat(playerId, '${player.name} · anneau $next', () => player.ring = next);
   }
 
   void toggleBlessing(String playerId) {
     final player = playerById(playerId);
     // La bénédiction ne se retire pas une fois acquise (CR 702.153).
     if (player.blessing) return;
-    _commit('${player.name} a la bénédiction', () => player.blessing = true);
+    _commitSeat(playerId, '${player.name} a la bénédiction', () => player.blessing = true);
   }
 
   void toggleMonarch(String playerId) {
     final player = playerById(playerId);
     final before = game.monarchId;
     if (before == playerId) {
-      _commit('Plus de monarque', () => game.monarchId = null);
+      _commitSeat(playerId, 'Plus de monarque', () => game.monarchId = null);
       crownChange = null;
       combatAsk = null;
       return;
     }
-    _commit('Monarque : ${player.name}', () => game.monarchId = playerId);
+    _commitSeat(playerId, 'Monarque : ${player.name}', () => game.monarchId = playerId);
     _noteCrown(before);
   }
 
   void toggleInitiative(String playerId) {
     final player = playerById(playerId);
     if (game.initiativeId == playerId) {
-      _commit("Plus d'initiative", () => game.initiativeId = null);
+      _commitSeat(playerId, "Plus d'initiative", () => game.initiativeId = null);
       flash("Plus d'initiative");
       return;
     }
-    _commit(
+    _commitSeat(playerId, 
       'Initiative : ${player.name}',
       () => game.initiativeId = playerId,
     );
@@ -1509,7 +1538,7 @@ class GameController extends ChangeNotifier {
     if (dungeon == null) return;
     final player = playerById(playerId);
     final room = dungeon.start;
-    _commit('${player.name} entre dans ${dungeon.name}', () {
+    _commitSeat(playerId, '${player.name} entre dans ${dungeon.name}', () {
       player.dungeonId = dungeon.id;
       player.roomId = room.id;
     });
@@ -1525,7 +1554,7 @@ class GameController extends ChangeNotifier {
     }
     final next = dungeon.room(exitId);
     if (next == null) return;
-    _commit('${player.name} · ${next.name}', () => player.roomId = next.id);
+    _commitSeat(playerId, '${player.name} · ${next.name}', () => player.roomId = next.id);
     flash(
       next.finished
           ? '${player.name} achève ${dungeon.name}'
@@ -1536,7 +1565,7 @@ class GameController extends ChangeNotifier {
   void leaveDungeon(String playerId) {
     final player = playerById(playerId);
     if (player.dungeonId == null) return;
-    _commit('${player.name} quitte le donjon', () {
+    _commitSeat(playerId, '${player.name} quitte le donjon', () {
       player.dungeonId = null;
       player.roomId = null;
     });
@@ -1557,7 +1586,7 @@ class GameController extends ChangeNotifier {
     if (player.conceded == value) return;
     final monarchBefore = game.monarchId;
     final initiativeBefore = game.initiativeId;
-    _commit(
+    _commitSeat(playerId, 
       value ? '${player.name} quitte la partie' : '${player.name} revient',
       () {
         player.conceded = value;
@@ -1673,7 +1702,7 @@ class GameController extends ChangeNotifier {
       6 * 3600 * 1000,
     );
     if (next == player.clockBankMs) return;
-    _commit('${player.name} · chronomètre', () => player.clockBankMs = next);
+    _commitSeat(playerId, '${player.name} · chronomètre', () => player.clockBankMs = next);
   }
 
   void _markVictim(String playerId) {
@@ -1788,7 +1817,7 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final index = player.bountyIndex < 0 ? game.bountyLevel : player.bountyIndex;
     final card = bountyAtLevel(index);
-    _commit('${player.name} réclame ${card.name}', () {
+    _commitSeat(playerId, '${player.name} réclame ${card.name}', () {
       player.bountyIndex = (index + 1) % officialBounties.length;
     });
     _pushLifeChange(
@@ -1810,14 +1839,14 @@ class GameController extends ChangeNotifier {
   void setPanelArt(String playerId, String? artUrl) {
     final player = playerById(playerId);
     if (player.panelArtUrl == artUrl) return;
-    _commit('${player.name} · fond', () => player.panelArtUrl = artUrl);
+    _commitSeat(playerId, '${player.name} · fond', () => player.panelArtUrl = artUrl);
   }
 
   void setSignatureName(String playerId, String name) {
     final player = playerById(playerId);
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed == player.signatureName) return;
-    _commit('${player.name} · sort $trimmed', () {
+    _commitSeat(playerId, '${player.name} · sort $trimmed', () {
       player.signatureName = trimmed;
     });
   }
@@ -2114,7 +2143,7 @@ class GameController extends ChangeNotifier {
         flashId++;
         lastLabel = story;
       }
-      notifyListeners();
+      _notify();
       onChanged?.call();
     } finally {
       applyingRemote = false;

@@ -20,10 +20,12 @@ Write-Host "JAVA_HOME=$env:JAVA_HOME"
 Write-Host "flutter pub get..."
 flutter pub get
 Write-Host "flutter build apk --release..."
-flutter build apk --release
-$apk = "build\app\outputs\flutter-apk\app-release.apk"
-if (Test-Path $apk) {
-  Write-Host "OK → $((Resolve-Path $apk).Path)"
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/app/outputs/symbols
+$apks = Get-ChildItem "build\app\outputs\flutter-apk\app-*-release.apk" -ErrorAction SilentlyContinue
+if ($apks) {
+  foreach ($apk in $apks) {
+    Write-Host ("OK → {0} ({1:N1} Mo)" -f (Resolve-Path $apk).Path, ($apk.Length / 1MB))
+  }
 } else {
   Write-Error "APK introuvable. Vérifiez: flutter doctor (Android toolchain)."
 }

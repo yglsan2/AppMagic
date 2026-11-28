@@ -124,6 +124,44 @@ Widget _fitSeat({
   );
 }
 
+/// Panneau qui ne se rebuild que quand SON siège change (voir
+/// [GameController.seatVersion]) : un tap chez un joueur ne rebuild pas
+/// les panneaux des autres.
+class SeatPanel extends StatelessWidget {
+  const SeatPanel({
+    super.key,
+    required this.controller,
+    required this.playerId,
+    required this.haptic,
+    this.lifeTargetId,
+    this.showTips = true,
+    this.band = false,
+    this.minimal = false,
+  });
+
+  final GameController controller;
+  final String playerId;
+  final bool haptic;
+  final String? lifeTargetId;
+  final bool showTips;
+  final bool band;
+  final bool minimal;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: controller.seatVersion(playerId),
+    builder: (context, _) => PlayerPanel(
+      controller: controller,
+      playerId: playerId,
+      haptic: haptic,
+      lifeTargetId: lifeTargetId,
+      showTips: showTips,
+      band: band,
+      minimal: minimal,
+    ),
+  );
+}
+
 class PlayerPanel extends StatelessWidget {
   const PlayerPanel({
     super.key,

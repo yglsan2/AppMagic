@@ -305,7 +305,9 @@ class _TableScreenState extends State<TableScreen> {
       return;
     }
     _coachPrivate(mine);
-    setState(() {});
+    // Changement ciblé à un siège : seuls les panneaux concernés se
+    // rebuild via SeatPanel/seatVersion, pas toute la table.
+    if (widget.controller.lastTouchedSeats.isEmpty) setState(() {});
   }
 
   void _showToast(String text, Duration duration) {
@@ -630,7 +632,9 @@ class _TableScreenState extends State<TableScreen> {
               children: [
                 Column(
                   children: [
-                    _Bar(
+                    ListenableBuilder(
+                      listenable: widget.controller,
+                      builder: (context, _) => _Bar(
                       controller: widget.controller,
                       canUndo: widget.controller.canUndo,
                       canRedo: widget.controller.canRedo,
@@ -777,6 +781,7 @@ class _TableScreenState extends State<TableScreen> {
                         ),
                       ),
                     ),
+                    ),
                     if (game.victoryBanner() != null)
                       _VictoryBanner(
                         text: FinaleScope.epitaphVictory(
@@ -792,7 +797,11 @@ class _TableScreenState extends State<TableScreen> {
                       ),
                     if (widget.settings.showLifeFeed &&
                         widget.controller.lifeLog.isNotEmpty)
-                      _LifeFeedStrip(controller: widget.controller),
+                      ListenableBuilder(
+                        listenable: widget.controller,
+                        builder: (context, _) =>
+                            _LifeFeedStrip(controller: widget.controller),
+                      ),
                     if (game.timersEnabled)
                       _TurnTimerBar(controller: widget.controller),
                     _TableExtras(
@@ -2614,7 +2623,7 @@ class _ListTable extends StatelessWidget {
   Widget _seat(String id) {
     return Padding(
       padding: const EdgeInsets.all(4),
-      child: PlayerPanel(
+      child: SeatPanel(
         controller: controller,
         playerId: id,
         haptic: haptic,
@@ -2656,7 +2665,7 @@ class _HorizontalBands extends StatelessWidget {
       quarterTurns: turns,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-        child: PlayerPanel(
+        child: SeatPanel(
           controller: controller,
           playerId: players[index].id,
           haptic: haptic,
@@ -2691,7 +2700,7 @@ class _SplitQuarters extends StatelessWidget {
         quarterTurns: turns,
         child: Padding(
           padding: const EdgeInsets.all(2),
-          child: PlayerPanel(
+          child: SeatPanel(
             controller: controller,
             playerId: players[index].id,
             haptic: haptic,
@@ -2784,7 +2793,7 @@ class _FacingThree extends StatelessWidget {
       quarterTurns: turns,
       child: Padding(
         padding: padding,
-        child: PlayerPanel(
+        child: SeatPanel(
           controller: controller,
           playerId: players[index].id,
           haptic: haptic,
@@ -2835,7 +2844,7 @@ class _StraightThree extends StatelessWidget {
     final players = controller.game.players;
     final seatW = across ? constraints.maxWidth / 3 : constraints.maxWidth;
     final seatH = across ? constraints.maxHeight : constraints.maxHeight / 3;
-    final panel = PlayerPanel(
+    final panel = SeatPanel(
       controller: controller,
       playerId: players[(slot + shift) % 3].id,
       haptic: haptic,
@@ -2919,7 +2928,7 @@ class _RoundThree extends StatelessWidget {
     required int playerIndex,
   }) {
     final players = controller.game.players;
-    final panel = PlayerPanel(
+    final panel = SeatPanel(
       controller: controller,
       playerId: players[playerIndex].id,
       haptic: haptic,
@@ -3043,7 +3052,7 @@ class _TwoSides extends StatelessWidget {
       quarterTurns: turns,
       child: Padding(
         padding: const EdgeInsets.all(3),
-        child: PlayerPanel(
+        child: SeatPanel(
           controller: controller,
           playerId: players[index].id,
           haptic: haptic,
@@ -3216,7 +3225,7 @@ class _FourSides extends StatelessWidget {
       quarterTurns: turns,
       child: Padding(
         padding: const EdgeInsets.all(3),
-        child: PlayerPanel(
+        child: SeatPanel(
           controller: controller,
           playerId: players[index].id,
           haptic: haptic,
