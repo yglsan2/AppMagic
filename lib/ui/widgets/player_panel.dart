@@ -981,6 +981,7 @@ class _CmdIconButton extends StatelessWidget {
 bool _coreOptions(Game game, Player player, {required bool full}) {
   if (full || player.poison != 0 || game.monarchId == player.id) return true;
   if (game.initiativeId == player.id || player.blessing) return true;
+  if (player.conceded) return true;
   return game.trackCommanderTax &&
       player.commanders.any((commander) => full || commander.tax > 0);
 }
@@ -1177,6 +1178,17 @@ class _SeatOptions extends StatelessWidget {
           active: true,
           onTap: () {
             controller.toggleBlessing(player.id);
+            buzz(haptic);
+          },
+        ),
+      if (full || player.conceded)
+        toggle(
+          tip: tipAbandon,
+          kind: OptionMarkKind.abandon,
+          label: 'Abandonner',
+          active: player.conceded,
+          onTap: () {
+            controller.setConceded(player.id, !player.conceded);
             buzz(haptic);
           },
         ),

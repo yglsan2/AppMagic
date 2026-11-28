@@ -323,9 +323,10 @@ class PlayerSheet extends StatelessWidget {
                   ],
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Hors de la partie'),
+                    title: const Text('Abandonner'),
                     subtitle: const Text(
-                      'Concession. La vie et les dégâts restent visibles.',
+                      'Concession. La vie et les dégâts restent visibles. '
+                      'Le drapeau blanc sur le panneau fait la même chose.',
                     ),
                     value: player.conceded,
                     onChanged: (value) =>

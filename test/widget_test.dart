@@ -1162,6 +1162,32 @@ void main() {
     );
   });
 
+  testWidgets('le drapeau Abandonner met le joueur hors partie', (tester) async {
+    final controller = GameController(
+      game: Game.start(playerCount: 2, names: const ['Ana', 'Bo']),
+    );
+    addTearDown(controller.dispose);
+    await pumpTable(tester, const Size(400, 800), controller, selfScoring: true);
+    final ana = controller.game.players.first;
+    expect(controller.playerById(ana.id).conceded, isFalse);
+    final anaPanel = find
+        .ancestor(of: find.text('Ana'), matching: find.byType(PlayerPanel))
+        .first;
+    final flag = find.descendant(
+      of: anaPanel,
+      matching: find.bySemanticsLabel('Abandonner'),
+    );
+    expect(flag, findsOneWidget);
+    await tester.tap(flag);
+    await tester.pump();
+    expect(controller.playerById(ana.id).conceded, isTrue);
+    expect(controller.game.isDefeated(controller.playerById(ana.id)), isTrue);
+    await tester.tap(flag);
+    await tester.pump();
+    expect(controller.playerById(ana.id).conceded, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('les options choisies restent en Mes pertes', (tester) async {
     for (final count in [2, 4, 8]) {
       final controller = GameController(

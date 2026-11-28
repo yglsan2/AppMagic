@@ -29,6 +29,7 @@ enum OptionMarkKind {
   ring,
   signature,
   letter,
+  abandon,
 }
 
 OptionMarkKind kindForStat(Stat stat) => switch (stat) {
@@ -71,6 +72,7 @@ Color markColor(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.gold => const Color(0xFFFFC14A),
   OptionMarkKind.powerstone => const Color(0xFF9AA4FF),
   OptionMarkKind.letter => Colors.white,
+  OptionMarkKind.abandon => const Color(0xFFFF6B6B),
 };
 
 /// Noms sous les logos. Absent : symboles seuls, comme au centre de la table.
@@ -122,6 +124,7 @@ String? markCaption(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.ring => 'Anneau',
   OptionMarkKind.signature => 'Sort',
   OptionMarkKind.letter => null,
+  OptionMarkKind.abandon => 'Abandon',
 };
 
 String manaSpoken(String key) => switch (key) {
@@ -638,7 +641,26 @@ class _GlyphPainter extends CustomPainter {
         _scroll(canvas, size);
       case OptionMarkKind.letter:
         _letter(canvas, size);
+      case OptionMarkKind.abandon:
+        _flag(canvas, size);
     }
+  }
+
+  /// Drapeau blanc : abandonner la partie.
+  void _flag(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    canvas.drawLine(
+      Offset(w * 0.32, h * 0.16),
+      Offset(w * 0.32, h * 0.84),
+      _stroke..strokeWidth = math.max(1.8, w * 0.08),
+    );
+    final flag = Path()
+      ..moveTo(w * 0.32, h * 0.18)
+      ..lineTo(w * 0.74, h * 0.30)
+      ..lineTo(w * 0.32, h * 0.44)
+      ..close();
+    canvas.drawPath(flag, _fill);
   }
 
   Paint get _fill => Paint()..color = color;

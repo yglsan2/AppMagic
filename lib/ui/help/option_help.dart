@@ -254,3 +254,10 @@ const tipLayout = OptionTip(
       'ou Liste droite, en colonne ou côte à côte selon l’écran. '
       'À quatre, le partage en quatre écrans est aussi proposé.',
 );
+
+const tipAbandon = OptionTip(
+  'Abandonner',
+  'Le drapeau blanc fait abandonner ce joueur : il est hors de la partie, '
+      'avec la mention Concession. Ses points et ses dégâts restent visibles. '
+      'Retouchez le drapeau pour le faire revenir en partie.',
+);
