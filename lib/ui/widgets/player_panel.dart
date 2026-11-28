@@ -1,3 +1,4 @@
+import 'package:mtg_table/build_flags.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -475,7 +476,7 @@ class PlayerPanel extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (victorious)
+              if (victorious && !kLiteMode)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: GloryBlason(
@@ -4572,11 +4573,12 @@ class _DefeatOverlayState extends State<_DefeatOverlay>
               IgnorePointer(
                 child: VfxFilm(clipId: fall, scale: 1.08),
               ),
-            IgnorePointer(
-              child: SwordFall(
-                animate: _style != FinaleStyle.still,
+            if (!kLiteMode)
+              IgnorePointer(
+                child: SwordFall(
+                  animate: _style != FinaleStyle.still,
+                ),
               ),
-            ),
             Positioned.fill(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

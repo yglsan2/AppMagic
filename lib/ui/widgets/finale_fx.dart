@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
+import 'package:mtg_table/build_flags.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/vfx_film.dart';
@@ -184,7 +185,10 @@ String castToneHint(CastTone tone) => switch (tone) {
 };
 
 /// Style de fin qui accompagne l’animation choisie.
-FinaleStyle finaleForCast(CastTone cast) => switch (cast) {
+FinaleStyle finaleForCast(CastTone cast) {
+  // Version lite : aucune animation, on retombe sur le style statique.
+  if (kLiteMode) return FinaleStyle.still;
+  return switch (cast) {
   CastTone.aucune => FinaleStyle.still,
   CastTone.blanc => FinaleStyle.blanc,
   CastTone.bleu => FinaleStyle.bleu,
@@ -197,7 +201,8 @@ FinaleStyle finaleForCast(CastTone cast) => switch (cast) {
   CastTone.sceau ||
   CastTone.nova ||
   CastTone.pilier => FinaleStyle.mythic,
-};
+  };
+}
 
 /// L’animation commune, ou null si les joueurs n’ont pas la même.
 CastTone? sharedCast(Iterable<Player> players) {

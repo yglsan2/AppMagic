@@ -1,3 +1,4 @@
+import 'package:mtg_table/build_flags.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -581,13 +582,16 @@ class _TableScreenState extends State<TableScreen> {
     TableAudio.effects = widget.settings.effectSounds;
     TableAudio.touches = widget.settings.touchSounds;
     final game = widget.controller.game;
+    // Version lite : aucune animation de fin, quel que soit le réglage.
+    final finaleStyle =
+        kLiteMode ? FinaleStyle.still : widget.settings.finaleStyle;
     // 6–8 sur un seul téléphone : écran déjà saturé → aucune anim.
     final compactSolo = useMinimalBand(
       game.players.length,
       phoneCount: game.phonePanels.clamp(1, 3),
     );
     GameController.lifeSound = (cast, delta) {
-      if (compactSolo || widget.settings.finaleStyle == FinaleStyle.still) {
+      if (compactSolo || finaleStyle == FinaleStyle.still) {
         return;
       }
       if (cast == CastTone.aucune) return;
@@ -602,7 +606,7 @@ class _TableScreenState extends State<TableScreen> {
         if (!didPop) _leave();
       },
       child: FinaleScope(
-        style: widget.settings.finaleStyle,
+        style: finaleStyle,
         saltLines: widget.settings.saltLines,
         epitaphLife: widget.settings.epitaphLife,
         epitaphPoison: widget.settings.epitaphPoison,

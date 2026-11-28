@@ -1,3 +1,4 @@
+import 'package:mtg_table/build_flags.dart';
 import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -55,6 +56,8 @@ class TableAudio {
   }
 
   static Future<void> play(String pool, {int salt = 0, bool gate = true}) async {
+    // Version lite : aucun son, les assets sfx ne sont pas embarqués.
+    if (kLiteMode) return;
     if (gate && (!master || !effects)) return;
     if (!gate && (!master || !touches)) return;
     if (Platform.environment.containsKey('FLUTTER_TEST')) return;

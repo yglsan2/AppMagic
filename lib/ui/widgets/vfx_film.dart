@@ -1,3 +1,4 @@
+import 'package:mtg_table/build_flags.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -13,6 +14,8 @@ class VfxImages {
   static final _cache = <String, Future<ui.Image?>>{};
 
   static Future<ui.Image?> load(String asset) {
+    // Version lite : les clips vfx ne sont pas embarqués.
+    if (kLiteMode) return Future<ui.Image?>.value(null);
     return _cache.putIfAbsent(asset, () async {
       try {
         final data = await rootBundle.load(asset);
@@ -79,6 +82,7 @@ class VfxFilm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (kLiteMode) return const SizedBox.shrink();
     return FxBoard(
       layers: [
         FxLayer(
@@ -225,6 +229,7 @@ class _FxBoardState extends State<FxBoard> {
 
   @override
   Widget build(BuildContext context) {
+    if (kLiteMode) return const SizedBox.shrink();
     final ready = [
       for (final spec in widget.layers)
         if (_plays[spec.id]?.image != null) spec.id,
@@ -412,6 +417,7 @@ class _VfxStageState extends State<VfxStage> {
 
   @override
   Widget build(BuildContext context) {
+    if (kLiteMode) return const SizedBox.shrink();
     final pace = (widget.style == FinaleStyle.lotus ? 0.7 : 1.0) *
         switch (_tier) {
           3 => 1.12,

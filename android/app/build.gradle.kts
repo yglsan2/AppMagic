@@ -25,6 +25,21 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        resValue("string", "app_name", "LifeStack")
+    }
+
+    flavorDimensions += "mode"
+    productFlavors {
+        create("full") {
+            // APK complète : animations (assets/vfx) et sons (assets/sfx).
+            applicationId = "com.tablemtg.mtg_table"
+            resValue("string", "app_name", "LifeStack")
+        }
+        create("lite") {
+            // APK allégée : sans assets/vfx ni assets/sfx, animations statiques.
+            applicationId = "com.tablemtg.mtg_table.lite"
+            resValue("string", "app_name", "LifeStack Lite")
+        }
     }
 
     buildTypes {
