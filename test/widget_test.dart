@@ -162,6 +162,13 @@ void main() {
         expect(find.text('−'), findsWidgets, reason: '$count joueurs $size');
         expect(find.text('+'), findsWidgets, reason: '$count joueurs $size');
         expect(find.byType(PlayerPanel), findsNWidgets(count));
+        // Cohérence : le bouton Abandonner est présent sur CHAQUE panneau,
+        // dans tous les modes (y compris minimal 6–8 joueurs).
+        expect(
+          find.bySemanticsLabel('Abandonner'),
+          findsNWidgets(count),
+          reason: '$count joueurs $size',
+        );
       }
     }
   });

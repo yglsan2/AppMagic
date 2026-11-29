@@ -1,6 +1,5 @@
 import 'package:mtg_table/build_flags.dart';
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:mtg_table/l10n/l10n.dart';
 import 'package:mtg_table/data/safe_image.dart';
@@ -22,7 +21,6 @@ import 'package:mtg_table/ui/help/option_help.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
 import 'package:mtg_table/ui/widgets/option_glyphs.dart';
 import 'package:mtg_table/ui/widgets/repeat_tap.dart';
-
 /// Fin de tour. Si le joueur actif est monarque, on lui demande d’abord
 /// s’il a pioché la carte de son étape de fin.
 Future<void> endPlayerTurn(
@@ -57,20 +55,16 @@ Future<void> endPlayerTurn(
   }
   controller.nextTurn();
 }
-
 /// Le gros chiffre reste sous le soleil et la lune, au milieu d’une liste droite.
 class LifeBelowCenter extends InheritedWidget {
   const LifeBelowCenter({super.key, required super.child});
-
   static bool of(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<LifeBelowCenter>() !=
         null;
   }
-
   @override
   bool updateShouldNotify(LifeBelowCenter oldWidget) => false;
 }
-
 /// Affichage choisi pour chaque siège de la partie en cours.
 class SeatPanes extends InheritedWidget {
   const SeatPanes({
@@ -80,19 +74,15 @@ class SeatPanes extends InheritedWidget {
     required this.onSave,
     required super.child,
   });
-
   final Map<String, ScorePane> byId;
   final void Function(String playerId, ScorePane pane) onChoose;
   final void Function(String playerId) onSave;
-
   static ScorePane paneOf(BuildContext context, String playerId) {
     final panes = context.dependOnInheritedWidgetOfExactType<SeatPanes>();
     return panes?.byId[playerId] ?? ScorePane.own;
   }
-
   static SeatPanes? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<SeatPanes>();
-
   @override
   bool updateShouldNotify(SeatPanes oldWidget) {
     if (oldWidget.byId.length != byId.length) return true;
@@ -102,13 +92,11 @@ class SeatPanes extends InheritedWidget {
     return false;
   }
 }
-
 /// + et +5 partagent une famille. Le saut est plus sombre, comme − et −5.
 /// La couleur du joueur reste sur son badge.
 const _gainStep = Color(0xFF157A52);
 const _gainJump = Color(0xFF0E5A38);
 const _gainInk = Color(0xFFE8FFF2);
-
 /// Réduit le panneau entier quand le rectangle est trop bas pour le garder tel quel.
 Widget _fitSeat({
   required double width,
@@ -124,7 +112,6 @@ Widget _fitSeat({
     child: SizedBox(width: boxW, height: designH, child: child),
   );
 }
-
 /// Panneau qui ne se rebuild que quand SON siège change (voir
 /// [GameController.seatVersion]) : un tap chez un joueur ne rebuild pas
 /// les panneaux des autres.
@@ -139,7 +126,6 @@ class SeatPanel extends StatelessWidget {
     this.band = false,
     this.minimal = false,
   });
-
   final GameController controller;
   final String playerId;
   final bool haptic;
@@ -147,7 +133,6 @@ class SeatPanel extends StatelessWidget {
   final bool showTips;
   final bool band;
   final bool minimal;
-
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: controller.seatVersion(playerId),
@@ -162,26 +147,21 @@ class SeatPanel extends StatelessWidget {
     ),
   );
 }
-
 class PlayerPanel extends StatelessWidget {
   const PlayerPanel({
     super.key,
     required this.controller,
     required this.playerId,
     required this.haptic,
-
     /// Sur table à deux : le pad retire les PV de l’adversaire en face.
     /// Les PV de [playerId] restent les siens, affichés en grand.
     this.lifeTargetId,
     this.showTips = true,
-
     /// Partie à 3 ou 4 : bandeau horizontal, sans pastilles, avec ciblage.
     this.band = false,
-
     /// 6–8 sur un téléphone : PV + commandants seulement.
     this.minimal = false,
   });
-
   final GameController controller;
   final String playerId;
   final bool haptic;
@@ -189,7 +169,6 @@ class PlayerPanel extends StatelessWidget {
   final bool showTips;
   final bool band;
   final bool minimal;
-
   @override
   Widget build(BuildContext context) {
     final game = controller.game;
@@ -205,7 +184,6 @@ class PlayerPanel extends StatelessWidget {
     final targetStart = target.startingLifeFor(game);
     final threat = lifeBand(life: player.life, startingLife: startLife);
     final multi = band;
-
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -553,14 +531,11 @@ class PlayerPanel extends StatelessWidget {
     );
   }
 }
-
 /// Tête triste ou sourire, quelques secondes, seulement avec l’aide débutant.
 class _CrownMood extends StatelessWidget {
   const _CrownMood({required this.controller, required this.playerId});
-
   final GameController controller;
   final String playerId;
-
   @override
   Widget build(BuildContext context) {
     final shift = controller.crownChange;
@@ -595,7 +570,6 @@ class _CrownMood extends StatelessWidget {
     );
   }
 }
-
 class _TopBar extends StatelessWidget {
   const _TopBar({
     required this.controller,
@@ -605,14 +579,12 @@ class _TopBar extends StatelessWidget {
     required this.band,
     required this.showTips,
   });
-
   final GameController controller;
   final Player player;
   final Color color;
   final bool active;
   final LifeBand band;
   final bool showTips;
-
   @override
   Widget build(BuildContext context) {
     final game = controller.game;
@@ -753,7 +725,6 @@ class _TopBar extends StatelessWidget {
     );
   }
 }
-
 class _CastButton extends StatelessWidget {
   const _CastButton({
     required this.controller,
@@ -761,12 +732,10 @@ class _CastButton extends StatelessWidget {
     required this.showTips,
     this.size = 44,
   });
-
   final GameController controller;
   final Player player;
   final bool showTips;
   final double size;
-
   @override
   Widget build(BuildContext context) {
     final tone = player.cast;
@@ -797,7 +766,6 @@ class _CastButton extends StatelessWidget {
       ),
     );
   }
-
   Future<void> _choose(BuildContext context) async {
     final tone = await showSeatDialog<CastTone>(
       context,
@@ -830,7 +798,6 @@ class _CastButton extends StatelessWidget {
     controller.setCast(player.id, tone);
   }
 }
-
 Color _castTint(CastTone tone) => switch (tone) {
   CastTone.aucune => const Color(0xFF8E98A3),
   CastTone.blanc => manaPalette['W']!,
@@ -845,7 +812,6 @@ Color _castTint(CastTone tone) => switch (tone) {
   CastTone.nova => const Color(0xFFD6F25A),
   CastTone.teinte => accentGold,
 };
-
 bool _castUsesCamera(CastTone tone) => switch (tone) {
   CastTone.aucune ||
   CastTone.faille ||
@@ -854,7 +820,6 @@ bool _castUsesCamera(CastTone tone) => switch (tone) {
   CastTone.pilier => false,
   _ => true,
 };
-
 Widget _castLeading(CastTone tone) {
   final tint = _castTint(tone);
   if (_castUsesCamera(tone)) {
@@ -862,7 +827,6 @@ Widget _castLeading(CastTone tone) {
   }
   return Icon(_castMotifIcon(tone), color: tint);
 }
-
 IconData _castMotifIcon(CastTone tone) => switch (tone) {
   CastTone.aucune => Icons.block,
   CastTone.faille => Icons.flash_on,
@@ -871,17 +835,14 @@ IconData _castMotifIcon(CastTone tone) => switch (tone) {
   CastTone.pilier => Icons.view_column,
   _ => Icons.flash_on,
 };
-
 class CinemaCameraIcon extends StatelessWidget {
   const CinemaCameraIcon({
     super.key,
     required this.color,
     this.size = 22,
   });
-
   final Color color;
   final double size;
-
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
@@ -890,12 +851,9 @@ class CinemaCameraIcon extends StatelessWidget {
     );
   }
 }
-
 class _CinemaCameraPainter extends CustomPainter {
   const _CinemaCameraPainter(this.color);
-
   final Color color;
-
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width / 24;
@@ -906,7 +864,6 @@ class _CinemaCameraPainter extends CustomPainter {
       reels.addOval(Rect.fromCircle(center: Offset(x, y), radius: 3.15));
       reels.addOval(Rect.fromCircle(center: Offset(x, y), radius: 1.15));
     }
-
     reel(6.2, 5.5);
     reel(13.4, 5.5);
     canvas.drawPath(reels, fill);
@@ -933,12 +890,10 @@ class _CinemaCameraPainter extends CustomPainter {
     );
     canvas.drawPath(glass, fill);
   }
-
   @override
   bool shouldRepaint(covariant _CinemaCameraPainter oldDelegate) =>
       oldDelegate.color != color;
 }
-
 class _CmdIconButton extends StatelessWidget {
   const _CmdIconButton({
     required this.tooltip,
@@ -947,13 +902,11 @@ class _CmdIconButton extends StatelessWidget {
     required this.icon,
     required this.onPressed,
   });
-
   final String tooltip;
   final Color background;
   final Color foreground;
   final IconData icon;
   final VoidCallback onPressed;
-
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -977,30 +930,6 @@ class _CmdIconButton extends StatelessWidget {
     );
   }
 }
-
-bool _coreOptions(Game game, Player player, {required bool full}) {
-  if (full || player.poison != 0 || game.monarchId == player.id) return true;
-  if (game.initiativeId == player.id || player.blessing) return true;
-  if (player.conceded) return true;
-  return game.trackCommanderTax &&
-      player.commanders.any((commander) => full || commander.tax > 0);
-}
-
-int _parameterCount(Game game, Player player) {
-  var count = player.custom.length + (player.ring != 0 ? 1 : 0);
-  for (final stat in Stat.values) {
-    if (stat == Stat.poison) continue;
-    if (stat == Stat.signature && game.format != MatchFormat.oathbreaker) {
-      continue;
-    }
-    if (player.readStat(stat) != 0) count++;
-  }
-  for (final key in manaKeys) {
-    if ((player.mana[key] ?? 0) != 0) count++;
-  }
-  return count;
-}
-
 /// Hauteur d’une seule rangée d’options, côté centre. 0 si rien n’est à montrer.
 /// [full] : poison, monarque et taxe restent affichés même à zéro.
 double seatOptionsExtent(
@@ -1009,12 +938,9 @@ double seatOptionsExtent(
   required bool full,
   bool names = false,
 }) {
-  final any = _coreOptions(game, player, full: full) ||
-      _parameterCount(game, player) > 0;
-  if (!any) return 0;
+  // Le bouton Abandonner est toujours présent : la rangée est toujours visible.
   return names ? 48 : 36;
 }
-
 /// Compteurs ouverts depuis la roue crantée, avec leur valeur.
 class _SeatOptions extends StatelessWidget {
   const _SeatOptions({
@@ -1025,16 +951,13 @@ class _SeatOptions extends StatelessWidget {
     required this.showTips,
     required this.full,
   });
-
   final GameController controller;
   final Player player;
   final Color color;
   final bool haptic;
   final bool showTips;
-
   /// Poison, monarque et taxe visibles même à zéro.
   final bool full;
-
   @override
   Widget build(BuildContext context) {
     final game = controller.game;
@@ -1053,13 +976,11 @@ class _SeatOptions extends StatelessWidget {
         child: child,
       );
     }
-
     String shortCmd(String name) {
       final trimmed = name.trim();
       if (trimmed.length <= 10) return trimmed;
       return '${trimmed.substring(0, 9)}…';
     }
-
     Widget counter({
       required OptionTip tip,
       required OptionMarkKind kind,
@@ -1090,7 +1011,6 @@ class _SeatOptions extends StatelessWidget {
         ),
       );
     }
-
     Widget toggle({
       required OptionTip tip,
       required OptionMarkKind kind,
@@ -1112,7 +1032,6 @@ class _SeatOptions extends StatelessWidget {
         ),
       );
     }
-
     final core = <Widget>[
       if (full || player.poison != 0)
         counter(
@@ -1186,16 +1105,14 @@ class _SeatOptions extends StatelessWidget {
     ];
     // L’abandon n’est pas une option de jeu : on le rend à part, après un
     // séparateur, avec une confirmation pour éviter les faux clics.
-    final abandon = (full || player.conceded)
-        ? toggle(
+    final abandon = toggle(
             tip: tipAbandon,
             kind: OptionMarkKind.abandon,
             label: 'Abandonner',
             active: player.conceded,
             danger: true,
-            onTap: () => _confirmAbandon(context, controller, player, haptic),
-          )
-        : null;
+            onTap: () => confirmAbandon(context, controller, player, haptic),
+          );
     final parameters = <Widget>[
       for (final stat in statPlayOrder)
         if (stat != Stat.poison &&
@@ -1305,7 +1222,7 @@ class _SeatOptions extends StatelessWidget {
                     if (i > 0) const SizedBox(width: 2),
                     marks[i],
                   ],
-                  if (abandon != null) ...[
+                  ...[
                     const SizedBox(width: 10),
                     Container(
                       width: 1,
@@ -1323,10 +1240,9 @@ class _SeatOptions extends StatelessWidget {
       ),
     );
   }
-
   /// Garde-fou : une bulle demande confirmation avant d’abandonner.
   /// Revenir en partie, lui, reste direct (pas de confirmation).
-  static Future<void> _confirmAbandon(
+  static Future<void> confirmAbandon(
     BuildContext context,
     GameController controller,
     Player player,
@@ -1366,7 +1282,6 @@ class _SeatOptions extends StatelessWidget {
     }
   }
 }
-
 String _statShort(Stat stat, Player player) => switch (stat) {
   Stat.poison => 'Poison',
   Stat.energy => 'Énergie',
@@ -1383,7 +1298,6 @@ String _statShort(Stat stat, Player player) => switch (stat) {
   Stat.powerstone => 'Pierre',
   Stat.signature => player.signatureName,
 };
-
 class _LifePad extends StatelessWidget {
   const _LifePad({
     required this.controller,
@@ -1398,12 +1312,9 @@ class _LifePad extends StatelessWidget {
     this.showHistory = true,
     this.showTips = false,
   });
-
   final GameController controller;
-
   /// Joueur du siège (son nom / badge).
   final Player seatPlayer;
-
   /// Joueur dont le gros pad change les PV (souvent l’adversaire en face).
   final Player target;
   final Color color;
@@ -1412,13 +1323,10 @@ class _LifePad extends StatelessWidget {
   final bool showFive;
   final int startingLife;
   final bool showTips;
-
   /// Chiffre de l’adversaire, plus petit que les PV perso.
   final double? numberSize;
-
   /// Lignes d’historique au-dessus du gros chiffre.
   final bool showHistory;
-
   void _delta(int value) {
     controller.addLife(
       target.id,
@@ -1427,7 +1335,6 @@ class _LifePad extends StatelessWidget {
     );
     buzz(haptic);
   }
-
   Widget _big({
     required String big,
     required Color fill,
@@ -1472,7 +1379,6 @@ class _LifePad extends StatelessWidget {
     );
     return button;
   }
-
   /// Le −5 / +5, posé sur le côté intérieur du gros bouton (vers le chiffre) :
   /// moins exposé aux doigts qui dérapent.
   Widget _five({
@@ -1515,7 +1421,6 @@ class _LifePad extends StatelessWidget {
       ),
     );
   }
-
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -1700,7 +1605,6 @@ class _LifePad extends StatelessWidget {
     );
   }
 }
-
 /// Derniers décomptes du siège, du plus récent au plus ancien.
 class _CountHistory extends StatelessWidget {
   const _CountHistory({
@@ -1710,13 +1614,11 @@ class _CountHistory extends StatelessWidget {
     required this.lines,
     required this.trackCommander,
   });
-
   final GameController controller;
   final String playerId;
   final int threshold;
   final int lines;
   final bool trackCommander;
-
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -1753,7 +1655,6 @@ class _CountHistory extends StatelessWidget {
       },
     );
   }
-
   List<String> _rows() {
     final stamped = <({int at, String text})>[];
     for (final change in controller.recentLifeChangesFor(playerId, limit: 12)) {
@@ -1785,7 +1686,6 @@ class _CountHistory extends StatelessWidget {
     return [for (final row in stamped) row.text];
   }
 }
-
 /// Un seul ± PV à côté du total (style Lifetap) : reste ~3,5 s puis disparaît.
 class _LingeringDelta extends StatefulWidget {
   const _LingeringDelta({
@@ -1793,29 +1693,23 @@ class _LingeringDelta extends StatefulWidget {
     required this.playerId,
     required this.compact,
   });
-
   final GameController controller;
   final String playerId;
   final bool compact;
-
   @override
   State<_LingeringDelta> createState() => _LingeringDeltaState();
 }
-
 class _LingeringDeltaState extends State<_LingeringDelta> {
   static const _hold = Duration(milliseconds: 3500);
-
   Timer? _hide;
   int? _delta;
   int _stamp = 0;
-
   @override
   void initState() {
     super.initState();
     widget.controller.addListener(_onChange);
     _sync();
   }
-
   @override
   void didUpdateWidget(covariant _LingeringDelta oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -1826,19 +1720,16 @@ class _LingeringDeltaState extends State<_LingeringDelta> {
       _sync();
     }
   }
-
   @override
   void dispose() {
     _hide?.cancel();
     widget.controller.removeListener(_onChange);
     super.dispose();
   }
-
   void _onChange() {
     if (!mounted) return;
     _sync();
   }
-
   void _sync() {
     final stack = widget.controller.recentLifeChangesFor(
       widget.playerId,
@@ -1862,7 +1753,6 @@ class _LingeringDeltaState extends State<_LingeringDelta> {
       setState(() => _delta = null);
     });
   }
-
   @override
   Widget build(BuildContext context) {
     final delta = _delta;
@@ -1893,16 +1783,13 @@ class _LingeringDeltaState extends State<_LingeringDelta> {
     );
   }
 }
-
 class _Incoming {
   const _Incoming(this.owner, this.commander, this.remaining, this.taken);
-
   final Player owner;
   final Commander commander;
   final int remaining;
   final int taken;
 }
-
 class _CommanderStrip extends StatelessWidget {
   const _CommanderStrip({
     required this.controller,
@@ -1913,19 +1800,15 @@ class _CommanderStrip extends StatelessWidget {
     this.compact = false,
     this.endTurn,
   });
-
   final GameController controller;
-
   /// Siège : propriétaire des Cdt affichés.
   final Player attacker;
-
   /// Gros pad : qui subit les Cdt (adversaire en face).
   final Player defender;
   final bool haptic;
   final double panelWidth;
   final bool compact;
   final Widget? endTurn;
-
   /// Table en face : mes Cdt → adversaire.
   /// Liste (pad = soi) : Cdt adverses reçus (repli).
   List<_Incoming> _hits() {
@@ -1963,7 +1846,6 @@ class _CommanderStrip extends StatelessWidget {
     }
     return hits;
   }
-
   @override
   Widget build(BuildContext context) {
     final hits = _hits();
@@ -1984,7 +1866,6 @@ class _CommanderStrip extends StatelessWidget {
         ),
       );
     }
-
     const gap = 8.0;
     const maxW = 240.0;
     final count = hits.isEmpty ? 1 : hits.length;
@@ -1995,7 +1876,6 @@ class _CommanderStrip extends StatelessWidget {
     final fitted = share >= 132 && share <= maxW
         ? share
         : (available < 132 ? available : 148.0);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -2044,7 +1924,6 @@ class _CommanderStrip extends StatelessWidget {
     );
   }
 }
-
 class _CmdChip extends StatefulWidget {
   const _CmdChip({
     required this.hit,
@@ -2055,7 +1934,6 @@ class _CmdChip extends StatefulWidget {
     required this.width,
     this.dense = false,
   });
-
   final _Incoming hit;
   final int threshold;
   final bool haptic;
@@ -2063,17 +1941,13 @@ class _CmdChip extends StatefulWidget {
   final GameController controller;
   final double width;
   final bool dense;
-
   String get defenderId => defender.id;
-
   @override
   State<_CmdChip> createState() => _CmdChipState();
 }
-
 class _CmdChipState extends State<_CmdChip> {
   String get _label =>
       commanderChipLabel(widget.hit.owner, widget.hit.commander);
-
   void _hit(int delta) {
     widget.controller.addCommanderDamage(
       defenderId: widget.defenderId,
@@ -2082,7 +1956,6 @@ class _CmdChipState extends State<_CmdChip> {
     );
     buzz(widget.haptic);
   }
-
   Future<void> _openZoom() async {
     final label = _label;
     final color = playerColor(widget.hit.owner.color);
@@ -2091,7 +1964,6 @@ class _CmdChipState extends State<_CmdChip> {
     final commanderId = widget.hit.commander.id;
     final owner = widget.hit.owner;
     final controller = widget.controller;
-
     await showSeatDialog<void>(
       context,
       barrierColor: Colors.black.withValues(alpha: 0.75),
@@ -2112,7 +1984,6 @@ class _CmdChipState extends State<_CmdChip> {
                 ? const Color(0xFFFFC46B)
                 : Colors.white;
             final progress = (remaining / threshold).clamp(0.0, 1.0);
-
             return Dialog(
               backgroundColor: Colors.transparent,
               insetPadding: const EdgeInsets.symmetric(
@@ -2281,13 +2152,11 @@ class _CmdChipState extends State<_CmdChip> {
       },
     );
   }
-
   @override
   Widget build(BuildContext context) {
     final color = playerColor(widget.hit.owner.color);
     final lethal = widget.hit.remaining <= 0;
     final label = _label;
-
     final side = widget.width < 170 ? 44.0 : 48.0;
     return SizedBox(
       width: widget.width,
@@ -2515,7 +2384,6 @@ class _CmdChipState extends State<_CmdChip> {
     );
   }
 }
-
 class _CmdSideButton extends StatelessWidget {
   const _CmdSideButton({
     super.key,
@@ -2528,9 +2396,7 @@ class _CmdSideButton extends StatelessWidget {
     this.wide = false,
     this.height,
   });
-
   static const double _size = 64;
-
   final IconData icon;
   final String label;
   final String tooltip;
@@ -2539,7 +2405,6 @@ class _CmdSideButton extends StatelessWidget {
   final VoidCallback onTick;
   final bool wide;
   final double? height;
-
   @override
   Widget build(BuildContext context) {
     final h = height ?? _size;
@@ -2605,7 +2470,6 @@ class _CmdSideButton extends StatelessWidget {
     );
   }
 }
-
 class _OwnLifeRow extends StatelessWidget {
   const _OwnLifeRow({
     required this.controller,
@@ -2614,13 +2478,11 @@ class _OwnLifeRow extends StatelessWidget {
     required this.startLife,
     required this.fontSize,
   });
-
   final GameController controller;
   final Player player;
   final bool haptic;
   final int startLife;
   final double fontSize;
-
   @override
   Widget build(BuildContext context) {
     final tint = playerColor(player.color);
@@ -2691,7 +2553,6 @@ class _OwnLifeRow extends StatelessWidget {
     );
   }
 }
-
 /// Partie haute : ma vie, et les commandants adverses déjà reçus.
 class _OwnLosses extends StatelessWidget {
   const _OwnLosses({
@@ -2704,7 +2565,6 @@ class _OwnLosses extends StatelessWidget {
     required this.expand,
     this.endTurn,
   });
-
   final GameController controller;
   final Player player;
   final Color color;
@@ -2713,7 +2573,6 @@ class _OwnLosses extends StatelessWidget {
   final bool showTips;
   final bool expand;
   final Widget? endTurn;
-
   @override
   Widget build(BuildContext context) {
     final life = _LifePad(
@@ -2786,7 +2645,6 @@ class _OwnLosses extends StatelessWidget {
     );
   }
 }
-
 class _StepKey extends StatelessWidget {
   const _StepKey({
     required this.label,
@@ -2798,7 +2656,6 @@ class _StepKey extends StatelessWidget {
     this.height = 66,
     this.fontSize = 38,
   });
-
   final String label;
   final String semantics;
   final Color fill;
@@ -2807,7 +2664,6 @@ class _StepKey extends StatelessWidget {
   final double width;
   final double height;
   final double fontSize;
-
   @override
   Widget build(BuildContext context) {
     return Semantics(
@@ -2840,14 +2696,11 @@ class _StepKey extends StatelessWidget {
     );
   }
 }
-
 /// Dégâts de commandant déjà subis, avec la couleur du propriétaire.
 class _ReceivedCommanders extends StatelessWidget {
   const _ReceivedCommanders({required this.controller, required this.player});
-
   final GameController controller;
   final Player player;
-
   @override
   Widget build(BuildContext context) {
     final chips = <Widget>[];
@@ -2928,7 +2781,6 @@ class _ReceivedCommanders extends StatelessWidget {
     );
   }
 }
-
 /// Compteurs de commandant d’une bande à 3 ou 4.
 /// À ton tour : tes commandants frappent les cibles choisies.
 /// Toujours : les commandants reçus, avec la couleur de leur propriétaire.
@@ -2944,7 +2796,6 @@ class _BandCmdStrip extends StatelessWidget {
     this.received = true,
     this.endTurn,
   });
-
   final GameController controller;
   final Player seat;
   final bool haptic;
@@ -2952,11 +2803,9 @@ class _BandCmdStrip extends StatelessWidget {
   final bool showTips;
   final Set<String> selected;
   final bool zone;
-
   /// Vrai : commandants adverses reçus. Faux : mes commandants infligés.
   final bool received;
   final Widget? endTurn;
-
   @override
   Widget build(BuildContext context) {
     final game = controller.game;
@@ -2977,7 +2826,6 @@ class _BandCmdStrip extends StatelessWidget {
       if (endTurn == null) return const SizedBox.shrink();
       return Align(alignment: Alignment.centerRight, child: endTurn!);
     }
-
     final targets = zone
         ? [for (final player in opponents) player.id]
         : [
@@ -2988,7 +2836,6 @@ class _BandCmdStrip extends StatelessWidget {
     if (targets.length == 1) {
       only = controller.playerById(targets.first);
     }
-
     final counters = SizedBox(
       height: 66,
       child: Row(
@@ -3096,7 +2943,6 @@ class _BandCmdStrip extends StatelessWidget {
     return _placeEndTurn(counters: counters, turn: endTurn);
   }
 }
-
 /// Un commandant adverse à la fois. Le nom ouvre la liste des autres.
 class _ReceivedPick extends StatefulWidget {
   const _ReceivedPick({
@@ -3105,26 +2951,21 @@ class _ReceivedPick extends StatefulWidget {
     required this.seat,
     required this.incoming,
   });
-
   final GameController controller;
   final bool haptic;
   final Player seat;
   final List<({Player owner, Commander commander})> incoming;
-
   @override
   State<_ReceivedPick> createState() => _ReceivedPickState();
 }
-
 class _ReceivedPickState extends State<_ReceivedPick> {
   String? _id;
-
   ({Player owner, Commander commander})? get _chosen {
     for (final hit in widget.incoming) {
       if (hit.commander.id == _id) return hit;
     }
     return null;
   }
-
   Future<void> _choose(BuildContext context) async {
     final current = _chosen?.commander.id;
     final seat = widget.seat;
@@ -3153,7 +2994,6 @@ class _ReceivedPickState extends State<_ReceivedPick> {
     if (picked == null || !mounted) return;
     setState(() => _id = picked);
   }
-
   @override
   Widget build(BuildContext context) {
     final chosen = _chosen;
@@ -3195,8 +3035,6 @@ class _ReceivedPickState extends State<_ReceivedPick> {
     );
   }
 }
-
-
 class _CmdTick extends StatelessWidget {
   const _CmdTick({
     required this.controller,
@@ -3213,7 +3051,6 @@ class _CmdTick extends StatelessWidget {
     this.onChoose,
     this.expand = false,
   });
-
   final GameController controller;
   final bool haptic;
   final Player owner;
@@ -3226,10 +3063,8 @@ class _CmdTick extends StatelessWidget {
   final String? note;
   final VoidCallback? onChoose;
   final void Function(int delta) onDelta;
-
   /// Remplit la largeur du bandeau (4 joueurs téléphone).
   final bool expand;
-
   void _openMemory(BuildContext context) {
     final who = defender;
     if (!controller.rememberCommanderLog || who == null) return;
@@ -3241,7 +3076,6 @@ class _CmdTick extends StatelessWidget {
       commanderId: commander.id,
     );
   }
-
   @override
   Widget build(BuildContext context) {
     final color = playerColor(owner.color);
@@ -3329,7 +3163,6 @@ class _CmdTick extends StatelessWidget {
               child: labelBlock,
             ),
     );
-
     Widget row(double usedStep, {bool showJumps = true}) {
       double w(double fallback) => expand ? usedStep : fallback;
       return DecoratedBox(
@@ -3442,7 +3275,6 @@ class _CmdTick extends StatelessWidget {
         ),
       );
     }
-
     if (!expand) return row(0);
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -3457,7 +3289,6 @@ class _CmdTick extends StatelessWidget {
     );
   }
 }
-
 class _BandSeat extends StatelessWidget {
   const _BandSeat({
     required this.controller,
@@ -3470,7 +3301,6 @@ class _BandSeat extends StatelessWidget {
     this.endTurn,
     this.minimal = false,
   });
-
   final GameController controller;
   final Player player;
   final Color color;
@@ -3480,13 +3310,14 @@ class _BandSeat extends StatelessWidget {
   final bool showTips;
   final Widget? endTurn;
   final bool minimal;
-
   Widget _body({required bool showStrip, required ScorePane pane}) {
     final own = pane != ScorePane.foes;
     final foes = pane != ScorePane.own;
     return Padding(
       padding: const EdgeInsets.fromLTRB(6, 2, 6, 2),
-      child: Column(
+      child: Stack(
+        children: [
+          Column(
         children: [
           if (!minimal)
             _SeatOptions(
@@ -3547,10 +3378,23 @@ class _BandSeat extends StatelessWidget {
               ),
             ),
         ],
+          ),
+          // Mode minimal : mini-bouton Abandonner en overlay, sans prendre
+          // de hauteur sur le contenu (PV + commandants restent visibles).
+          if (minimal)
+            Positioned(
+              top: 2,
+              right: 2,
+              child: _MiniAbandon(
+                controller: controller,
+                player: player,
+                haptic: haptic,
+              ),
+            ),
+        ],
       ),
     );
   }
-
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -3611,7 +3455,39 @@ class _BandSeat extends StatelessWidget {
     );
   }
 }
-
+/// Bouton Abandonner compact pour le mode minimal (6–8 joueurs, 1 téléphone).
+class _MiniAbandon extends StatelessWidget {
+  const _MiniAbandon({
+    required this.controller,
+    required this.player,
+    required this.haptic,
+  });
+  final GameController controller;
+  final Player player;
+  final bool haptic;
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'Abandonner',
+      selected: player.conceded,
+      child: InkWell(
+        onTap: () =>
+            _SeatOptions.confirmAbandon(context, controller, player, haptic),
+        borderRadius: BorderRadius.circular(999),
+        child: Padding(
+          padding: const EdgeInsets.all(4),
+          child: OptionMark(
+            kind: OptionMarkKind.abandon,
+            lit: player.conceded,
+            danger: true,
+            size: 22,
+          ),
+        ),
+      ),
+    );
+  }
+}
 class _BandHeader extends StatelessWidget {
   const _BandHeader({
     required this.controller,
@@ -3624,7 +3500,6 @@ class _BandHeader extends StatelessWidget {
     this.ownLife = true,
     this.minimal = false,
   });
-
   final GameController controller;
   final Player player;
   final Color color;
@@ -3634,7 +3509,6 @@ class _BandHeader extends StatelessWidget {
   final bool showTips;
   final bool ownLife;
   final bool minimal;
-
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -3848,7 +3722,6 @@ class _BandHeader extends StatelessWidget {
     );
   }
 }
-
 class _TurnConsole extends StatefulWidget {
   const _TurnConsole({
     required this.controller,
@@ -3859,7 +3732,6 @@ class _TurnConsole extends StatefulWidget {
     required this.showTips,
     this.endTurn,
   });
-
   final GameController controller;
   final Player seat;
   final Color color;
@@ -3867,22 +3739,18 @@ class _TurnConsole extends StatefulWidget {
   final bool showStrip;
   final bool showTips;
   final Widget? endTurn;
-
   @override
   State<_TurnConsole> createState() => _TurnConsoleState();
 }
-
 class _TurnConsoleState extends State<_TurnConsole> {
   final Set<String> _selected = {};
   bool _zone = false;
-
   void _togglePlayer(String id) {
     setState(() {
       _zone = false;
       if (!_selected.add(id)) _selected.remove(id);
     });
   }
-
   void _allOpponents(List<Player> opponents) {
     setState(() {
       _zone = false;
@@ -3891,14 +3759,12 @@ class _TurnConsoleState extends State<_TurnConsole> {
         ..addAll(opponents.map((player) => player.id));
     });
   }
-
   void _toggleZone() {
     setState(() {
       _zone = !_zone;
       if (_zone) _selected.clear();
     });
   }
-
   void _apply(int delta) {
     final game = widget.controller.game;
     final opponents = [
@@ -3922,7 +3788,6 @@ class _TurnConsoleState extends State<_TurnConsole> {
     );
     buzz(widget.haptic);
   }
-
   @override
   Widget build(BuildContext context) {
     final game = widget.controller.game;
@@ -3933,7 +3798,6 @@ class _TurnConsoleState extends State<_TurnConsole> {
     final selected = _selected
         .where((id) => opponents.any((player) => player.id == id))
         .toSet();
-
     final allOn =
         !_zone &&
         opponents.isNotEmpty &&
@@ -4113,18 +3977,15 @@ class _TurnConsoleState extends State<_TurnConsole> {
     );
   }
 }
-
 class _ChosenLife extends StatelessWidget {
   const _ChosenLife({
     required this.controller,
     required this.seatId,
     required this.chosen,
   });
-
   final GameController controller;
   final String seatId;
   final List<Player> chosen;
-
   @override
   Widget build(BuildContext context) {
     if (chosen.isEmpty) return const SizedBox.shrink();
@@ -4153,7 +4014,6 @@ class _ChosenLife extends StatelessWidget {
     );
   }
 }
-
 class _OneLife extends StatelessWidget {
   const _OneLife({
     required this.controller,
@@ -4161,12 +4021,10 @@ class _OneLife extends StatelessWidget {
     required this.player,
     required this.fontSize,
   });
-
   final GameController controller;
   final String seatId;
   final Player player;
   final double fontSize;
-
   @override
   Widget build(BuildContext context) {
     final color = playerColor(player.color);
@@ -4224,7 +4082,6 @@ class _OneLife extends StatelessWidget {
     );
   }
 }
-
 /// À droite des compteurs. En dessous, à droite, quand la rangée est trop étroite.
 Widget _placeEndTurn({required Widget counters, Widget? turn}) {
   final button = turn;
@@ -4254,16 +4111,13 @@ Widget _placeEndTurn({required Widget counters, Widget? turn}) {
     },
   );
 }
-
 class _EndTurnButton extends StatelessWidget {
   const _EndTurnButton({
     required this.seatId,
     required this.onPressed,
   });
-
   final String seatId;
   final VoidCallback onPressed;
-
   @override
   Widget build(BuildContext context) {
     return FilledButton(
@@ -4287,7 +4141,6 @@ class _EndTurnButton extends StatelessWidget {
     );
   }
 }
-
 class _TargetPill extends StatelessWidget {
   const _TargetPill({
     required this.label,
@@ -4296,13 +4149,11 @@ class _TargetPill extends StatelessWidget {
     required this.selected,
     required this.onTap,
   });
-
   final String label;
   final String initial;
   final Color color;
   final bool selected;
   final VoidCallback onTap;
-
   @override
   Widget build(BuildContext context) {
     return RepeatTap(
@@ -4355,18 +4206,15 @@ class _TargetPill extends StatelessWidget {
     );
   }
 }
-
 class _ModePill extends StatelessWidget {
   const _ModePill({
     required this.label,
     required this.selected,
     required this.onTap,
   });
-
   final String label;
   final bool selected;
   final VoidCallback onTap;
-
   @override
   Widget build(BuildContext context) {
     return RepeatTap(
@@ -4398,7 +4246,6 @@ class _ModePill extends StatelessWidget {
     );
   }
 }
-
 class _JumpPair extends StatelessWidget {
   const _JumpPair({
     required this.stepLabel,
@@ -4412,7 +4259,6 @@ class _JumpPair extends StatelessWidget {
     required this.onJump,
     this.stack = false,
   });
-
   final String stepLabel;
   final String jumpLabel;
   final String stepSemantics;
@@ -4423,7 +4269,6 @@ class _JumpPair extends StatelessWidget {
   final VoidCallback onStep;
   final VoidCallback onJump;
   final bool stack;
-
   @override
   Widget build(BuildContext context) {
     final step = _StepKey(
@@ -4468,7 +4313,6 @@ class _JumpPair extends StatelessWidget {
     );
   }
 }
-
 String _recentLoss(GameController controller, String playerId) {
   for (final event in controller.lifeLog) {
     if (event.retracted || event.playerId != playerId || event.delta >= 0) {
@@ -4478,7 +4322,6 @@ String _recentLoss(GameController controller, String playerId) {
   }
   return '';
 }
-
 class _DefeatOverlay extends StatefulWidget {
   const _DefeatOverlay({
     required this.playerId,
@@ -4494,7 +4337,6 @@ class _DefeatOverlay extends StatefulWidget {
     required this.onRevive,
     this.onRevenge,
   });
-
   final String playerId;
   final String playerName;
   final List<String> inks;
@@ -4507,11 +4349,9 @@ class _DefeatOverlay extends StatefulWidget {
   final String reason;
   final VoidCallback onRevive;
   final Future<void> Function()? onRevenge;
-
   @override
   State<_DefeatOverlay> createState() => _DefeatOverlayState();
 }
-
 class _DefeatOverlayState extends State<_DefeatOverlay>
     with SingleTickerProviderStateMixin {
   late final AnimationController _enter;
@@ -4520,7 +4360,6 @@ class _DefeatOverlayState extends State<_DefeatOverlay>
   var _closing = false;
   var _sounded = false;
   var _askRevenge = true;
-
   String? get _fallClip => pickClip(
     castPool(
       style: _style,
@@ -4532,7 +4371,6 @@ class _DefeatOverlayState extends State<_DefeatOverlay>
     null,
     widget.playerName.codeUnits.fold<int>(0, (sum, unit) => sum + unit),
   );
-
   @override
   void initState() {
     super.initState();
@@ -4541,7 +4379,6 @@ class _DefeatOverlayState extends State<_DefeatOverlay>
       duration: const Duration(milliseconds: 640),
     );
   }
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -4574,13 +4411,11 @@ class _DefeatOverlayState extends State<_DefeatOverlay>
       _enter.forward();
     }
   }
-
   @override
   void dispose() {
     _enter.dispose();
     super.dispose();
   }
-
   void _revive() {
     if (_closing) return;
     if (_style != FinaleStyle.lotus) {
@@ -4592,7 +4427,6 @@ class _DefeatOverlayState extends State<_DefeatOverlay>
       if (mounted) widget.onRevive();
     });
   }
-
   @override
   Widget build(BuildContext context) {
     final salt = FinaleScope.epitaphFor(
@@ -4836,18 +4670,15 @@ class _DefeatOverlayState extends State<_DefeatOverlay>
     );
   }
 }
-
 class _RevengeAsk extends StatelessWidget {
   const _RevengeAsk({
     required this.banner,
     required this.onYes,
     required this.onNo,
   });
-
   final bool banner;
   final Future<void> Function() onYes;
   final VoidCallback onNo;
-
   @override
   Widget build(BuildContext context) {
     const question = Text(
