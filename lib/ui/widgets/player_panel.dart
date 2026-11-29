@@ -397,7 +397,7 @@ class PlayerPanel extends StatelessWidget {
                       winner: game.winnerLabel() ?? '',
                       loss: _recentLoss(controller, player.id),
                       title: game.defeatTitle(player),
-                      reason: reason ?? 'Hors jeu',
+                      reason: reason ?? tt('out_of_game'),
                       onRevive: () => controller.revivePlayer(player.id),
                       onRevenge: game.victoryBanner() != null &&
                               controller.lastFallenId == player.id

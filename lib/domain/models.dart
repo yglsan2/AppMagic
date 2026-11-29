@@ -995,25 +995,28 @@ class Game {
 
   /// Titre à l’écran : Défaite, Hors jeu, ou le départ.
   String defeatTitle(Player player) {
-    if (player.conceded) return 'A quitté la table';
-    if (commanderLethal(player)) return 'Hors jeu';
-    if (poisonLethal(player)) return 'Hors jeu';
-    if (lifeLethal(player)) return 'Défaite';
-    return 'Hors jeu';
+    if (player.conceded) return tt('left_table');
+    if (commanderLethal(player)) return tt('out_of_game');
+    if (poisonLethal(player)) return tt('out_of_game');
+    if (lifeLethal(player)) return tt('defeat');
+    return tt('out_of_game');
   }
 
   String? lethalBanner(Player player) {
     final reasons = <String>[];
-    if (player.conceded) reasons.add('Concession');
-    if (lifeLethal(player)) reasons.add('Plus de points de vie');
+    if (player.conceded) reasons.add(tt('defeat_reason_concede'));
+    if (lifeLethal(player)) reasons.add(tt('defeat_reason_no_life'));
     if (poisonLethal(player)) {
-      reasons.add('$poisonThreshold marqueurs poison');
+      reasons.add(tt('defeat_reason_poison', {'n': '$poisonThreshold'}));
     }
     if (trackCommanderDamage) {
       for (final entry in player.damageTaken.entries) {
         if (entry.value >= commanderThreshold) {
           reasons.add(
-            'Dégâts de ${_commanderLabel(entry.key)} ($commanderThreshold)',
+            tt('defeat_reason_commander', {
+              'commander': _commanderLabel(entry.key),
+              'threshold': '$commanderThreshold',
+            }),
           );
         }
       }
@@ -1026,6 +1029,37 @@ class Game {
   List<Player> winningPlayers() {
     final standing = alive;
     if (players.length < 2 || standing.isEmpty) return const [];
+    // Traîtrise : la victoire dépend des rôles, pas seulement du dernier vivant.
+    if (format == MatchFormat.treachery &&
+        players.any((p) => p.treacheryRole != TreacheryRole.none)) {
+      final leaderAlive = standing
+          .where((p) => p.treacheryRole == TreacheryRole.leader)
+          .toList();
+      final traitorsAlive = standing
+          .where((p) => p.treacheryRole == TreacheryRole.traitor)
+          .toList();
+      final assassinsAlive = standing
+          .where((p) => p.treacheryRole == TreacheryRole.assassin)
+          .toList();
+      if (leaderAlive.isEmpty) {
+        // Chef mort : le traître vivant gagne, sinon l’assassin vivant.
+        if (traitorsAlive.isNotEmpty) return traitorsAlive;
+        if (assassinsAlive.isNotEmpty) return assassinsAlive;
+        return const [];
+      }
+      final loyalists = standing
+          .where(
+            (p) =>
+                p.treacheryRole == TreacheryRole.leader ||
+                p.treacheryRole == TreacheryRole.guardian,
+          )
+          .toList();
+      // Chef + gardiens gagnent ensemble quand il ne reste qu’eux.
+      if (loyalists.isNotEmpty && loyalists.length == standing.length) {
+        return loyalists;
+      }
+      return const [];
+    }
     if (sharedLife) {
       final teams = <int>{};
       for (var i = 0; i < players.length; i++) {
@@ -1050,9 +1084,9 @@ class Game {
     final winners = winningPlayers();
     if (winners.isEmpty) return null;
     if (winners.length > 1) {
-      return '${winners.map((p) => p.name).join(' & ')} gagnent la partie';
+      return tt('victory_team', {'names': winners.map((p) => p.name).join(' & ')});
     }
-    return '${winners.first.name} gagne la partie';
+    return tt('victory_solo', {'name': winners.first.name});
   }
 
   String _commanderLabel(String commanderId) {
