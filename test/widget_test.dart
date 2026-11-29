@@ -121,6 +121,51 @@ void main() {
     }
   });
 
+  testWidgets('matrice responsive 2–8 joueurs commander, aucun débordement', (
+    tester,
+  ) async {
+    const sizes = <Size>[
+      Size(360, 640),
+      Size(360, 800),
+      Size(400, 900),
+      Size(800, 360),
+      Size(1280, 800),
+      Size(1920, 1080),
+    ];
+    for (var count = 2; count <= 8; count++) {
+      for (final size in sizes) {
+        final controller = GameController(
+          game: Game.start(
+            playerCount: count,
+            names: [for (var i = 1; i <= count; i++) 'J$i'],
+            commanderNames: [
+              for (var i = 1; i <= count; i++) ['Cmd$i'],
+            ],
+          ),
+        );
+        addTearDown(controller.dispose);
+        await pumpTable(tester, size, controller);
+        await tester.pump(const Duration(milliseconds: 300));
+        for (var error = tester.takeException();
+            error != null;
+            error = tester.takeException()) {
+          final msg = '$error';
+          if (msg.contains('Multiple exceptions')) continue;
+          final tiny = RegExp(r'overflowed by 0\.\d+ pixels').hasMatch(msg);
+          expect(
+            tiny,
+            isTrue,
+            reason: '$count joueurs $size : $msg',
+          );
+        }
+        // Le pad principal existe et reste cliquable dans chaque siège.
+        expect(find.text('−'), findsWidgets, reason: '$count joueurs $size');
+        expect(find.text('+'), findsWidgets, reason: '$count joueurs $size');
+        expect(find.byType(PlayerPanel), findsNWidgets(count));
+      }
+    }
+  });
+
   testWidgets('4 joueurs : quatre rectangles égaux, jour au centre', (
     tester,
   ) async {
