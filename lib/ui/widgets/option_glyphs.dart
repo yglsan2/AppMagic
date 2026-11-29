@@ -183,7 +183,8 @@ class OptionMark extends StatelessWidget {
         : (litColor ?? glow ?? markColor(kind));
     final idle = idleColor ??
         Colors.white.withValues(alpha: steady ? 0.92 : 0.55);
-    final ink = lit ? color : idle;
+    // Un bouton « danger » reste coloré même éteint (ex : Abandonner).
+    final ink = lit ? color : (danger ? color.withValues(alpha: 0.9) : idle);
     final sky = dayLight || nightLight;
     final field = dayLight ? const Color(0xFF3A2612) : const Color(0xFF22345C);
     final rim = dayLight ? const Color(0xFFFFD08A) : const Color(0xFF9AAFD6);
@@ -195,9 +196,13 @@ class OptionMark extends StatelessWidget {
         shape: BoxShape.circle,
         color: lit
             ? (sky ? field : color.withValues(alpha: 0.22))
-            : const Color(0xFF2A3038),
+            : (danger
+                  ? color.withValues(alpha: 0.30)
+                  : const Color(0xFF2A3038)),
         border: Border.all(
-          color: lit ? color : idle.withValues(alpha: 0.85),
+          color: lit
+              ? color
+              : (danger ? color : idle.withValues(alpha: 0.85)),
           width: lit ? (sky ? 2.0 : 1.6) : 1.2,
         ),
         boxShadow: !lit

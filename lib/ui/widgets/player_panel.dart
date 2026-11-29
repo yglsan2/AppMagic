@@ -1097,12 +1097,14 @@ class _SeatOptions extends StatelessWidget {
       required String label,
       required bool active,
       required VoidCallback onTap,
+      bool danger = false,
     }) {
       return explain(
         tip,
         LitMark(
           kind: kind,
           lit: active,
+          danger: danger,
           label: label,
           disc: names ? 26 : 28,
           showCaption: names,
@@ -1190,6 +1192,7 @@ class _SeatOptions extends StatelessWidget {
             kind: OptionMarkKind.abandon,
             label: 'Abandonner',
             active: player.conceded,
+            danger: true,
             onTap: () => _confirmAbandon(context, controller, player, haptic),
           )
         : null;
@@ -1478,8 +1481,9 @@ class _LifePad extends StatelessWidget {
     required Color textColor,
     required int jump,
   }) {
+    // Sans hauteur fixe : dans un Row en stretch, le −5/+5 fait la même
+    // hauteur que le gros bouton à côté.
     return SizedBox(
-      height: 44,
       width: double.infinity,
       child: Material(
         color: fill,
@@ -1527,11 +1531,12 @@ class _LifePad extends StatelessWidget {
           children: [
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                      flex: 3,
+                      flex: 2,
                       child: _big(
                         big: '−',
                         fill: const Color(0xFF5C2432).withValues(alpha: 0.92),
@@ -1639,8 +1644,9 @@ class _LifePad extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     // +5 sur le bord intérieur (côté chiffre).
                     if (showFive) ...[
@@ -1656,7 +1662,7 @@ class _LifePad extends StatelessWidget {
                       const SizedBox(width: 4),
                     ],
                     Expanded(
-                      flex: 3,
+                      flex: 2,
                       child: _big(
                         big: '+',
                         fill: _gainStep,
@@ -2781,9 +2787,9 @@ class _StepKey extends StatelessWidget {
     required this.fill,
     required this.foreground,
     required this.onStep,
-    this.width = 62,
-    this.height = 62,
-    this.fontSize = 36,
+    this.width = 66,
+    this.height = 66,
+    this.fontSize = 38,
   });
 
   final String label;
@@ -2977,7 +2983,7 @@ class _BandCmdStrip extends StatelessWidget {
     }
 
     final counters = SizedBox(
-      height: 62,
+      height: 66,
       child: Row(
         children: [
           if (!received)
