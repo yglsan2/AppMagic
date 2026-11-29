@@ -3999,7 +3999,9 @@ class _TurnConsoleState extends State<_TurnConsole> {
             },
           ),
         ),
-        if (showCmd)
+        if (showCmd) ...[
+          // Même espace qu’à deux joueurs entre le pad et les boutons commandant.
+          const SizedBox(height: 6),
           _BandCmdStrip(
             controller: widget.controller,
             seat: widget.seat,
@@ -4010,13 +4012,14 @@ class _TurnConsoleState extends State<_TurnConsole> {
             zone: _zone,
             showTips: widget.showTips,
             endTurn: widget.endTurn,
-          )
+          ),
+        ]
         else if (widget.endTurn != null)
           Align(
             alignment: Alignment.centerRight,
             child: widget.endTurn,
           ),
-          ],
+        ],
         );
       },
     );
