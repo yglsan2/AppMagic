@@ -802,6 +802,32 @@ class _ThreatPanelShellState extends State<ThreatPanelShell>
           },
           child: plate,
         );
+        // La nuit, le joueur actif garde un halo lumineux, hors voile sombre.
+        if (night && widget.active && !widget.defeated) {
+          return Stack(
+            children: [
+              dimmed,
+              IgnorePointer(
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: widget.playerTint.withValues(alpha: 0.9),
+                      width: 2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: widget.playerTint.withValues(alpha: 0.45),
+                        blurRadius: 22,
+                        spreadRadius: 2,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          );
+        }
         return dimmed;
       },
       child: widget.child,

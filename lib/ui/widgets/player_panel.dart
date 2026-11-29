@@ -1497,6 +1497,9 @@ class _LifePad extends StatelessWidget {
             TableAudio.playTouch();
             _delta(jump * 2);
           },
+          // Même effet pâle au clic que les gros −/+ (RepeatTap).
+          highlightColor: Colors.white.withValues(alpha: 0.22),
+          splashColor: Colors.white.withValues(alpha: 0.14),
           borderRadius: BorderRadius.circular(14),
           child: Center(
             child: Text(
@@ -1530,6 +1533,8 @@ class _LifePad extends StatelessWidget {
         final pad = Row(
           children: [
             Expanded(
+              // Côtés plus larges : les −/+ occupent bien l’encart, même à 4.
+              flex: 2,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                 child: Row(
@@ -1566,7 +1571,7 @@ class _LifePad extends StatelessWidget {
               ),
             ),
             Expanded(
-              flex: 2,
+              flex: 3,
               child: Stack(
                 alignment: LifeBelowCenter.of(context)
                     ? Alignment.bottomCenter
@@ -1643,6 +1648,8 @@ class _LifePad extends StatelessWidget {
               ),
             ),
             Expanded(
+              // Côtés plus larges : les −/+ occupent bien l’encart, même à 4.
+              flex: 2,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                 child: Row(

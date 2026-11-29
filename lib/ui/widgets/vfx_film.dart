@@ -54,8 +54,9 @@ VfxFit vfxFit(double width, double height, double scale) {
   }
   final shortest = math.min(width, height);
   // Toujours un peu de marge haut/bas, même au palier fort.
-  final factor = (scale / 1.2).clamp(0.85, 0.96);
-  final side = math.min(shortest * factor, height - 2);
+  // Assez petites pour rester visibles dans les panneaux resserrés.
+  final factor = (scale / 1.2).clamp(0.5, 0.72);
+  final side = math.min(shortest * factor, height * 0.82);
   final pad = math.max(1.0, (height - side) / 2);
   return VfxFit(top: pad, bottom: pad, side: side);
 }

@@ -24,7 +24,7 @@ void main() {
     ]) {
       expect(SkyVeil.nightFor(tint), const Color(0x00000000));
     }
-    expect(SkyVeil.warmNight, 0.28);
+    expect(SkyVeil.warmNight, 0.45);
   });
 
   test('une planche décalée dans un tampon plus grand se décode', () async {

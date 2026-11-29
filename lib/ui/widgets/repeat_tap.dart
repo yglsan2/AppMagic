@@ -51,10 +51,10 @@ class _RepeatTapState extends State<RepeatTap> {
 
   void _reset() {
     _clearTimers();
-    _down = false;
     _origin = null;
     _holdFired = false;
     _cancelled = false;
+    if (_down) setState(() => _down = false);
   }
 
   void _tick() {
@@ -75,7 +75,7 @@ class _RepeatTapState extends State<RepeatTap> {
       behavior: HitTestBehavior.opaque,
       onPointerDown: (event) {
         if (!widget.enabled || _down) return;
-        _down = true;
+        setState(() => _down = true);
         _cancelled = false;
         _holdFired = false;
         _origin = event.position;
@@ -109,7 +109,16 @@ class _RepeatTapState extends State<RepeatTap> {
         _reset();
       },
       onPointerCancel: (_) => _reset(),
-      child: widget.child,
+      // Effet au doigt : le bouton pâlit et s’enfonce légèrement.
+      child: AnimatedOpacity(
+        opacity: _down ? 0.72 : 1.0,
+        duration: const Duration(milliseconds: 90),
+        child: AnimatedScale(
+          scale: _down ? 0.96 : 1.0,
+          duration: const Duration(milliseconds: 90),
+          child: widget.child,
+        ),
+      ),
     );
   }
 }

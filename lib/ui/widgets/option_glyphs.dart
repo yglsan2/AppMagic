@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
+
 import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/repeat_tap.dart';
+
 
 /// Symbole d’une option. Sombre quand elle ne compte pas, allumé quand elle est en jeu.
 enum OptionMarkKind {
@@ -32,6 +34,7 @@ enum OptionMarkKind {
   abandon,
 }
 
+
 OptionMarkKind kindForStat(Stat stat) => switch (stat) {
   Stat.poison => OptionMarkKind.poison,
   Stat.energy => OptionMarkKind.energy,
@@ -48,6 +51,7 @@ OptionMarkKind kindForStat(Stat stat) => switch (stat) {
   Stat.speed => OptionMarkKind.speed,
   Stat.signature => OptionMarkKind.signature,
 };
+
 
 Color markColor(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.sun => const Color(0xFFFFC56B),
@@ -75,6 +79,7 @@ Color markColor(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.abandon => const Color(0xFFC62828),
 };
 
+
 /// Noms sous les logos. Absent : symboles seuls, comme au centre de la table.
 class OptionCaption extends InheritedWidget {
   const OptionCaption({
@@ -83,22 +88,28 @@ class OptionCaption extends InheritedWidget {
     required super.child,
   });
 
+
   final bool names;
+
 
   static bool of(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<OptionCaption>()?.names ??
         false;
   }
 
+
   @override
   bool updateShouldNotify(OptionCaption oldWidget) => names != oldWidget.names;
 }
 
+
 /// Trou laissé au centre, identique quel que soit le nombre de joueurs.
 const skyLane = 52.0;
 
+
 /// Hauteur du bandeau soleil / lune posé entre les joueurs.
 double tableSkySlot(bool names) => names ? 68 : skyLane;
+
 
 /// Nom court sous le symbole. Le dessin porte l’idée, le mot lève le doute.
 String? markCaption(OptionMarkKind kind) => switch (kind) {
@@ -127,6 +138,7 @@ String? markCaption(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.abandon => 'Abandon',
 };
 
+
 String manaSpoken(String key) => switch (key) {
   'W' => 'Mana blanc',
   'U' => 'Mana bleu',
@@ -136,6 +148,7 @@ String manaSpoken(String key) => switch (key) {
   'C' => 'Mana incolore',
   _ => 'Mana',
 };
+
 
 /// Disque : le dessin est toujours lisible, la lueur dit qu’il est en jeu.
 class OptionMark extends StatelessWidget {
@@ -155,6 +168,7 @@ class OptionMark extends StatelessWidget {
     this.nightLight = false,
   });
 
+
   final OptionMarkKind kind;
   final bool lit;
   final double size;
@@ -163,18 +177,23 @@ class OptionMark extends StatelessWidget {
   final Color? glow;
   final bool danger;
 
+
   /// Reste lisible même éteint. Le soleil et la lune sont des boutons, pas un état caché.
   final bool steady;
+
 
   /// Couleur quand le symbole est en jeu. Le gris d’attente est [idleColor].
   final Color? litColor;
   final Color? idleColor;
 
+
   /// Soleil : champ ambre, rayon clair, halo bas. Même construction que la lune.
   final bool dayLight;
 
+
   /// Lune : champ bleu nuit lisible, croissant clair, halo bas.
   final bool nightLight;
+
 
   @override
   Widget build(BuildContext context) {
@@ -237,8 +256,9 @@ class OptionMark extends StatelessWidget {
   }
 }
 
+
 /// Compteur ou interrupteur. Le libellé est lu par l’accessibilité, l’écran montre le symbole.
-class LitMark extends StatelessWidget {
+class LitMark extends StatefulWidget {
   const LitMark({
     super.key,
     required this.kind,
@@ -281,27 +301,63 @@ class LitMark extends StatelessWidget {
   final VoidCallback? onPlus;
 
   @override
+  State<LitMark> createState() => _LitMarkState();
+}
+
+
+class _LitMarkState extends State<LitMark> {
+  // Doigt sur − ou + : la pastille prend une ombre.
+  bool _padDown = false;
+  // Doigt sur la pastille elle-même : elle s’enfonce légèrement.
+  bool _tapDown = false;
+
+
+  @override
   Widget build(BuildContext context) {
+    final kind = widget.kind;
+    final lit = widget.lit;
+    final danger = widget.danger;
+    final glow = widget.glow;
     final color = danger ? dangerCrit : (glow ?? markColor(kind));
     final mark = OptionMark(
       kind: kind,
       lit: lit,
-      size: disc,
-      level: level,
-      letter: letter,
+      size: widget.disc,
+      level: widget.level,
+      letter: widget.letter,
       glow: glow,
       danger: danger,
-      steady: steady,
-      litColor: litColor,
-      idleColor: idleColor,
-      dayLight: dayLight,
-      nightLight: nightLight,
+      steady: widget.steady,
+      litColor: widget.litColor,
+      idleColor: widget.idleColor,
+      dayLight: widget.dayLight,
+      nightLight: widget.nightLight,
     );
-    final caption = showCaption ? markCaption(kind) : null;
+    final caption = widget.showCaption ? markCaption(kind) : null;
     final shown = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        mark,
+        // Ombre portée quand on appuie sur les − / + à côté.
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 90),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: _padDown
+                ? [
+                    BoxShadow(
+                      color: color.withValues(alpha: 0.65),
+                      blurRadius: 14,
+                      spreadRadius: 2,
+                    ),
+                  ]
+                : const [],
+          ),
+          child: AnimatedOpacity(
+            opacity: _padDown ? 0.8 : 1.0,
+            duration: const Duration(milliseconds: 90),
+            child: mark,
+          ),
+        ),
         if (caption != null)
           Text(
             caption,
@@ -311,29 +367,34 @@ class LitMark extends StatelessWidget {
               height: 1.05,
               fontWeight: FontWeight.w800,
               color: lit
-                  ? (litColor ?? glow ?? markColor(kind))
+                  ? (widget.litColor ?? glow ?? markColor(kind))
                   : const Color(0xFF9AA1AB),
             ),
           ),
       ],
     );
+    Widget padButton(VoidCallback tick, IconData icon) => Listener(
+          onPointerDown: (_) => setState(() => _padDown = true),
+          onPointerUp: (_) => setState(() => _padDown = false),
+          onPointerCancel: (_) => setState(() => _padDown = false),
+          child: RepeatTap(
+            onTick: tick,
+            child: SizedBox(
+              width: 28,
+              height: 36,
+              child: Icon(icon, size: 18),
+            ),
+          ),
+        );
     final body = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (onMinus != null)
-          RepeatTap(
-            onTick: onMinus!,
-            child: const SizedBox(
-              width: 28,
-              height: 36,
-              child: Icon(Icons.remove, size: 18),
-            ),
-          ),
+        if (widget.onMinus != null) padButton(widget.onMinus!, Icons.remove),
         shown,
-        if (value != null) ...[
+        if (widget.value != null) ...[
           const SizedBox(width: 4),
           Text(
-            '$value',
+            '${widget.value}',
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w900,
@@ -341,38 +402,45 @@ class LitMark extends StatelessWidget {
             ),
           ),
         ],
-        if (onPlus != null)
-          RepeatTap(
-            onTick: onPlus!,
-            child: const SizedBox(
-              width: 28,
-              height: 36,
-              child: Icon(Icons.add, size: 18),
-            ),
-          ),
+        if (widget.onPlus != null) padButton(widget.onPlus!, Icons.add),
       ],
     );
-    final tappable = onTap == null
+    final tappable = widget.onTap == null
         ? body
-        : Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: onTap,
-              customBorder: const CircleBorder(),
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: body,
+        : Listener(
+            onPointerDown: (_) => setState(() => _tapDown = true),
+            onPointerUp: (_) => setState(() => _tapDown = false),
+            onPointerCancel: (_) => setState(() => _tapDown = false),
+            child: AnimatedScale(
+              // La pastille s’enfonce au toucher (ex : Abandonner).
+              scale: _tapDown ? 0.92 : 1.0,
+              duration: const Duration(milliseconds: 90),
+              child: AnimatedOpacity(
+                opacity: _tapDown ? 0.75 : 1.0,
+                duration: const Duration(milliseconds: 90),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: widget.onTap,
+                    customBorder: const CircleBorder(),
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: body,
+                    ),
+                  ),
+                ),
               ),
             ),
           );
     return Semantics(
-      button: onTap != null || onPlus != null,
+      button: widget.onTap != null || widget.onPlus != null,
       selected: lit,
-      label: label,
+      label: widget.label,
       child: ExcludeSemantics(child: tappable),
     );
   }
 }
+
 
 /// Soleil et lune. L’astre allumé est l’état de la partie. Les deux sombres : on ne le suit pas.
 class DayNightControl extends StatelessWidget {
@@ -386,12 +454,14 @@ class DayNightControl extends StatelessWidget {
     this.disc,
   });
 
+
   final DayState state;
   final VoidCallback onSun;
   final VoidCallback onMoon;
   final bool wide;
   final bool showCaption;
   final double? disc;
+
 
   @override
   Widget build(BuildContext context) {
@@ -430,6 +500,7 @@ class DayNightControl extends StatelessWidget {
   }
 }
 
+
 /// Soleil et lune incrustés entre les joueurs. Le mot n’apparaît que si on le demande.
 class TableSky extends StatelessWidget {
   const TableSky({
@@ -441,11 +512,13 @@ class TableSky extends StatelessWidget {
     this.disc = 30,
   });
 
+
   final DayState state;
   final VoidCallback onSun;
   final VoidCallback onMoon;
   final bool names;
   final double disc;
+
 
   @override
   Widget build(BuildContext context) {
@@ -496,20 +569,25 @@ class TableSky extends StatelessWidget {
   }
 }
 
+
 /// État jour / nuit lu par chaque joueur, quelle que soit la disposition.
 class TableDay extends InheritedWidget {
   const TableDay({super.key, required this.state, required super.child});
 
+
   final DayState state;
+
 
   static DayState of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<TableDay>();
     return scope?.state ?? DayState.unset;
   }
 
+
   @override
   bool updateShouldNotify(TableDay oldWidget) => state != oldWidget.state;
 }
+
 
 /// Voile d’ambiance dans le rectangle du joueur.
 /// Il teinte ce qui est déjà peint. Il ne remplace pas le plateau,
@@ -517,16 +595,21 @@ class TableDay extends InheritedWidget {
 class SkyVeil extends StatelessWidget {
   const SkyVeil({super.key, required this.state, this.tint = const Color(0xFF000000)});
 
+
   final DayState state;
   final Color tint;
 
+
   static const dayTint = Color(0x1CFFF6DE);
+
 
   /// Part de lumière gardée la nuit, pour toutes les couleurs.
   /// Le violet en multiplication décale le plateau : on assombrit ce qui est déjà peint.
-  static const warmNight = 0.28;
+  static const warmNight = 0.45;
+
 
   static Color nightFor(Color tint) => const Color(0x00000000);
+
 
   static ColorFilter warmNightFilter(double scale) {
     return ColorFilter.matrix(<double>[
@@ -537,11 +620,13 @@ class SkyVeil extends StatelessWidget {
     ]);
   }
 
+
   static BlendMode modeFor(DayState state) => switch (state) {
     DayState.night => BlendMode.multiply,
     DayState.day => BlendMode.srcOver,
     DayState.unset => BlendMode.srcOver,
   };
+
 
   @override
   Widget build(BuildContext context) {
@@ -568,11 +653,14 @@ class SkyVeil extends StatelessWidget {
   }
 }
 
+
 class SkyWash extends CustomPainter {
   const SkyWash({required this.color, required this.mode});
 
+
   final Color color;
   final BlendMode mode;
+
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -585,11 +673,13 @@ class SkyWash extends CustomPainter {
     );
   }
 
+
   @override
   bool shouldRepaint(SkyWash oldDelegate) {
     return oldDelegate.color != color || oldDelegate.mode != mode;
   }
 }
+
 
 class _GlyphPainter extends CustomPainter {
   _GlyphPainter({
@@ -599,10 +689,12 @@ class _GlyphPainter extends CustomPainter {
     this.letter,
   });
 
+
   final OptionMarkKind kind;
   final Color color;
   final int? level;
   final String? letter;
+
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -651,6 +743,7 @@ class _GlyphPainter extends CustomPainter {
     }
   }
 
+
   /// Drapeau blanc : abandonner la partie.
   void _flag(Canvas canvas, Size size) {
     final w = size.width;
@@ -668,7 +761,9 @@ class _GlyphPainter extends CustomPainter {
     canvas.drawPath(flag, _fill);
   }
 
+
   Paint get _fill => Paint()..color = color;
+
 
   Paint get _stroke => Paint()
     ..color = color
@@ -676,6 +771,7 @@ class _GlyphPainter extends CustomPainter {
     ..strokeWidth = 1.6
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
+
 
   void _sun(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
@@ -696,6 +792,7 @@ class _GlyphPainter extends CustomPainter {
       );
     }
   }
+
 
   void _moon(Canvas canvas, Size size) {
     final center = Offset(size.width * 0.46, size.height * 0.50);
@@ -718,6 +815,7 @@ class _GlyphPainter extends CustomPainter {
       _fill,
     );
   }
+
 
   void _skull(Canvas canvas, Size size) {
     final w = size.width;
@@ -751,6 +849,7 @@ class _GlyphPainter extends CustomPainter {
     canvas.drawCircle(Offset(w * 0.54, h * 0.56), w * 0.02, eye);
   }
 
+
   void _crown(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
@@ -782,6 +881,7 @@ class _GlyphPainter extends CustomPainter {
     }
   }
 
+
   void _dungeon(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
@@ -806,6 +906,7 @@ class _GlyphPainter extends CustomPainter {
       ..close();
     canvas.drawPath(arrow, _fill);
   }
+
 
   void _purse(Canvas canvas, Size size) {
     final w = size.width;
@@ -847,6 +948,7 @@ class _GlyphPainter extends CustomPainter {
     canvas.drawLine(Offset(w * 0.68, h * 0.18), Offset(w * 0.73, h * 0.08), trident);
   }
 
+
   void _city(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
@@ -862,6 +964,7 @@ class _GlyphPainter extends CustomPainter {
         _fill,
       );
     }
+
 
     house(w * 0.08, h * 0.40, w * 0.24, h * 0.52);
     house(w * 0.36, h * 0.28, w * 0.28, h * 0.46);
@@ -882,6 +985,7 @@ class _GlyphPainter extends CustomPainter {
     canvas.drawPath(arrow, rise);
   }
 
+
   void _bolt(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
@@ -895,6 +999,7 @@ class _GlyphPainter extends CustomPainter {
       ..close();
     canvas.drawPath(path, _fill);
   }
+
 
   void _bars(Canvas canvas, Size size) {
     final paint = _fill;
@@ -921,6 +1026,7 @@ class _GlyphPainter extends CustomPainter {
     );
   }
 
+
   void _coin(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
@@ -944,6 +1050,7 @@ class _GlyphPainter extends CustomPainter {
       Paint()..color = const Color(0xFF140E08),
     );
   }
+
 
   void _token(Canvas canvas, Size size) {
     final w = size.width;
@@ -997,6 +1104,7 @@ class _GlyphPainter extends CustomPainter {
     }
   }
 
+
   void _cloud(Canvas canvas, Size size) {
     final paint = _stroke;
     canvas.drawCircle(Offset(size.width * 0.38, size.height * 0.42), size.width * 0.12, paint);
@@ -1007,6 +1115,7 @@ class _GlyphPainter extends CustomPainter {
     _bolt(canvas, Size(size.width * 0.40, size.height * 0.40));
     canvas.restore();
   }
+
 
   void _pulse(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
@@ -1033,6 +1142,7 @@ class _GlyphPainter extends CustomPainter {
     canvas.drawCircle(center, size.width * 0.045, _fill);
   }
 
+
   void _chevrons(Canvas canvas, Size size) {
     final lit = (level ?? 0).clamp(0, 4);
     for (var i = 0; i < 4; i++) {
@@ -1049,6 +1159,7 @@ class _GlyphPainter extends CustomPainter {
       canvas.drawPath(path, paint);
     }
   }
+
 
   void _ring(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
@@ -1072,6 +1183,7 @@ class _GlyphPainter extends CustomPainter {
     }
   }
 
+
   void _scroll(Canvas canvas, Size size) {
     final rect = RRect.fromRectAndRadius(
       Rect.fromLTWH(size.width * 0.26, size.height * 0.22, size.width * 0.40, size.height * 0.52),
@@ -1089,6 +1201,7 @@ class _GlyphPainter extends CustomPainter {
       _stroke,
     );
   }
+
 
   void _letter(Canvas canvas, Size size) {
     final text = (letter == null || letter!.isEmpty) ? '?' : letter!;
@@ -1111,6 +1224,7 @@ class _GlyphPainter extends CustomPainter {
       ),
     );
   }
+
 
   @override
   bool shouldRepaint(covariant _GlyphPainter oldDelegate) {
