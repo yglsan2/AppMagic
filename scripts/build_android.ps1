@@ -34,7 +34,8 @@ if ($Mode -eq "lite") {
   Copy-Item $pubspec $pubspecBak -Force
   Get-Content $pubspec |
     Where-Object { $_ -notmatch 'assets/vfx/|assets/sfx/' } |
-    Set-Content $pubspec
+    Set-Content "$pubspec.tmp" -Encoding UTF8
+  Move-Item -Force "$pubspec.tmp" $pubspec
   Write-Host "pubspec lite (sans assets/vfx ni assets/sfx)"
 }
 
@@ -64,6 +65,7 @@ try {
 }
 finally {
   if ($Mode -eq "lite" -and (Test-Path $pubspecBak)) {
+    if (Test-Path $pubspec) { Remove-Item $pubspec -Force }
     Move-Item $pubspecBak $pubspec -Force
     flutter pub get | Out-Null
     Write-Host "pubspec.yaml restauré."
