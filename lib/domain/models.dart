@@ -1,6 +1,7 @@
 import 'package:mtg_table/domain/handicap.dart';
 import 'package:mtg_table/l10n/app_lang.dart';
 import 'package:mtg_table/domain/planar_decks.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 enum MatchFormat {
   commander,
@@ -127,16 +128,16 @@ List<String> manaInkList(Iterable<Object?> raw) {
 }
 
 /// Ancien paquet de démo — conservé pour compat lecture sessions.
-const defaultPlaneNames = [
+final defaultPlaneNames = [
   'Rivage des lanternes',
   'Bois murmurant',
-  'Citadelle brisée',
+  tt('s_citadelle_brisee_20cc37'),
   'Sables miroir',
-  'Tourbière pâle',
-  'Crête de foudre',
-  'Archipel voilé',
-  'Bibliothèque noyée',
-  'Nécropole calme',
+  tt('s_tourbiere_pale_c9dd31'),
+  tt('s_crete_de_foudre_7bf396'),
+  tt('s_archipel_voile_43053c'),
+  tt('s_bibliotheque_noyee_c503b1'),
+  tt('s_necropole_calme_33e490'),
   'Bazar des ombres',
   'Jardin de verre',
   'Forges endormies',
@@ -179,17 +180,13 @@ class FormatInfo {
   bool get fixedPlayerCount => minPlayers == maxPlayers;
 }
 
-const formatCatalog = <FormatInfo>[
+final formatCatalog = <FormatInfo>[
   FormatInfo(
     format: MatchFormat.commander,
     label: 'Commander (EDH)',
     detail: '40 points de vie · 2 à 12 joueurs · 21 dégâts du même commandant',
     help:
-        'Un commandant et un deck de 100 cartes. Chacun commence à '
-        '40 points de vie. À quatre comme à deux, un joueur perd aussi '
-        's’il a reçu 21 points de dégâts de combat du même commandant. '
-        'Pour une partie à deux à 20 points de vie, sans cette règle, '
-        'choisissez Duel Commander.',
+        tt('s_un_commandant_et_un_deck_de_100_cartes_chacu_5afa24'),
     startingLife: 40,
     commanderDamage: true,
     commanderTax: true,
@@ -203,9 +200,7 @@ const formatCatalog = <FormatInfo>[
     label: 'Traîtrise (Treachery)',
     detail: 'Commander + rôles secrets (Chef, Traître…)',
     help:
-        'Commander, avec des rôles secrets : Chef, Gardien, Assassin, '
-        'Traître. Chacun gagne selon son rôle. Les points de vie et le '
-        'commandant restent ceux du Commander.',
+        tt('s_commander_avec_des_roles_secrets_chef_gardie_7e7293'),
     startingLife: 40,
     commanderDamage: true,
     commanderTax: true,
@@ -219,10 +214,7 @@ const formatCatalog = <FormatInfo>[
     label: 'Duel Commander',
     detail: '2 joueurs · 20 PV · taxe · sans les 21 dégâts',
     help:
-        'Le face-à-face : toujours deux joueurs, 20 points de vie, avec la '
-        'taxe de commandant, et sans les 21 points de dégâts. Pour jouer à '
-        'deux avec 40 points de vie et cette règle des 21, restez sur '
-        'Commander et choisissez 2 joueurs.',
+        tt('s_le_face_a_face_toujours_deux_joueurs_20_poin_47ef22'),
     startingLife: 20,
     commanderDamage: false,
     commanderTax: true,
@@ -236,9 +228,7 @@ const formatCatalog = <FormatInfo>[
     label: 'Bagarre (Brawl)',
     detail: '25 PV · dégâts de commandant · taxe',
     help:
-        'Un commandant et un deck plus petit, souvent en Standard. '
-        '25 points de vie, avec la taxe. Plutôt une partie courte, '
-        'souvent à deux.',
+        tt('s_un_commandant_et_un_deck_plus_petit_souvent_17bcf0'),
     startingLife: 25,
     commanderDamage: true,
     commanderTax: true,
@@ -250,9 +240,7 @@ const formatCatalog = <FormatInfo>[
     label: 'Construit (60 cartes)',
     detail: '20 PV · deck préparé · sans commandant',
     help:
-        'Standard, Moderne, Pioneer, Legacy… Le deck est prêt avant '
-        'de s’asseoir, en général 60 cartes. 20 points de vie, sans '
-        'commandant.',
+        tt('s_standard_moderne_pioneer_legacy_le_deck_est_ebb719'),
     startingLife: 20,
     commanderDamage: false,
     commanderTax: false,
@@ -264,8 +252,7 @@ const formatCatalog = <FormatInfo>[
     label: 'Limité (draft / scellé)',
     detail: '20 PV · deck du draft · sans commandant',
     help:
-        'Draft ou scellé : le deck se monte sur place, avec les boosters '
-        'ouverts à la table. 20 points de vie, sans commandant.',
+        tt('s_draft_ou_scelle_le_deck_se_monte_sur_place_a_153643'),
     startingLife: 20,
     commanderDamage: false,
     commanderTax: false,
@@ -277,10 +264,7 @@ const formatCatalog = <FormatInfo>[
     label: 'Géant à deux têtes (2HG)',
     detail: '30 PV partagés · équipes de 2',
     help:
-        'Deux équipes de deux. Chaque équipe a un seul total de points '
-        'de vie, ici 30. Quinze marqueurs poison font perdre, pas dix. '
-        'Les dégâts de commandant restent comptés pour chaque joueur. '
-        'Les bonus de deck sont coupés, parce que la vie est commune.',
+        tt('s_deux_equipes_de_deux_chaque_equipe_a_un_seul_73a207'),
     startingLife: 30,
     commanderDamage: true,
     commanderTax: true,
@@ -307,10 +291,7 @@ const formatCatalog = <FormatInfo>[
     label: 'Jumpstart',
     detail: '2 joueurs · 40 PV · decks préfabriqués · sans commandant',
     help:
-        'Deux decks Jumpstart préfabriqués, mélangés et joués tels quels. '
-        '40 points de vie, deux joueurs, sans commandant, sans taxe et '
-        'sans les 21 points de dégâts. Partie rapide, idéale pour '
-        'découvrir.',
+        tt('s_deux_decks_jumpstart_prefabriques_melanges_e_a12a87'),
     startingLife: 40,
     commanderDamage: false,
     commanderTax: false,
@@ -324,9 +305,7 @@ const formatCatalog = <FormatInfo>[
     label: 'Personnalisé',
     detail: 'Points de vie, seuils et options au choix',
     help:
-        'Tout se règle à la main : points de vie, dégâts de commandant, '
-        'taxe, Course planaire, Archennemi. Pratique pour une règle '
-        'maison.',
+        tt('s_tout_se_regle_a_la_main_points_de_vie_degats_f9f486'),
     startingLife: 40,
     commanderDamage: true,
     commanderTax: true,
@@ -760,11 +739,11 @@ class Player {
 
 String treacheryRoleLabel(TreacheryRole role) {
   return switch (role) {
-    TreacheryRole.none => 'Sans rôle',
+    TreacheryRole.none => tt('s_sans_role_eab569'),
     TreacheryRole.leader => 'Chef (Leader)',
     TreacheryRole.guardian => 'Gardien (Guardian)',
     TreacheryRole.assassin => 'Assassin',
-    TreacheryRole.traitor => 'Traître (Traitor)',
+    TreacheryRole.traitor => tt('s_traitre_traitor_2cd7cc'),
   };
 }
 
@@ -1104,7 +1083,7 @@ class Game {
 
   String get currentScheme {
     if (schemes.isEmpty) {
-      return schemeNumber > 0 ? 'Stratagème $schemeNumber' : 'Stratagème';
+      return schemeNumber > 0 ? 'Stratagème $schemeNumber' : tt('s_stratageme_63e57a');
     }
     final index = schemeIndex.clamp(0, schemes.length - 1);
     return schemes[index];

@@ -1,4 +1,5 @@
 import 'package:mtg_table/domain/models.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Textes des bulles d’aide. Affichés seulement si l’aide débutant est allumée.
 class OptionTip {
@@ -10,138 +11,89 @@ class OptionTip {
 
 OptionTip tipPoison(int threshold) => OptionTip(
   'Poison',
-  'La fiole à tête de mort, c’est le poison. À $threshold, le joueur perd la partie '
-      '(10 en général, 15 en Géant à deux têtes ; le seuil se change '
-      'dans Réglages). − et + corrigent le total. Ce n’est pas une perte '
-      'de points de vie.',
+  tt('d_poison_tip', {'threshold': '$threshold'}),
 );
 
-const tipMonarch = OptionTip(
+final tipMonarch = OptionTip(
   'Monarque',
-  'La couronne, c’est le monarque. Personne ne l’est au début. '
-      'Touchez la pastille quand une carte dit '
-      'de devenir le monarque. Une blessure de combat d’une créature adverse '
-      'lui vole la couronne. Au début de votre étape de fin, piochez une carte : '
-      'Fin de tour vous le demande. Personne n’est indétrônable.',
+  tt('s_la_couronne_c_est_le_monarque_personne_ne_l_cb23ea'),
 );
 
-const tipTax = OptionTip(
+final tipTax = OptionTip(
   'Taxe de commandant',
-  'La bourse marquée d’un dollar, avec le trident du commandant. '
-      'Relancer ce commandant depuis la zone de commandement coûte 2 de mana '
-      'de plus à chaque fois. Le nombre affiché est ce coût en plus. '
-      '+ après un lancement, − si on s’est trompé.',
+  tt('s_la_bourse_marquee_d_un_dollar_avec_le_triden_9da579'),
 );
 
-const tipInitiative = OptionTip(
+final tipInitiative = OptionTip(
   'Initiative',
-  'Le donjon percé d’une flèche vers le bas, c’est Undercity. '
-      'Personne ne l’a au début. '
-      'Quand une carte dit « prenez l’initiative », allumez cette option : '
-      'vous entrez dans Undercity, vous avancez d’une salle et vous appliquez '
-      'son effet. Les salles se suivent dans la feuille du joueur : Mine perdue '
-      'ou Ville souterraine. On choisit la porte, l’app ne la choisit pas.\n\n'
-      'Tant que vous l’avez, au début de votre entretien, vous avancez encore '
-      'd’une salle.\n\n'
-      'Pour la perdre : une créature adverse qui vous inflige des dégâts de '
-      'combat la vole. L’app pose la même question que pour la couronne. '
-      'Un commandant qui vous touche en combat compte : l’app la lui donne '
-      'toute seule. Un sort, ou des dégâts hors combat, ne la volent pas.\n\n'
-      'Une seule personne l’a à la fois. Si elle quitte la partie, l’initiative '
-      'va au joueur dont c’est le tour, ou au suivant si c’était lui.',
+  tt('s_le_donjon_perce_d_une_fleche_vers_le_bas_c_e_c2d34d'),
 );
 
-const tipBlessing = OptionTip(
-  'Bénédiction de la Cité',
-  'La cité avec la flèche qui monte, c’est la bénédiction. '
-      'On l’obtient par l’Ascension : dix permanents, puis on la garde '
-      'pour toute la partie. Une fois allumée, elle reste. Pour annuler '
-      'une erreur, utilisez l’historique.',
+final tipBlessing = OptionTip(
+  tt('label_citys_blessing'),
+  tt('s_la_cite_avec_la_fleche_qui_monte_c_est_la_be_2cf422'),
 );
 
-const tipTreasure = OptionTip(
-  'Trésors',
-  'Le coffre, c’est le jeton Trésor. On en sacrifie un pour ajouter un mana de n’importe '
-      'quelle couleur. L’app ne les sacrifie pas toute seule : − quand '
-      'on en dépense un, + quand on en crée.',
+final tipTreasure = OptionTip(
+  tt('s_tresors_eec8ee'),
+  tt('s_le_coffre_c_est_le_jeton_tresor_on_en_sacrif_f63921'),
 );
 
-const tipEnergy = OptionTip(
-  'Énergie',
-  'Marqueurs énergie. On les gagne et on les dépense selon les cartes. '
-      'L’app ne les dépense pas à votre place : − et + suivent le total.',
+final tipEnergy = OptionTip(
+  tt('s_energie_c4debb'),
+  tt('s_marqueurs_energie_on_les_gagne_et_on_les_dep_2233cc'),
 );
 
-const tipExperience = OptionTip(
-  'Expérience',
-  'Marqueurs expérience. Ils restent sur vous, souvent quand une créature '
-      'que vous contrôlez meurt. − et + suivent le total.',
+final tipExperience = OptionTip(
+  tt('s_experience_f21843'),
+  tt('s_marqueurs_experience_ils_restent_sur_vous_so_ddb243'),
 );
 
-const tipStorm = OptionTip(
-  'Tempête',
-  'La tempête copie le sort pour chaque sort déjà lancé avant lui, ce tour-ci. '
-      'Ici, chaque joueur compte les siens. Si le réglage est actif, '
-      'Fin de tour remet à zéro le compteur de celui qui vient de jouer.',
+final tipStorm = OptionTip(
+  tt('s_tempete_83afa8'),
+  tt('s_la_tempete_copie_le_sort_pour_chaque_sort_de_48bf87'),
 );
 
-const tipMana = OptionTip(
+final tipMana = OptionTip(
   'Mana flottant',
-  'Mana encore en réserve : W blanc, U bleu, B noir, R rouge, G vert, '
-      'C incolore. Il disparaît à l’étape de nettoyage. Si « Vider le mana '
-      'en fin de tour » est actif, Fin de tour remet ces cases à zéro.',
+  tt('s_mana_encore_en_reserve_w_blanc_u_bleu_b_noir_91732b'),
 );
 
-const tipRing = OptionTip(
+final tipRing = OptionTip(
   'L’Anneau vous tente',
   'L’anneau est d’abord un filigrane, en quatre quarts. '
       'Chaque tentation en colorie un. Quand les quatre sont pleins, '
       'le dernier palier est atteint. + avance, − corrige.',
 );
 
-const tipRad = OptionTip(
+final tipRad = OptionTip(
   'Radiation',
-  'Le trèfle, c’est la radiation. '
-      'Au début de votre première phase principale, vous meulez autant de cartes '
-      'que de marqueurs, vous perdez 1 point de vie par carte non-terrain, '
-      'puis vous retirez un marqueur. Au début de votre tour, l’app le rappelle. '
-      'Elle ne meule pas et ne retire pas le marqueur toute seule.',
+  tt('s_le_trefle_c_est_la_radiation_au_debut_de_vot_700ebf'),
 );
 
-const tipSpeed = OptionTip(
+final tipSpeed = OptionTip(
   'Vitesse',
-  'De 0 à 4. Elle monte de 1, une seule fois par tour, quand un adversaire '
-      'perd des points de vie pendant votre tour. Un seul + par tour, '
-      'même s’il monte de plusieurs crans d’un coup. Le compteur s’arrête à 4.',
+  tt('s_de_0_a_4_elle_monte_de_1_une_seule_fois_par_53201e'),
 );
 
-const tipSignature = OptionTip(
+final tipSignature = OptionTip(
   'Sort signature',
-  'Format Briseur de serment : le sort choisi avec le planeswalker. '
-      'Le nombre compte les lancements. Le surcoût affiché est ce nombre fois 2. '
-      'Dans la roue crantée, touchez le nom pour le renommer. '
-      'La taxe du planeswalker est le compteur à part.',
+  tt('s_format_briseur_de_serment_le_sort_choisi_ave_80788b'),
 );
 
-const tipCustom = OptionTip(
+final tipCustom = OptionTip(
   'Suivi libre',
-  'Pour un marqueur sans case prévue. Les jetons de table ont déjà la leur. '
-      '− et + changent le nombre. La croix, dans la roue crantée, retire le suivi.',
+  tt('s_pour_un_marqueur_sans_case_prevue_les_jetons_31b21c'),
 );
 
-const tipEndTurn = OptionTip(
+final tipEndTurn = OptionTip(
   'Fin de tour',
-  'Passe la main au joueur suivant. Si vous êtes monarque, l’app demande '
-      'd’abord si la carte du début d’étape de fin est piochée. '
-      'Le mana flottant et la tempête peuvent se vider, selon les réglages.',
+  tt('s_passe_la_main_au_joueur_suivant_si_vous_etes_58eb30'),
 );
 
-const tipGear = OptionTip(
+final tipGear = OptionTip(
   'Options',
-  'Chaque option est un symbole. Il reste sombre tant qu’il ne compte pas, '
-      'et s’allume dans sa couleur dès qu’il est en jeu. Le nombre est à côté. '
-      'Moins et plus corrigent. Le soleil et la lune, dans la barre, sont '
-      'le jour et la nuit de toute la table.',
+  tt('s_chaque_option_est_un_symbole_il_reste_sombre_ed1d79'),
 );
 
 OptionTip tipForStat(Stat stat, Player player) => switch (stat) {
@@ -161,103 +113,77 @@ OptionTip tipForStat(Stat stat, Player player) => switch (stat) {
   Stat.signature => OptionTip(player.signatureName, tipSignature.message),
 };
 
-const tipClue = OptionTip('Indice', 'Jeton Indice. On le sacrifie en général pour piocher.');
-const tipFood = OptionTip('Nourriture', 'Jeton Nourriture. On le sacrifie en général pour gagner des points de vie.');
-const tipBlood = OptionTip('Sang', 'Jeton Sang. On le sacrifie en général pour piocher puis se défausser.');
-const tipTrail = OptionTip('Carte', 'Jeton Carte, celui de l’exploration. On le sacrifie pour chercher un terrain.');
-const tipGold = OptionTip('Or', 'Jeton Or. Il se sacrifie pour un mana de n’importe quelle couleur.');
-const tipPowerstone = OptionTip(
+final tipClue = OptionTip('Indice', tt('s_jeton_indice_on_le_sacrifie_en_general_pour_bad6f6'));
+final tipFood = OptionTip('Nourriture', tt('s_jeton_nourriture_on_le_sacrifie_en_general_p_a78f67'));
+final tipBlood = OptionTip('Sang', tt('s_jeton_sang_on_le_sacrifie_en_general_pour_pi_078259'));
+final tipTrail = OptionTip(tt('s_carte_a2ce94'), 'Jeton Carte, celui de l’exploration. On le sacrifie pour chercher un terrain.');
+final tipGold = OptionTip('Or', 'Jeton Or. Il se sacrifie pour un mana de n’importe quelle couleur.');
+final tipPowerstone = OptionTip(
   'Pierre de puissance',
   'Jeton Pierre de puissance. Il se tape pour un mana incolore, pas pour un sort.',
 );
 
-const tipDayNight = OptionTip(
+final tipDayNight = OptionTip(
   'Jour et nuit',
-  'Le soleil allumé, c’est le jour. La lune allumée, c’est la nuit. '
-      'Les deux sombres : la partie ne suit pas encore le cycle. '
-      'Touchez l’astre voulu. Un second toucher sur l’astre allumé l’éteint, '
-      'si c’était une erreur. La partie passe en nuit si le joueur dont c’est '
-      'le tour n’a lancé aucun sort, et revient au jour s’il en a lancé au moins deux. '
-      'L’app ne compte pas les sorts toute seule.',
+  tt('s_le_soleil_allume_c_est_le_jour_la_lune_allum_4b948f'),
 );
 
-const tipPlane = OptionTip(
+final tipPlane = OptionTip(
   'Course planaire',
-  'Le dé a quatre faces vides, une planeswalk et une chaos. '
-      'Le premier lancer du tour est gratuit, puis chaque suivant coûte 1 de plus. '
-      'Une face planeswalk ne change pas le plan toute seule : Marcher le fait. '
-      'Chaos rappelle le rappel du plan affiché.',
+  tt('s_le_de_a_quatre_faces_vides_une_planeswalk_et_3988d9'),
 );
 
-const tipScheme = OptionTip(
+final tipScheme = OptionTip(
   'Archennemi',
-  'Un joueur est l’archennemi et joue des stratagèmes. Suivant passe au '
-      'prochain. Touchez le nom pour lire l’effet. Le rôle se désigne '
-      'dans la fiche du joueur.',
+  tt('s_un_joueur_est_l_archennemi_et_joue_des_strat_757ae5'),
 );
 
-const tipBounty = OptionTip(
-  'Chasse à la prime',
-  'Chaque joueur a son contrat. Réclamer passe au contrat suivant '
-      'pour le joueur dont c’est le tour. Les autres gardent le leur.',
+final tipBounty = OptionTip(
+  tt('s_chasse_a_la_prime_d90a39'),
+  tt('s_chaque_joueur_a_son_contrat_reclamer_passe_a_6adf8b'),
 );
 
-const tipUndo = OptionTip(
+final tipUndo = OptionTip(
   'Annuler',
-  'Revient d’un cran : points de vie, commandant, poison, monarque, mana. '
-      'Utile juste après une fausse touche.',
+  tt('s_revient_d_un_cran_points_de_vie_commandant_p_17a479'),
 );
 
-const tipRedo = OptionTip(
-  'Rétablir',
+final tipRedo = OptionTip(
+  tt('bar_redo'),
   'Refait l’action que vous venez d’annuler.',
 );
 
-const tipHistory = OptionTip(
+final tipHistory = OptionTip(
   'Historique',
-  'La liste de ce qui a été compté dans cette partie : vies, commandants, journal.',
+  tt('s_la_liste_de_ce_qui_a_ete_compte_dans_cette_p_526f49'),
 );
 
-const tipDice = OptionTip(
-  'Dés',
-  'Dés classiques, dé planaire (course planaire) et pile ou face.',
+final tipDice = OptionTip(
+  tt('bar_dice'),
+  tt('s_des_classiques_de_planaire_course_planaire_e_9df946'),
 );
 
-const tipSalon = OptionTip(
+final tipSalon = OptionTip(
   'Salon',
-  'Quitte la table et revient à l’écran de départ. La partie en cours peut être reprise.',
+  tt('s_quitte_la_table_et_revient_a_l_ecran_de_depa_ee9a15'),
 );
 
-const tipShare = OptionTip(
-  'Partage entre téléphones',
-  'Les deux mains qui se serrent, c’est le partage. '
-      'Ce bouton relie cet écran aux autres téléphones qui ont LifeStack : '
-      'Wi-Fi du lieu avec un QR, groupe isolé de quatre, '
-      'ou salon en ligne si le réseau ne tient pas. '
-      'On choisit ensuite son siège, ou on garde la table entière.',
+final tipShare = OptionTip(
+  tt('s_partage_entre_telephones_7ea84a'),
+  tt('s_les_deux_mains_qui_se_serrent_c_est_le_parta_d96ef7'),
 );
 
-const tipMenu = OptionTip(
+final tipMenu = OptionTip(
   'Menu',
-  'Joueurs, tirage du premier, soleil et lune, recherche de carte, '
-      'réglages, disposition, revanche et remise à zéro. '
-      'Le partage entre téléphones est le bouton des deux mains, à côté.',
+  tt('s_joueurs_tirage_du_premier_soleil_et_lune_rec_d5a8ce'),
 );
 
-const tipLayout = OptionTip(
+final tipLayout = OptionTip(
   'Disposition',
-  'Le soleil et la lune sont au centre, entre les joueurs. '
-      'Logos seuls : le symbole, sans le mot. Logos et noms : le mot sous chaque symbole. '
-      'Façon téléphone : les places autour de cet écran. '
-      'Comptes empilés : tous dans le même sens. '
-      'À trois, sur un grand écran : Table ronde, les trois places à égale distance, '
-      'ou Liste droite, en colonne ou côte à côte selon l’écran. '
-      'À quatre, le partage en quatre écrans est aussi proposé.',
+  tt('s_le_soleil_et_la_lune_sont_au_centre_entre_le_93b3b6'),
 );
 
-const tipAbandon = OptionTip(
+final tipAbandon = OptionTip(
   'Abandonner',
-  'Le drapeau blanc fait abandonner ce joueur : il est hors de la partie, '
-      'avec la mention Concession. Ses points et ses dégâts restent visibles. '
-      'Retouchez le drapeau pour le faire revenir en partie.',
+  tt('s_le_drapeau_blanc_fait_abandonner_ce_joueur_i_582fff'),
 );

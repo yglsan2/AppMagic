@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/recap.dart';
 import 'package:mtg_table/ui/widgets/life_graph.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showGameRecapSheet(
   BuildContext context,
@@ -20,8 +21,8 @@ Future<void> showGameRecapSheet(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'Récap de partie',
+              Text(
+                tt('s_recap_de_partie_db7cb6'),
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 8),
@@ -49,11 +50,11 @@ Future<void> showGameRecapSheet(
                   await Clipboard.setData(ClipboardData(text: text));
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Récap copié — collez-le où vous voulez.')),
+                    SnackBar(content: Text(tt('s_recap_copie_collez_le_ou_vous_voulez_9cc86f'))),
                   );
                 },
                 icon: const Icon(Icons.copy_all),
-                label: const Text('Copier pour partager'),
+                label: Text(tt('s_copier_pour_partager_67f881')),
               ),
             ],
           ),

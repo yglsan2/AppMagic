@@ -6,6 +6,7 @@ import 'package:mtg_table/domain/handicap.dart';
 import 'package:mtg_table/domain/journal_event.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/domain/planar_decks.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class Trail {
   Trail(this.label, this.before);
@@ -1100,7 +1101,7 @@ class GameController extends ChangeNotifier {
   void setHandicapsEnabled(bool enabled) {
     if (game.handicapsEnabled == enabled) return;
     if (game.sharedLife && enabled) return;
-    _commit(enabled ? 'Handicaps activés' : 'Handicaps désactivés', () {
+    _commit(enabled ? tt('s_handicaps_actives_59da0e'): tt('s_handicaps_desactives_dc0127'), () {
       // Recalcule les PV relatifs au nouvel état.
       final befores = [
         for (final player in game.players) player.startingLifeFor(game),
@@ -1321,13 +1322,13 @@ class GameController extends ChangeNotifier {
       roles.add(TreacheryRole.guardian);
     }
     roles.shuffle(Random());
-    _commit('Rôles Traîtrise distribués', () {
+    _commit(tt('s_roles_traitrise_distribues_775226'), () {
       for (var i = 0; i < alive.length; i++) {
         alive[i].treacheryRole = roles[i];
         alive[i].treacheryRevealed = false;
       }
     });
-    flash('Rôles Traîtrise distribués (secrets)');
+    flash(tt('s_roles_traitrise_distribues_secrets_f278ae'));
   }
 
   void revealTreachery(String playerId) {
@@ -1576,7 +1577,7 @@ class GameController extends ChangeNotifier {
     final label = switch (state) {
       DayState.day => 'Jour',
       DayState.night => 'Nuit',
-      DayState.unset => 'Jour / nuit effacé',
+      DayState.unset => tt('s_jour_nuit_efface_b3d429'),
     };
     _commit(label, () => game.dayState = state);
   }
@@ -1722,7 +1723,7 @@ class GameController extends ChangeNotifier {
 
   void rotateSeats() {
     if (game.players.isEmpty) return;
-    _commit('Places tournées', () {
+    _commit(tt('s_places_tournees_00236f'), () {
       game.seatShift = (game.seatShift + 1) % game.players.length;
     });
   }
@@ -1730,7 +1731,7 @@ class GameController extends ChangeNotifier {
   void shuffleSeats() {
     if (game.players.length < 2) return;
     final activeId = game.players[game.activeIndex].id;
-    _commit('Places mélangées', () {
+    _commit(tt('s_places_melangees_19bff6'), () {
       game.players.shuffle(Random());
       game.seatShift = 0;
       final next = game.players.indexWhere((player) => player.id == activeId);
@@ -1761,7 +1762,7 @@ class GameController extends ChangeNotifier {
   void planeswalk() {
     if (game.planechase && game.planes.isNotEmpty) {
       final resolving = isPhenomenon(game.currentPlane);
-      _commit(resolving ? 'Phénomène résolu' : 'Planeswalk', () {
+      _commit(resolving ? tt('s_phenomene_resolu_ec7487'): 'Planeswalk', () {
         if (resolving) {
           final index = game.planeIndex.clamp(0, game.planes.length - 1);
           game.planes.removeAt(index);
@@ -1774,7 +1775,7 @@ class GameController extends ChangeNotifier {
           game.planeIndex = (game.planeIndex + 1) % game.planes.length;
         }
       });
-      final kind = isPhenomenon(game.currentPlane) ? 'Phénomène' : 'Plan';
+      final kind = isPhenomenon(game.currentPlane) ? tt('s_phenomene_fd6ac3'): 'Plan';
       flash('$kind · ${game.currentPlane}');
       return;
     }
@@ -1791,7 +1792,7 @@ class GameController extends ChangeNotifier {
 
   void nextScheme() {
     if (game.schemes.isNotEmpty) {
-      _commit('Stratagème suivant', () {
+      _commit(tt('s_stratageme_suivant_63cb3c'), () {
         game.schemeIndex = (game.schemeIndex + 1) % game.schemes.length;
         game.schemeNumber += 1;
       });
@@ -1976,7 +1977,7 @@ class GameController extends ChangeNotifier {
         game.chessBonusSeconds == settings.chessBonusSeconds;
     if (same) return;
     final bankChanged = game.chessBankSeconds != settings.chessBankSeconds;
-    _commit('Réglages de partie', () {
+    _commit(tt('s_reglages_de_partie_10c1a0'), () {
       game.linkDamageToLife = true;
       game.resetManaOnTurn = settings.resetManaOnTurn;
       game.resetStormOnTurn = settings.resetStormOnTurn;

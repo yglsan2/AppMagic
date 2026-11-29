@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mtg_table/l10n/l10n.dart';
 import 'package:mtg_table/domain/night_session.dart';
 import 'package:mtg_table/domain/night_transfer.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<NightSession?> showCreateOrImportNightSheet(BuildContext context) {
   return showModalBottomSheet<NightSession>(
@@ -62,23 +63,22 @@ class _NightStartSheetState extends State<_NightStartSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Mode soirée',
+            Text(
+              tt('s_mode_soiree_7a272a'),
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 6),
             Text(
-              'Plusieurs tables, un classement commun. '
-              'Partagez le code pour fusionner les résultats entre téléphones.',
+              tt('s_plusieurs_tables_un_classement_commun_partag_152461'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.65)),
             ),
             const SizedBox(height: 14),
             TextField(
               controller: _title,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                labelText: 'Nom de la soirée',
-                hintText: 'Ex. Commander chez Léa',
+              decoration: InputDecoration(
+                labelText: tt('s_nom_de_la_soiree_0e2d25'),
+                hintText: tt('s_ex_commander_chez_lea_0998d5'),
               ),
             ),
             const SizedBox(height: 12),
@@ -117,9 +117,9 @@ class _NightStartSheetState extends State<_NightStartSheet> {
             TextField(
               controller: _import,
               maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'Code MTGN1…',
-                hintText: 'Collez le code d’une autre table',
+              decoration: InputDecoration(
+                labelText: tt('s_code_mtgn1_269169'),
+                hintText: tt('s_collez_le_code_d_une_autre_table_b2ab82'),
               ),
             ),
             if (_error != null) ...[

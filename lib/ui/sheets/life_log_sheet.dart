@@ -3,6 +3,7 @@ import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 enum LifeLogTab { life, commander }
 
@@ -87,9 +88,9 @@ class _LifeLogSheetState extends State<LifeLogSheet>
               padding: const EdgeInsets.fromLTRB(16, 12, 8, 0),
               child: Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Décomptes',
+                      tt('s_decomptes_60c31f'),
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -106,8 +107,8 @@ class _LifeLogSheetState extends State<LifeLogSheet>
             ),
             TabBar(
               controller: _tabs,
-              tabs: const [
-                Tab(text: 'Points de vie'),
+              tabs: [
+                Tab(text: tt('s_points_de_vie_f51898')),
                 Tab(text: 'Commandant'),
               ],
             ),
@@ -117,7 +118,7 @@ class _LifeLogSheetState extends State<LifeLogSheet>
               child: Row(
                 children: [
                   FilterChip(
-                    label: const Text('Tous'),
+                    label: Text(tt('s_tous_3dd16e')),
                     selected: _filterId == null,
                     onSelected: (_) => setState(() => _filterId = null),
                   ),
@@ -173,7 +174,7 @@ class _LifeEntries extends StatelessWidget {
         ? all
         : [for (final e in all) if (e.playerId == filterId) e];
     if (entries.isEmpty) {
-      return const Center(child: Text('Aucun décompte PV pour l’instant.'));
+      return Center(child: Text(tt('s_aucun_decompte_pv_pour_l_instant_13c5d2')));
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -252,7 +253,7 @@ class _CmdEntries extends StatelessWidget {
           e,
     ];
     if (entries.isEmpty) {
-      return const Center(child: Text('Aucun décompte Cdt pour l’instant.'));
+      return Center(child: Text(tt('s_aucun_decompte_cdt_pour_l_instant_4196c9')));
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

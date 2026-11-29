@@ -6,6 +6,7 @@ import 'package:mtg_table/build_flags.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/vfx_film.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 enum FinaleCause { life, poison, commander, leave }
 
@@ -171,14 +172,14 @@ String castToneLabel(CastTone tone) => switch (tone) {
 String castToneHint(CastTone tone) => switch (tone) {
   CastTone.aucune => 'Le rectangle seul. Aucun effet.',
   CastTone.standard => 'Cendre grise, et les cinq couleurs en pentagone.',
-  CastTone.faille => 'Sombre, avec des éclairs.',
-  CastTone.sceau => 'Un cercle gravé, gris.',
+  CastTone.faille => tt('s_sombre_avec_des_eclairs_5dbd3c'),
+  CastTone.sceau => tt('s_un_cercle_grave_gris_7e2204'),
   CastTone.nova => 'Cercles jaunes, une marque dangereuse.',
   CastTone.pilier => 'Des colonnes qui montent.',
-  CastTone.blanc => 'Lumière, soleil, coup saint.',
+  CastTone.blanc => tt('s_lumiere_soleil_coup_saint_a78b41'),
   CastTone.bleu =>
     'Un cercle bleu aux bords blancs, une brume, des gouttes qui grossissent.',
-  CastTone.noir => 'Brume noire, éclairs violets, crânes sombres.',
+  CastTone.noir => tt('s_brume_noire_eclairs_violets_cranes_sombres_45ac5a'),
   CastTone.rouge => 'Flammes et braises.',
   CastTone.vert => 'Une arche de lianes, des ronces hautes, du pollen vert.',
   CastTone.teinte => 'Les couleurs du jeu de ce joueur.',
@@ -219,12 +220,12 @@ CastTone? sharedCast(Iterable<Player> players) {
 
 String finaleStyleLabel(FinaleStyle style) => switch (style) {
   FinaleStyle.mythic => 'Sacre',
-  FinaleStyle.lotus => 'Épitaphe',
+  FinaleStyle.lotus => tt('s_epitaphe_5fb8fc'),
   FinaleStyle.carbon => 'Ciselure',
-  FinaleStyle.arena => 'Arène',
+  FinaleStyle.arena => tt('s_arene_4dcfee'),
   FinaleStyle.seal => 'Sceau',
   FinaleStyle.lean => 'Sobre',
-  FinaleStyle.still => 'Aucune',
+  FinaleStyle.still => tt('s_aucune_99ffba'),
   FinaleStyle.blanc => 'Blanc',
   FinaleStyle.noir => 'Noir',
   FinaleStyle.bleu => 'Bleu',
@@ -239,23 +240,23 @@ String finaleStyleHint(FinaleStyle style) => switch (style) {
   FinaleStyle.lotus =>
     'Une phrase par cause. {nom}, {vainqueur}, {perte}, {cause}.',
   FinaleStyle.carbon =>
-    'Trois traits gravés sur le cadran, nets, puis ils restent.',
+    tt('s_trois_traits_graves_sur_le_cadran_nets_puis_9841eb'),
   FinaleStyle.arena =>
     'Un impact court sur le chiffre, sec et lisible.',
-  FinaleStyle.seal => 'Un cercle se ferme sur le siège, puis reste.',
-  FinaleStyle.lean => 'Gestes très courts. Peu de mouvement, peu d’énergie.',
-  FinaleStyle.still => 'Aucun mouvement. Seulement les messages.',
-  FinaleStyle.blanc => 'Lumière claire. Un cercle doré, puis un soleil.',
-  FinaleStyle.noir => 'Brume noire, éclairs violets, crânes sombres.',
+  FinaleStyle.seal => tt('s_un_cercle_se_ferme_sur_le_siege_puis_reste_55f1b8'),
+  FinaleStyle.lean => tt('s_gestes_tres_courts_peu_de_mouvement_peu_d_en_60267a'),
+  FinaleStyle.still => tt('s_aucun_mouvement_seulement_les_messages_34bb4f'),
+  FinaleStyle.blanc => tt('s_lumiere_claire_un_cercle_dore_puis_un_soleil_2af3f4'),
+  FinaleStyle.noir => tt('s_brume_noire_eclairs_violets_cranes_sombres_45ac5a'),
   FinaleStyle.bleu => 'Un cercle bleu, une brume, des gouttes.',
   FinaleStyle.vert => 'Lianes, ronces et pollen.',
   FinaleStyle.rouge => 'Flammes. Elles grandissent avec les blessures.',
   FinaleStyle.teinte =>
-    'Les couleurs du joueur. Jamais deux fois le même effet d’affilée.',
+    tt('s_les_couleurs_du_joueur_jamais_deux_fois_le_m_fa7683'),
 };
 
 TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
-  FinaleStyle.mythic => const TextStyle(
+  FinaleStyle.mythic => TextStyle(
     fontSize: 36,
     fontWeight: FontWeight.w900,
     letterSpacing: 1.6,
@@ -266,7 +267,7 @@ TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
       Shadow(color: sacreEmber, blurRadius: 16),
     ],
   ),
-  FinaleStyle.lotus => const TextStyle(
+  FinaleStyle.lotus => TextStyle(
     fontSize: 28,
     fontWeight: FontWeight.w600,
     letterSpacing: 0.3,
@@ -276,7 +277,7 @@ TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
       Shadow(color: Color(0xE6000000), offset: Offset(0, 2), blurRadius: 8),
     ],
   ),
-  FinaleStyle.carbon => const TextStyle(
+  FinaleStyle.carbon => TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.w800,
     letterSpacing: 2.2,
@@ -286,7 +287,7 @@ TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
       Shadow(color: Color(0x66000000), offset: Offset(1, 2)),
     ],
   ),
-  FinaleStyle.arena => const TextStyle(
+  FinaleStyle.arena => TextStyle(
     fontSize: 34,
     fontWeight: FontWeight.w900,
     letterSpacing: 0.8,
@@ -296,7 +297,7 @@ TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
       Shadow(color: Color(0xFFFF4D3A), blurRadius: 10),
     ],
   ),
-  FinaleStyle.seal => const TextStyle(
+  FinaleStyle.seal => TextStyle(
     fontSize: 30,
     fontWeight: FontWeight.w800,
     letterSpacing: 2.8,
@@ -305,7 +306,7 @@ TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
       Shadow(color: Color(0xFF3A2410), offset: Offset(0, 2), blurRadius: 6),
     ],
   ),
-  FinaleStyle.lean => const TextStyle(
+  FinaleStyle.lean => TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.w800,
     letterSpacing: 0.4,
@@ -314,13 +315,13 @@ TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
       Shadow(color: Color(0xCC000000), offset: Offset(0, 1), blurRadius: 4),
     ],
   ),
-  FinaleStyle.still => const TextStyle(
+  FinaleStyle.still => TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.w800,
     letterSpacing: 0.2,
     color: Color(0xFFF4F1EA),
   ),
-  FinaleStyle.noir => const TextStyle(
+  FinaleStyle.noir => TextStyle(
     fontSize: 34,
     fontWeight: FontWeight.w800,
     letterSpacing: 0.8,
@@ -333,7 +334,7 @@ TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
   FinaleStyle.bleu ||
   FinaleStyle.vert ||
   FinaleStyle.rouge ||
-  FinaleStyle.teinte => const TextStyle(
+  FinaleStyle.teinte => TextStyle(
     fontSize: 34,
     fontWeight: FontWeight.w900,
     letterSpacing: 0.6,
@@ -346,12 +347,12 @@ TextStyle defeatHeadlineStyle(FinaleStyle style) => switch (style) {
 
 TextStyle defeatDetailStyle(FinaleStyle style) {
   final color = switch (style) {
-    FinaleStyle.mythic => const Color(0xFFFFD0C8),
-    FinaleStyle.lotus => const Color(0xFFCBBBA8),
+    FinaleStyle.mythic => Color(0xFFFFD0C8),
+    FinaleStyle.lotus => Color(0xFFCBBBA8),
     FinaleStyle.carbon => chiselEdge,
-    FinaleStyle.arena => const Color(0xFFFFD5CC),
-    FinaleStyle.seal => const Color(0xFFE7D3A4),
-    _ => const Color(0xFFD5DAE2),
+    FinaleStyle.arena => Color(0xFFFFD5CC),
+    FinaleStyle.seal => Color(0xFFE7D3A4),
+    _ => Color(0xFFD5DAE2),
   };
   return TextStyle(
     fontWeight: FontWeight.w600,
@@ -395,7 +396,7 @@ void _blade(
 
 /// Voile, onde de choc et trait de coup. Le trait traverse le siège puis s’efface.
 class DefeatVeilPainter extends CustomPainter {
-  const DefeatVeilPainter({
+  DefeatVeilPainter({
     required this.veil,
     required this.flash,
     required this.slash,
@@ -411,7 +412,7 @@ class DefeatVeilPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final rect = Offset.zero & size;
-    final frame = RRect.fromRectAndRadius(rect, const Radius.circular(20));
+    final frame = RRect.fromRectAndRadius(rect, Radius.circular(20));
     canvas.save();
     canvas.clipRRect(frame);
     if (cause == FinaleCause.poison) {
@@ -432,7 +433,7 @@ class DefeatVeilPainter extends CustomPainter {
 
     canvas.drawRect(
       rect,
-      Paint()..color = const Color(0xFF2A0610).withValues(alpha: 0.94 * veil),
+      Paint()..color = Color(0xFF2A0610).withValues(alpha: 0.94 * veil),
     );
     canvas.drawRect(
       rect,
@@ -441,10 +442,10 @@ class DefeatVeilPainter extends CustomPainter {
           radius: 0.85,
           colors: [
             sacreCrimson.withValues(alpha: 0.55 * veil),
-            const Color(0xFF4A0A16).withValues(alpha: 0.2 * veil),
+            Color(0xFF4A0A16).withValues(alpha: 0.2 * veil),
             Colors.transparent,
           ],
-          stops: const [0.0, 0.45, 1],
+          stops: [0.0, 0.45, 1],
         ).createShader(rect),
     );
 
@@ -484,8 +485,8 @@ void _poisonFall(Canvas canvas, Rect rect, double veil) {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          const Color(0xFF1E4A34).withValues(alpha: 0.55 * veil),
-          const Color(0xFF07140E).withValues(alpha: 0.94 * veil),
+          Color(0xFF1E4A34).withValues(alpha: 0.55 * veil),
+          Color(0xFF07140E).withValues(alpha: 0.94 * veil),
         ],
       ).createShader(rect),
   );
@@ -494,7 +495,7 @@ void _poisonFall(Canvas canvas, Rect rect, double veil) {
 void _commanderFall(Canvas canvas, Rect rect, double veil) {
   canvas.drawRect(
     rect,
-    Paint()..color = const Color(0xFF1A1208).withValues(alpha: 0.94 * veil),
+    Paint()..color = Color(0xFF1A1208).withValues(alpha: 0.94 * veil),
   );
   canvas.drawRect(
     rect,
@@ -507,7 +508,7 @@ void _commanderFall(Canvas canvas, Rect rect, double veil) {
         ],
       ).createShader(rect),
   );
-  final frame = RRect.fromRectAndRadius(rect.deflate(8), const Radius.circular(16));
+  final frame = RRect.fromRectAndRadius(rect.deflate(8), Radius.circular(16));
   canvas.drawRRect(
     frame,
     Paint()
@@ -519,7 +520,7 @@ void _commanderFall(Canvas canvas, Rect rect, double veil) {
 
 void _foldFall(Canvas canvas, Rect rect, double veil) {
   final h = rect.height * 0.36 * Curves.easeInOut.transform(veil.clamp(0.0, 1.0));
-  final paint = Paint()..color = const Color(0xFF07080C).withValues(alpha: 0.92);
+  final paint = Paint()..color = Color(0xFF07080C).withValues(alpha: 0.92);
   canvas.drawRect(Rect.fromLTWH(rect.left, rect.top, rect.width, h), paint);
   canvas.drawRect(
     Rect.fromLTWH(rect.left, rect.bottom - h, rect.width, h),
@@ -577,7 +578,7 @@ void _slash(
 
 /// Halo doré, double anneau et étincelles au moment de la victoire.
 class WinnerAuraPainter extends CustomPainter {
-  const WinnerAuraPainter({required this.pulse, required this.burst});
+  WinnerAuraPainter({required this.pulse, required this.burst});
 
   final double pulse;
   final double burst;
@@ -586,7 +587,7 @@ class WinnerAuraPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final rect = Offset.zero & size;
-    final frame = RRect.fromRectAndRadius(rect, const Radius.circular(20));
+    final frame = RRect.fromRectAndRadius(rect, Radius.circular(20));
     canvas.save();
     canvas.clipRRect(frame);
 
@@ -599,10 +600,10 @@ class WinnerAuraPainter extends CustomPainter {
         ..color = sacreGoldLight.withValues(alpha: 0.9 * glow),
     );
     final corners = <Offset>[
-      rect.topLeft + const Offset(16, 16),
-      rect.topRight + const Offset(-16, 16),
-      rect.bottomLeft + const Offset(16, -16),
-      rect.bottomRight + const Offset(-16, -16),
+      rect.topLeft + Offset(16, 16),
+      rect.topRight + Offset(-16, 16),
+      rect.bottomLeft + Offset(16, -16),
+      rect.bottomRight + Offset(-16, -16),
     ];
     for (var i = 0; i < corners.length; i++) {
       final twinkle = 0.45 + 0.55 * ((math.sin(glow * math.pi * 2 + i) + 1) / 2);
@@ -619,7 +620,7 @@ class WinnerAuraPainter extends CustomPainter {
 
 /// Balayage doré sur le bandeau, sans agrandir sa place.
 class VictorySweepPainter extends CustomPainter {
-  const VictorySweepPainter({required this.travel});
+  VictorySweepPainter({required this.travel});
 
   final double travel;
 
@@ -636,7 +637,7 @@ class VictorySweepPainter extends CustomPainter {
     canvas.drawRect(
       band,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           colors: [
             Colors.transparent,
             Color(0x446E4A16),
@@ -668,7 +669,7 @@ class VictorySweepPainter extends CustomPainter {
 
 /// Trait de dégâts par-dessus le siège, le temps du coup.
 class HitSlashPainter extends CustomPainter {
-  const HitSlashPainter({required this.slash, this.strength = 1});
+  HitSlashPainter({required this.slash, this.strength = 1});
 
   final double slash;
   final double strength;
@@ -678,7 +679,7 @@ class HitSlashPainter extends CustomPainter {
     if (size.isEmpty) return;
     final rect = Offset.zero & size;
     canvas.save();
-    canvas.clipRRect(RRect.fromRectAndRadius(rect, const Radius.circular(20)));
+    canvas.clipRRect(RRect.fromRectAndRadius(rect, Radius.circular(20)));
     _slash(canvas, rect, slash, sacreIvory, sacreEmber, span: strength);
     canvas.restore();
   }
@@ -691,7 +692,7 @@ class HitSlashPainter extends CustomPainter {
 
 /// Trois traits gravés : un sillon sombre, puis un filet clair.
 class ChiselPainter extends CustomPainter {
-  const ChiselPainter({required this.progress, this.plain = false});
+  ChiselPainter({required this.progress, this.plain = false});
 
   final double progress;
   final bool plain;
@@ -700,7 +701,7 @@ class ChiselPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final rect = Offset.zero & size;
-    final frame = RRect.fromRectAndRadius(rect, const Radius.circular(20));
+    final frame = RRect.fromRectAndRadius(rect, Radius.circular(20));
     canvas.save();
     canvas.clipRRect(frame);
     canvas.drawRect(
@@ -763,12 +764,12 @@ void _engrave(Canvas canvas, Offset start, Offset end, double alpha) {
     ..lineTo(start.dx - lit.dx * groove, start.dy - lit.dy * groove)
     ..close();
   canvas.drawPath(
-    path.shift(const Offset(1, 1.4)),
+    path.shift(Offset(1, 1.4)),
     Paint()..color = chiselGroove.withValues(alpha: 0.85 * alpha),
   );
   canvas.drawPath(
     path,
-    Paint()..color = const Color(0xFF0A0C10).withValues(alpha: 0.96 * alpha),
+    Paint()..color = Color(0xFF0A0C10).withValues(alpha: 0.96 * alpha),
   );
   _blade(
     canvas,
@@ -782,7 +783,7 @@ void _engrave(Canvas canvas, Offset start, Offset end, double alpha) {
 
 /// Assombrissement net, filet clair en haut, le texte vient ensuite.
 class EpitaphVeilPainter extends CustomPainter {
-  const EpitaphVeilPainter({required this.progress});
+  EpitaphVeilPainter({required this.progress});
 
   final double progress;
 
@@ -792,7 +793,7 @@ class EpitaphVeilPainter extends CustomPainter {
     final rect = Offset.zero & size;
     final t = Curves.easeInOutCubic.transform(progress.clamp(0.0, 1.0));
     canvas.save();
-    canvas.clipRRect(RRect.fromRectAndRadius(rect, const Radius.circular(20)));
+    canvas.clipRRect(RRect.fromRectAndRadius(rect, Radius.circular(20)));
     canvas.drawRect(
       rect,
       Paint()
@@ -800,7 +801,7 @@ class EpitaphVeilPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            const Color(0xFF1C1916).withValues(alpha: 0.94 * t),
+            Color(0xFF1C1916).withValues(alpha: 0.94 * t),
             epitaphInk.withValues(alpha: 0.97 * t),
           ],
         ).createShader(rect),
@@ -814,7 +815,7 @@ class EpitaphVeilPainter extends CustomPainter {
             Colors.transparent,
             Colors.black.withValues(alpha: 0.42 * t),
           ],
-          stops: const [0.42, 1],
+          stops: [0.42, 1],
         ).createShader(rect),
     );
     final top = _snap(rect.top + rect.height * 0.14);
@@ -853,7 +854,7 @@ void _rule(Canvas canvas, double left, double right, double y, double alpha) {
 
 /// Cercle qui se trace, puis un point au centre.
 class SealPainter extends CustomPainter {
-  const SealPainter({required this.progress, this.gold = false});
+  SealPainter({required this.progress, this.gold = false});
 
   final double progress;
   final bool gold;
@@ -862,15 +863,15 @@ class SealPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty || progress <= 0) return;
     final rect = Offset.zero & size;
-    final color = gold ? accentGold : const Color(0xFFB42336);
-    final highlight = gold ? sacreGoldLight : const Color(0xFFFFD5DC);
+    final color = gold ? accentGold : Color(0xFFB42336);
+    final highlight = gold ? sacreGoldLight : Color(0xFFFFD5DC);
     canvas.save();
-    canvas.clipRRect(RRect.fromRectAndRadius(rect, const Radius.circular(20)));
+    canvas.clipRRect(RRect.fromRectAndRadius(rect, Radius.circular(20)));
     final radius = size.shortestSide * 0.28;
     final arc = Rect.fromCircle(center: rect.center, radius: radius);
     final sweep = math.pi * 2 * progress.clamp(0.0, 1.0);
     canvas.drawArc(
-      arc.shift(const Offset(0, 1.6)),
+      arc.shift(Offset(0, 1.6)),
       -math.pi / 2,
       sweep,
       false,
@@ -878,7 +879,7 @@ class SealPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 4
         ..strokeCap = StrokeCap.round
-        ..color = const Color(0xFF1A0A0C).withValues(alpha: 0.55),
+        ..color = Color(0xFF1A0A0C).withValues(alpha: 0.55),
     );
     canvas.drawArc(
       arc,
@@ -922,7 +923,7 @@ class SealPainter extends CustomPainter {
       canvas.drawCircle(
         rect.center.translate(0, 1.1),
         dot,
-        Paint()..color = const Color(0xFF1A0A0C).withValues(alpha: 0.5),
+        Paint()..color = Color(0xFF1A0A0C).withValues(alpha: 0.5),
       );
       canvas.drawCircle(rect.center, dot, Paint()..color = color);
       canvas.drawCircle(
@@ -942,7 +943,7 @@ class SealPainter extends CustomPainter {
 
 /// Un impact horizontal, court, au milieu du cadran.
 class ArenaStrikePainter extends CustomPainter {
-  const ArenaStrikePainter({required this.progress});
+  ArenaStrikePainter({required this.progress});
 
   final double progress;
 
@@ -963,15 +964,15 @@ class ArenaStrikePainter extends CustomPainter {
         height: 5 * span,
       ),
       Paint()
-        ..color = const Color(0xFFFF4D3A).withValues(alpha: 0.28 * span)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2),
+        ..color = Color(0xFFFF4D3A).withValues(alpha: 0.28 * span)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 2),
     );
     _blade(
       canvas,
       left.translate(0, _hairline()),
       right.translate(0, _hairline()),
       width: 2.2,
-      color: const Color(0xFF4A1020),
+      color: Color(0xFF4A1020),
       alpha: 0.55 * span,
     );
     _blade(
@@ -979,7 +980,7 @@ class ArenaStrikePainter extends CustomPainter {
       left,
       right,
       width: _hairline() + 0.5,
-      color: const Color(0xFFFFF7F4),
+      color: Color(0xFFFFF7F4),
       alpha: 0.96 * span,
     );
     if (span > 0.45) {
@@ -990,7 +991,7 @@ class ArenaStrikePainter extends CustomPainter {
           end.translate(0, -3.5),
           end.translate(0, 3.5),
           width: _hairline(),
-          color: const Color(0xFFFFD0C8),
+          color: Color(0xFFFFD0C8),
           alpha: 0.85 * tick,
         );
       }
@@ -1004,7 +1005,7 @@ class ArenaStrikePainter extends CustomPainter {
 
 /// Le chiffre coupé : une diagonale, une croix, ou trois coches.
 class CutNumberPainter extends CustomPainter {
-  const CutNumberPainter({
+  CutNumberPainter({
     required this.life,
     required this.cause,
     required this.open,
@@ -1096,23 +1097,23 @@ Path _dialHalf(Rect box, {required bool upper}) {
 
 /// Citation du domaine public, avec le nom de l’auteur.
 class CitedVerse {
-  const CitedVerse(this.line, this.author);
+  CitedVerse(this.line, this.author);
 
   final String line;
   final String author;
 }
 
-const _victories = <CitedVerse>[
+final _victories = <CitedVerse>[
   CitedVerse(
-    'À vaincre sans péril, on triomphe sans gloire.',
+    tt('s_a_vaincre_sans_peril_on_triomphe_sans_gloire_7a6e04'),
     'Pierre Corneille',
   ),
   CitedVerse(
-    'La valeur n’attend point le nombre des années.',
+    tt('s_la_valeur_n_attend_point_le_nombre_des_annee_1ef87d'),
     'Pierre Corneille',
   ),
   CitedVerse(
-    'Je suis maître de moi comme de l’univers.',
+    tt('s_je_suis_maitre_de_moi_comme_de_l_univers_ece72f'),
     'Pierre Corneille',
   ),
   CitedVerse(
@@ -1124,35 +1125,35 @@ const _victories = <CitedVerse>[
     'Joachim du Bellay',
   ),
   CitedVerse(
-    'Le vent se lève !… Il faut tenter de vivre !',
-    'Paul Valéry',
+    tt('s_le_vent_se_leve_il_faut_tenter_de_vivre_f477fe'),
+    tt('s_paul_valery_3c3b20'),
   ),
-  CitedVerse('Veni, vidi, vici.', 'Jules César'),
+  CitedVerse('Veni, vidi, vici.', tt('s_jules_cesar_c020ae')),
 ];
 
-const _defeats = <CitedVerse>[
+final _defeats = <CitedVerse>[
   CitedVerse(
     'Seul, le silence est grand ; tout le reste est faiblesse.',
     'Alfred de Vigny',
   ),
   CitedVerse(
-    'Gémir, pleurer, prier, est également lâche.',
+    tt('s_gemir_pleurer_prier_est_egalement_lache_fed630'),
     'Alfred de Vigny',
   ),
   CitedVerse(
-    'Ô Mort, vieux capitaine, il est temps ! levons l’ancre !',
+    tt('s_o_mort_vieux_capitaine_il_est_temps_levons_l_ed1d35'),
     'Charles Baudelaire',
   ),
   CitedVerse(
-    'Un seul être vous manque, et tout est dépeuplé !',
+    tt('s_un_seul_etre_vous_manque_et_tout_est_depeupl_6aa9a6'),
     'Alphonse de Lamartine',
   ),
   CitedVerse(
-    'Et rose elle a vécu ce que vivent les roses,\nL’espace d’un matin.',
-    'François de Malherbe',
+    tt('s_et_rose_elle_a_vecu_ce_que_vivent_les_roses_8b3251'),
+    tt('s_francois_de_malherbe_3bdfd1'),
   ),
   CitedVerse(
-    'Tout m’afflige et me nuit, et conspire à me nuire.',
+    tt('s_tout_m_afflige_et_me_nuit_et_conspire_a_me_n_7fbb15'),
     'Jean Racine',
   ),
 ];

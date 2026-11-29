@@ -21,6 +21,7 @@ import 'package:mtg_table/ui/help/option_help.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
 import 'package:mtg_table/ui/widgets/option_glyphs.dart';
 import 'package:mtg_table/ui/widgets/repeat_tap.dart';
+import 'package:mtg_table/l10n/tt.dart';
 /// Fin de tour. Si le joueur actif est monarque, on lui demande d’abord
 /// s’il a pioché la carte de son étape de fin.
 Future<void> endPlayerTurn(
@@ -36,13 +37,12 @@ Future<void> endPlayerTurn(
       builder: (context) => AlertDialog(
         title: Text(context.t('monarch_end_step_title')),
         content: Text(
-          '${active.name}, vous êtes monarque. Au début de cette étape, '
-          'vous piochiez une carte. C’est fait ?',
+          tt('d_monarch_step', {'name': active.name}),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Pas encore'),
+            child: Text(tt('s_pas_encore_70d57b')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
@@ -1095,7 +1095,7 @@ class _SeatOptions extends StatelessWidget {
         toggle(
           tip: tipBlessing,
           kind: OptionMarkKind.blessing,
-          label: 'Bénédiction de la Cité',
+          label: tt('label_citys_blessing'),
           active: true,
           onTap: () {
             controller.toggleBlessing(player.id);
@@ -1258,8 +1258,7 @@ class _SeatOptions extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         title: const Text('Abandonner ?'),
         content: Text(
-          '${player.name} sera hors de la partie (Concession). '
-          'Ses points et ses dégâts restent visibles.',
+          tt('d_concede', {'name': player.name}),
         ),
         actions: [
           TextButton(
@@ -1284,16 +1283,16 @@ class _SeatOptions extends StatelessWidget {
 }
 String _statShort(Stat stat, Player player) => switch (stat) {
   Stat.poison => 'Poison',
-  Stat.energy => 'Énergie',
+  Stat.energy => tt('s_energie_c4debb'),
   Stat.experience => 'XP',
   Stat.rad => 'Rad',
   Stat.speed => 'Vitesse',
-  Stat.treasure => 'Trésors',
-  Stat.storm => 'Tempête',
+  Stat.treasure => tt('s_tresors_eec8ee'),
+  Stat.storm => tt('s_tempete_83afa8'),
   Stat.clue => 'Indice',
   Stat.food => 'Nourriture',
   Stat.blood => 'Sang',
-  Stat.trail => 'Carte',
+  Stat.trail => tt('s_carte_a2ce94'),
   Stat.gold => 'Or',
   Stat.powerstone => 'Pierre',
   Stat.signature => player.signatureName,
@@ -1453,7 +1452,7 @@ class _LifePad extends StatelessWidget {
                         textColor: const Color(0xFFFFE4E8),
                         step: -1,
                         semantics: opponent
-                            ? 'Retirer un point à ${target.name}'
+                            ? tt('d_remove_point', {'name': target.name})
                             : 'Retirer un point de ma vie',
                       ),
                     ),
@@ -1504,8 +1503,7 @@ class _LifePad extends StatelessWidget {
                         context,
                         title: 'PV de ${target.name}',
                         subtitle: target.id == seatPlayer.id
-                            ? '− enlève un point, + le rend.'
-                            : 'Vie de l’adversaire. − enlève, + rend.',
+                            ? tt('my_life_help'): tt('s_vie_de_l_adversaire_enleve_rend_0c2199'),
                         listenable: controller,
                         current: () => controller.playerById(target.id).life,
                         onDelta: (delta) => controller.addLife(
@@ -1633,7 +1631,7 @@ class _CountHistory extends StatelessWidget {
         );
         if (rows.isEmpty) {
           return Text(
-            '− enlève un point · + le rend',
+            tt('s_enleve_un_point_le_rend_fa2340'),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
@@ -1883,8 +1881,7 @@ class _CommanderStrip extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 4, left: 2),
           child: Text(
             outgoing
-                ? 'Commandant · − enlève 1 vie · + rend'
-                : 'Commandant reçu · − enlève · + rend',
+                ? tt('s_commandant_enleve_1_vie_rend_295479'): tt('s_commandant_recu_enleve_rend_3c60f1'),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -2070,7 +2067,7 @@ class _CmdChipState extends State<_CmdChip> {
                           key: ValueKey('chip-minus-$defenderId-$commanderId'),
                           icon: Icons.remove_rounded,
                           label: 'ENLEVER 1',
-                          tooltip: 'Enlève 1 point de commandant et 1 vie',
+                          tooltip: tt('s_enleve_1_point_de_commandant_et_1_vie_59c157'),
                           foreground: const Color(0xFFFFF0F2),
                           background: const Color(0xFFB03A4A),
                           wide: true,
@@ -2125,7 +2122,7 @@ class _CmdChipState extends State<_CmdChip> {
                           key: ValueKey('chip-plus-$defenderId-$commanderId'),
                           icon: Icons.add_rounded,
                           label: 'RENDRE 1',
-                          tooltip: 'Rend 1 point de commandant et 1 vie',
+                          tooltip: tt('s_rend_1_point_de_commandant_et_1_vie_4529ce'),
                           foreground: const Color(0xFFE8FFF2),
                           background: const Color(0xFF1F8A58),
                           wide: true,
@@ -2134,7 +2131,7 @@ class _CmdChipState extends State<_CmdChip> {
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          'Maintenez pour enchaîner · dehors = fermer',
+                          tt('s_maintenez_pour_enchainer_dehors_fermer_ee3fdf'),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 12,
@@ -2180,7 +2177,7 @@ class _CmdChipState extends State<_CmdChip> {
                     Expanded(
                       child: Semantics(
                         button: true,
-                        label: 'Enlever un point de commandant',
+                        label: tt('s_enlever_un_point_de_commandant_4b7cc1'),
                         child: RepeatTap(
                           onTick: () => _hit(1),
                           child: ColoredBox(
@@ -2206,7 +2203,7 @@ class _CmdChipState extends State<_CmdChip> {
                     Expanded(
                       child: Semantics(
                         button: true,
-                        label: 'Enlever cinq points de commandant',
+                        label: tt('s_enlever_cinq_points_de_commandant_ce54f4'),
                         child: RepeatTap(
                           onTick: () => _hit(5),
                           child: const ColoredBox(
@@ -2328,7 +2325,7 @@ class _CmdChipState extends State<_CmdChip> {
                     Expanded(
                       child: Semantics(
                         button: true,
-                        label: 'Rendre un point de commandant',
+                        label: tt('s_rendre_un_point_de_commandant_cfcb6f'),
                         child: RepeatTap(
                           onTick: () => _hit(-1),
                           child: ColoredBox(
@@ -2354,7 +2351,7 @@ class _CmdChipState extends State<_CmdChip> {
                     Expanded(
                       child: Semantics(
                         button: true,
-                        label: 'Rendre cinq points de commandant',
+                        label: tt('s_rendre_cinq_points_de_commandant_796feb'),
                         child: RepeatTap(
                           onTick: () => _hit(-5),
                           child: const ColoredBox(
@@ -2494,7 +2491,7 @@ class _OwnLifeRow extends StatelessWidget {
           children: [
             _StepKey(
               label: '−',
-              semantics: 'Enlever un point de vie personnel',
+              semantics: tt('s_enlever_un_point_de_vie_personnel_ead1bf'),
               fill: const Color(0xFF5C2432),
               foreground: const Color(0xFFFFE4E8),
               onStep: () {
@@ -2526,7 +2523,7 @@ class _OwnLifeRow extends StatelessWidget {
                       onTap: () => showAmountSheet(
                         context,
                         title: 'Mes PV',
-                        subtitle: '− enlève un point, + le rend.',
+                        subtitle: tt('my_life_help'),
                         listenable: controller,
                         current: () => controller.playerById(player.id).life,
                         onDelta: (delta) => controller.addLife(player.id, delta),
@@ -2539,7 +2536,7 @@ class _OwnLifeRow extends StatelessWidget {
             ),
             _StepKey(
               label: '+',
-              semantics: 'Ajouter un point de vie personnel',
+              semantics: tt('s_ajouter_un_point_de_vie_personnel_94ced4'),
               fill: _gainStep,
               foreground: _gainInk,
               onStep: () {
@@ -2759,7 +2756,7 @@ class _ReceivedCommanders extends StatelessWidget {
         child: Row(
           children: [
             Text(
-              'Reçu',
+              tt('s_recu_354864'),
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
@@ -2843,13 +2840,11 @@ class _BandCmdStrip extends StatelessWidget {
           if (!received)
             HelpTip(
               enabled: showTips,
-              title: 'Commandant infligé',
+              title: tt('s_commandant_inflige_f6b5d2'),
               message:
-                  'Tes commandants, sur les profils choisis plus haut. '
-                  '− et −5 retirent cette vie à chaque cible. '
-                  '+ et +5 la rendent.',
+                  tt('s_tes_commandants_sur_les_profils_choisis_plus_f8afae'),
               child: Text(
-                'Infligé',
+                tt('s_inflige_4dc762'),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w900,
@@ -3589,7 +3584,7 @@ class _BandHeader extends StatelessWidget {
                           onTap: () => showAmountSheet(
                             context,
                             title: 'Mes PV',
-                            subtitle: '− enlève un point, + le rend.',
+                            subtitle: tt('my_life_help'),
                             listenable: controller,
                             current: () =>
                                 controller.playerById(player.id).life,
@@ -3611,9 +3606,7 @@ class _BandHeader extends StatelessWidget {
                   enabled: showTips,
                   title: 'Mes PV',
                   message:
-                      'Ta vie, rien que la tienne. − enlève un point, '
-                      '+ en rend un. Le gros compteur plus bas change '
-                      'les joueurs choisis avec leur badge.',
+                      tt('s_ta_vie_rien_que_la_tienne_enleve_un_point_en_923df7'),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Column(
@@ -3639,7 +3632,7 @@ class _BandHeader extends StatelessWidget {
                           onTap: () => showAmountSheet(
                             context,
                             title: 'Mes PV',
-                            subtitle: '− enlève un point, + le rend.',
+                            subtitle: tt('my_life_help'),
                             listenable: controller,
                             current: () =>
                                 controller.playerById(player.id).life,
@@ -3656,7 +3649,7 @@ class _BandHeader extends StatelessWidget {
               ),
               _StepKey(
                 label: '−',
-                semantics: 'Enlever un point de vie personnel',
+                semantics: tt('s_enlever_un_point_de_vie_personnel_ead1bf'),
                 fill: const Color(0xFF5C2432),
                 foreground: const Color(0xFFFFE4E8),
                 width: button,
@@ -3668,7 +3661,7 @@ class _BandHeader extends StatelessWidget {
               ),
               _StepKey(
                 label: '+',
-                semantics: 'Ajouter un point de vie personnel',
+                semantics: tt('s_ajouter_un_point_de_vie_personnel_94ced4'),
                 fill: _gainStep,
                 foreground: _gainInk,
                 width: button,
@@ -3826,10 +3819,7 @@ class _TurnConsoleState extends State<_TurnConsole> {
                   longPress: false,
                   title: 'Adversaires',
                   message:
-                      'Choisis un ou plusieurs joueurs. Le compteur affiché '
-                      'est le leur. − et + retirent ou rendent le même nombre '
-                      'sur chaque compteur sélectionné. Tous adv. = les '
-                      'adversaires. Tous = toute la table, toi compris.',
+                      tt('s_choisis_un_ou_plusieurs_joueurs_le_compteur_fdb238'),
                   child: NotificationListener<ScrollStartNotification>(
                   onNotification: (notice) {
                     if (notice.dragDetails != null) TableAudio.playSlide();
@@ -3839,13 +3829,13 @@ class _TurnConsoleState extends State<_TurnConsole> {
                   scrollDirection: Axis.horizontal,
                   children: [
                     _ModePill(
-                      label: 'Tous adv.',
+                      label: tt('s_tous_adv_a08762'),
                       selected: allOn,
                       onTap: () => _allOpponents(opponents),
                     ),
                     const SizedBox(width: 6),
                     _ModePill(
-                      label: 'Tous',
+                      label: tt('s_tous_3dd16e'),
                       selected: _zone,
                       onTap: _toggleZone,
                     ),
@@ -3879,11 +3869,9 @@ class _TurnConsoleState extends State<_TurnConsole> {
               HelpTip(
                 enabled: widget.showTips,
                 longPress: false,
-                title: 'Points du profil choisi',
+                title: tt('s_points_du_profil_choisi_529350'),
                 message:
-                    '− retire 1, −5 retire 5, sur le compteur de chaque '
-                    'joueur sélectionné. 30, 35 et 39 moins 5 deviennent '
-                    '25, 30 et 34.',
+                    tt('s_retire_1_5_retire_5_sur_le_compteur_de_chaqu_cba828'),
                 child: _JumpPair(
                   stepLabel: '−',
                   jumpLabel: '−5',
@@ -3929,10 +3917,9 @@ class _TurnConsoleState extends State<_TurnConsole> {
               HelpTip(
                 enabled: widget.showTips,
                 longPress: false,
-                title: 'Points du profil choisi',
+                title: tt('s_points_du_profil_choisi_529350'),
                 message:
-                    '+ rend 1, +5 rend 5, sur le compteur de chaque '
-                    'joueur sélectionné, sans les aligner sur le même total.',
+                    tt('s_rend_1_5_rend_5_sur_le_compteur_de_chaque_jo_986774'),
                 child: _JumpPair(
                   stepLabel: '+',
                   jumpLabel: '+5',
@@ -4069,8 +4056,7 @@ class _OneLife extends StatelessWidget {
               context,
               title: player.name,
               subtitle: player.id == seatId
-                  ? 'Tes points. − enlève, + rend.'
-                  : 'Points de ce joueur. − enlève, + rend.',
+                  ? tt('s_tes_points_enleve_rend_92e774'): tt('s_points_de_ce_joueur_enleve_rend_ae1c25'),
               listenable: controller,
               current: () => controller.playerById(player.id).life,
               onDelta: (delta) => controller.addLife(player.id, delta),

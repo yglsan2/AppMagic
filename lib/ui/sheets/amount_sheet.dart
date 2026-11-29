@@ -3,6 +3,7 @@ import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
 import 'package:mtg_table/ui/widgets/repeat_tap.dart';
 import 'package:mtg_table/ui/widgets/table_audio.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showAmountSheet(
   BuildContext context, {
@@ -185,7 +186,7 @@ class _AmountSheetState extends State<AmountSheet> {
                               widget.onDelta(amount);
                             },
                       child: Text(
-                        amount == null ? 'Ajouter' : 'Ajouter $amount',
+                        amount == null ? tt('s_ajouter_18d925'): 'Ajouter $amount',
                       ),
                     ),
                   ),
@@ -196,7 +197,7 @@ class _AmountSheetState extends State<AmountSheet> {
                 width: double.infinity,
                 child: FilledButton.tonal(
                   onPressed: amount == null ? null : () => widget.onSet(amount),
-                  child: Text(amount == null ? 'Définir' : 'Définir à $amount'),
+                  child: Text(amount == null ? tt('amount_set') : tt('amount_set_to', {'n': '$amount'})),
                 ),
               ),
             ],

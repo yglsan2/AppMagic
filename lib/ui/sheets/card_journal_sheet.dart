@@ -11,6 +11,7 @@ import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/journal_event.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/theme/app_theme.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showCardJournalSheet(
   BuildContext context,
@@ -107,7 +108,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
     setState(() {
       _hits = hits;
       _loading = false;
-      _error = hits.isEmpty ? 'Aucune carte trouvée.' : null;
+      _error = hits.isEmpty ? tt('s_aucune_carte_trouvee_7a4585'): null;
     });
   }
 
@@ -236,7 +237,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
       AppLog.error('cardJournal.apply', error, stack);
       setState(
         () => _error =
-            'Action impossible. Vérifiez le lanceur, les cibles et réessayez.',
+            tt('s_action_impossible_verifiez_le_lanceur_les_ci_4f8d78'),
       );
     }
   }
@@ -249,8 +250,8 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
-          const Text(
-            'Journal · carte jouée',
+          Text(
+            tt('s_journal_carte_jouee_e92dcd'),
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),
@@ -263,8 +264,8 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
           TextField(
             controller: _query,
             textInputAction: TextInputAction.search,
-            decoration: const InputDecoration(
-              labelText: 'Nom de carte ou terrain',
+            decoration: InputDecoration(
+              labelText: tt('s_nom_de_carte_ou_terrain_f712b4'),
               hintText: 'Lightning Bolt, Sol Ring…',
               prefixIcon: Icon(Icons.search),
             ),
@@ -373,8 +374,8 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
               ],
             ),
             const SizedBox(height: 14),
-            const Text(
-              'Effet proposé',
+            Text(
+              tt('s_effet_propose_6b508e'),
               style: TextStyle(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 6),
@@ -394,8 +395,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
                   _suggestions[i].confidence >= 0.85
                       ? 'Suggestion fiable'
                       : _suggestions[i].confidence >= 0.5
-                      ? 'À vérifier'
-                      : 'Manuelle',
+                      ? tt('s_a_verifier_d245ed'): 'Manuelle',
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.white.withValues(alpha: 0.5),
@@ -468,7 +468,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
               const SizedBox(height: 8),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Compter comme dégâts de commandant'),
+                title: Text(tt('journal_as_commander')),
                 subtitle: const Text(
                   'Combat de commandant uniquement (pas un sort).',
                 ),
@@ -495,9 +495,9 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
             ],
             const SizedBox(height: 12),
             TextField(
-              decoration: const InputDecoration(
-                labelText: 'Note (facultatif)',
-                hintText: 'Pile, choix, stack…',
+              decoration: InputDecoration(
+                labelText: tt('s_note_facultatif_44ec2b'),
+                hintText: tt('s_pile_choix_stack_50bcf4'),
               ),
               onChanged: (value) => _note = value,
             ),
@@ -522,8 +522,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
           ],
           const SizedBox(height: 16),
           Text(
-            'Données de cartes : Scryfall · cache local sur cet appareil. '
-            'Images © Wizards of the Coast.',
+            tt('s_donnees_de_cartes_scryfall_cache_local_sur_c_ee827d'),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 11,

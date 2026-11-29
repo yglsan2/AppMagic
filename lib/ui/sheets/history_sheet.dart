@@ -8,6 +8,7 @@ import 'package:mtg_table/ui/widgets/structure_notes.dart';
 import 'package:mtg_table/domain/recap.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/sheets/card_journal_sheet.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showHistorySheet(BuildContext context, GameController controller) {
   return showModalBottomSheet<void>(
@@ -41,8 +42,8 @@ class _HistorySheetState extends State<HistorySheet> {
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Journal copié — collez-le où vous voulez.'),
+      SnackBar(
+        content: Text(tt('s_journal_copie_collez_le_ou_vous_voulez_741cd8')),
       ),
     );
   }
@@ -67,7 +68,7 @@ class _HistorySheetState extends State<HistorySheet> {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Exporter',
+                  tooltip: tt('s_exporter_d353b8'),
                   onPressed: _copyExport,
                   icon: const Icon(Icons.copy_all),
                 ),
@@ -76,14 +77,13 @@ class _HistorySheetState extends State<HistorySheet> {
                   onPressed: () =>
                       showCardJournalSheet(context, controller),
                   icon: const Icon(Icons.style_outlined, size: 18),
-                  label: const Text('Carte'),
+                  label: Text(tt('s_carte_a2ce94')),
                 ),
               ],
             ),
             const SizedBox(height: 4),
             Text(
-              'Les PV se recalculent via Annuler. Touchez une action pour '
-              'revenir à cet état.',
+              tt('s_les_pv_se_recalculent_via_annuler_touchez_un_7dd7fe'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             ),
             const SizedBox(height: 10),
@@ -151,7 +151,7 @@ class _HistorySheetState extends State<HistorySheet> {
               ),
               const SizedBox(height: 8),
               if (controller.historyLength == 0)
-                const Text('Aucune action pour le moment.'),
+                Text(tt('s_aucune_action_pour_le_moment_c97e06')),
               for (var index = controller.historyLength - 1; index >= 0; index--)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -205,7 +205,7 @@ class _JournalTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final kindLabel = switch (event.kind) {
       JournalKind.landPlayed => 'Terrain',
-      JournalKind.cardPlayed => 'Carte',
+      JournalKind.cardPlayed => tt('s_carte_a2ce94'),
       JournalKind.assistedEffect => 'Effet',
       JournalKind.manualNote => 'Note',
     };

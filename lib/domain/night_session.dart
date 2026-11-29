@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/domain/stats.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Statut d’une table (pod) dans la soirée.
 enum PodStatus { idle, playing, paused }
@@ -425,7 +426,7 @@ class NightSession {
       '${games.length > 1 ? 's' : ''} · ${pods.length} table'
       '${pods.length > 1 ? 's' : ''}',
     );
-    if (!isOpen) buf.writeln('Soirée close');
+    if (!isOpen) buf.writeln(tt('s_soiree_close_d8fa05'));
     buf.writeln('');
     buf.writeln('Classement :');
     final board = standings();
@@ -445,7 +446,7 @@ class NightSession {
     final duels = headToHeads(limit: 8);
     if (duels.isNotEmpty) {
       buf.writeln('');
-      buf.writeln('Face à face :');
+      buf.writeln(tt('s_face_a_face_fe437a'));
       for (final d in duels) {
         buf.writeln('· ${d.a} ${d.aWins} – ${d.bWins} ${d.b}');
       }
@@ -465,7 +466,7 @@ class NightSession {
       }
     }
     buf.writeln('');
-    buf.writeln('— LifeStack · soirée locale');
+    buf.writeln(tt('s_lifestack_soiree_locale_ad35a4'));
     return buf.toString();
   }
 
@@ -537,7 +538,7 @@ class NightSession {
     return NightSession(
       id: json['id'] as String? ?? newId('night'),
       code: json['code'] as String? ?? generateCode(),
-      title: json['title'] as String? ?? 'Soirée',
+      title: json['title'] as String? ?? tt('s_soiree_823e1e'),
       startedAtMs: asInt(json['startedAtMs'], DateTime.now().millisecondsSinceEpoch),
       endedAtMs: json['endedAtMs'] == null ? null : asInt(json['endedAtMs']),
       roster: [

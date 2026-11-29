@@ -12,6 +12,7 @@ import 'package:mtg_table/ui/night/night_stats_sheet.dart';
 import 'package:mtg_table/ui/widgets/structure_notes.dart';
 import 'package:mtg_table/ui/widgets/name_dialog.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Hub central de la soirée multi-tables.
 class NightHubScreen extends StatefulWidget {
@@ -58,14 +59,13 @@ class _NightHubScreenState extends State<NightHubScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  'Partager la soirée',
+                Text(
+                  tt('s_partager_la_soiree_e8a597'),
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Code ${night.code} · fusionnez sur un autre téléphone '
-                  'pour cumuler les résultats des tables.',
+                  tt('d_night_code', {'code': night.code}),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.65)),
                 ),
@@ -166,7 +166,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Cochez 1 à $maxTablePlayers joueurs pour cette table.',
+                    tt('d_seats_up_to', {'max': '$maxTablePlayers'}),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.65),
                     ),
@@ -375,11 +375,8 @@ class _NightHubScreenState extends State<NightHubScreen> {
                 const SizedBox(height: 4),
                 Text(
                   night.isOpen
-                      ? 'Soirée ouverte · ${night.games.length} partie'
-                            '${night.games.length > 1 ? 's' : ''} · '
-                            '${night.pods.length} table'
-                            '${night.pods.length > 1 ? 's' : ''}'
-                      : 'Soirée close · ${night.games.length} parties',
+                      ? tt('d_night_open', {'games': '${night.games.length}', 's': night.games.length > 1 ? 's' : ''})
+                      : tt('d_night_closed', {'games': '${night.games.length}'}),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
                   ),
@@ -403,7 +400,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
             ],
           ),
           Text(
-            '3 pts victoire · 2 équipe · 1 présence',
+            tt('s_3_pts_victoire_2_equipe_1_presence_b4b61d'),
             style: TextStyle(
               fontSize: 11,
               color: Colors.white.withValues(alpha: 0.45),
@@ -503,8 +500,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                     ),
                     Text(
                       pod.playerNames.isEmpty
-                          ? 'Aucun joueur assigné'
-                          : pod.playerNames.join(' · '),
+                          ? tt('s_aucun_joueur_assigne_5d4b85'): pod.playerNames.join(' · '),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.6),
                       ),
@@ -526,8 +522,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                           pod.session != null
                               ? 'Reprendre la table'
                               : pod.status == PodStatus.playing
-                              ? 'Revenir à la table'
-                              : 'Lancer la table',
+                              ? tt('return_to_table'): tt('s_lancer_la_table_255ac5'),
                         ),
                       ),
                   ],
@@ -537,9 +532,9 @@ class _NightHubScreenState extends State<NightHubScreen> {
           const SizedBox(height: 8),
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Joueurs de la soirée',
+                  tt('s_joueurs_de_la_soiree_a305ec'),
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                 ),
               ),
@@ -570,7 +565,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                 ),
               if (night.roster.isEmpty)
                 Text(
-                  'Ajoutez les joueurs de la soirée, puis assignez-les aux tables.',
+                  tt('s_ajoutez_les_joueurs_de_la_soiree_puis_assign_132c05'),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
                   ),
@@ -583,8 +578,8 @@ class _NightHubScreenState extends State<NightHubScreen> {
           ],
           if (night.games.isNotEmpty) ...[
             const SizedBox(height: 20),
-            const Text(
-              'Parties de la soirée',
+            Text(
+              tt('s_parties_de_la_soiree_0e00a0'),
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),

@@ -31,6 +31,7 @@ import 'package:mtg_table/ui/widgets/option_glyphs.dart';
 import 'package:mtg_table/ui/widgets/finale_fx.dart';
 import 'package:mtg_table/ui/widgets/player_panel.dart';
 import 'package:mtg_table/ui/widgets/table_audio.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class TableScreen extends StatefulWidget {
   const TableScreen({
@@ -63,9 +64,9 @@ enum _BoardLayout { auto, phone, stack, split, round, line }
 enum _DisplayExtra { phone, table, names }
 
 String _layoutName(_BoardLayout layout, int players) => switch (layout) {
-  _BoardLayout.phone => players >= 5 ? 'En cercle' : 'Façon téléphone',
-  _BoardLayout.stack => 'Comptes empilés',
-  _BoardLayout.split => '4 écrans',
+  _BoardLayout.phone => players >= 5 ? 'En cercle' : tt('s_facon_telephone_81fb40'),
+  _BoardLayout.stack => tt('s_comptes_empiles_bd1d77'),
+  _BoardLayout.split => tt('s_4_ecrans_80c1f3'),
   _BoardLayout.round => 'Table ronde',
   _BoardLayout.line => 'Liste droite',
   _BoardLayout.auto => 'Automatique',
@@ -106,10 +107,8 @@ class _CombatCrownAsk extends StatelessWidget {
           children: [
             Text(
               attacker == null
-                  ? '${monarch.name} perd des points. Une créature adverse '
-                        'a-t-elle infligé une blessure de combat ?'
-                  : '${attacker.name} retire des points à ${monarch.name}. '
-                        'C’est une blessure de combat ?',
+                  ? tt('d_monarch_loses', {'name': monarch.name})
+                  : tt('d_attacker_monarch', {'attacker': attacker.name, 'monarch': monarch.name}),
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
@@ -243,15 +242,15 @@ class _TableScreenState extends State<TableScreen>
       _layout = layout;
       _toast = switch (layout) {
         _BoardLayout.phone =>
-          'Répartis autour de l’écran : chacun lit son côté.',
+          tt('s_repartis_autour_de_l_ecran_chacun_lit_son_co_504eea'),
         _BoardLayout.stack =>
-          'Comptes empilés, tous dans le même sens. Pratique sur un tactile ou un projecteur.',
+          tt('s_comptes_empiles_tous_dans_le_meme_sens_prati_8d365b'),
         _BoardLayout.split =>
-          'Quatre écrans, tous dans le même sens : haut gauche, haut droite, bas gauche, bas droite.',
+          tt('s_quatre_ecrans_tous_dans_le_meme_sens_haut_ga_cde9b1'),
         _BoardLayout.round =>
-          'Table ronde : les trois places à égale distance autour du centre.',
+          tt('s_table_ronde_les_trois_places_a_egale_distanc_37a2e2'),
         _BoardLayout.line =>
-          'Liste droite : les trois places dans le même sens, en colonne ou côte à côte selon l’écran.',
+          tt('s_liste_droite_les_trois_places_dans_le_meme_s_38a676'),
         _BoardLayout.auto => 'Disposition automatique.',
       };
     });
@@ -285,7 +284,7 @@ class _TableScreenState extends State<TableScreen>
       _seenFlash = widget.controller.flashId;
       if (crown.gainedId == mine) {
         _showToast(
-          'Vous êtes monarque. Au début de votre étape de fin, piochez une carte.',
+          tt('monarch_end_step_toast'),
           const Duration(seconds: 5),
         );
         return;
@@ -299,9 +298,7 @@ class _TableScreenState extends State<TableScreen>
         if (mounted) setState(() => _toast = null);
       });
       setState(() {
-        _toast = '$name, vous êtes maintenant monarque. '
-            'Pensez à piocher une carte au début de votre étape de fin. '
-            'Personne n’est indétrônable !';
+        _toast = tt('d_monarch_toast', {'name': name});
       });
       return;
     }
@@ -423,7 +420,7 @@ class _TableScreenState extends State<TableScreen>
 
   void _toastPane(String text) {
     _toastTimer?.cancel();
-    _toastTimer = Timer(const Duration(milliseconds: 2600), () {
+    _toastTimer = Timer(Duration(milliseconds: 2600), () {
       if (mounted) setState(() => _toast = null);
     });
     setState(() => _toast = text);
@@ -441,7 +438,7 @@ class _TableScreenState extends State<TableScreen>
     widget.onSettings(widget.settings.savingPane(player.name, pane));
     setState(() => _sessionPane[playerId] = pane);
     _toastPane(
-      'Préférence enregistrée pour ${player.name} : ${scorePaneLabel(pane)}.',
+      tt('d_pref_saved', {'name': player.name, 'pane': scorePaneLabel(pane)}),
     );
   }
 
@@ -452,7 +449,7 @@ class _TableScreenState extends State<TableScreen>
     _landscapeHeld = hold;
     SystemChrome.setPreferredOrientations(
       hold
-          ? const [
+          ? [
               DeviceOrientation.landscapeLeft,
               DeviceOrientation.landscapeRight,
             ]
@@ -487,7 +484,7 @@ class _TableScreenState extends State<TableScreen>
     final ok = await confirmAction(
       context,
       title: 'Retour au salon',
-      message: 'La partie reste enregistrée sur cet appareil.',
+      message: tt('leave_salon_message'),
       confirmLabel: 'Quitter la table',
     );
     if (!ok || !mounted) return;
@@ -525,57 +522,16 @@ class _TableScreenState extends State<TableScreen>
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('LifeStack'),
-        content: const SingleChildScrollView(
+        title: Text('LifeStack'),
+        content: SingleChildScrollView(
           child: Text(
-            'Compteur de partie, écrit par DesertYGL. On pose l’écran '
-            'au milieu, chacun lit son côté, et on joue. Les dégâts de '
-            'chaque commandant se comptent d’un geste, partenaires compris.\n\n'
-            'Le journal de cartes, en option, passe par Scryfall et reste '
-            'sur l’appareil. Il propose les effets simples, et attend une '
-            'confirmation avant de toucher aux points de vie. Ce n’est pas '
-            'un moteur de règles, ni un juge.\n\n'
-            'Licence\n'
-            'LifeStack est un logiciel libre, publié par DesertYGL sous la '
-            'GNU General Public License version 3. Tu peux le copier, le '
-            'modifier et le partager, à condition de garder cette licence '
-            'et de dire ce que tu as changé. Le texte complet est le fichier '
-            'LICENSE du projet. Il est fourni tel quel, sans garantie '
-            'd’aucune sorte.\n\n'
-            'Magic\n'
-            'Magic: The Gathering, les noms de cartes, les images et les '
-            'règles appartiennent à Wizards of the Coast LLC. LifeStack est '
-            'un projet de fan, non officiel. Wizards ne le fabrique pas, '
-            'ne le vérifie pas, ne l’approuve pas et ne le sponsorise pas. '
-            'DesertYGL n’est pas Wizards, et n’est pas responsable de ce '
-            'qu’un juge, un magasin, Wizards ou un autre joueur décide.\n\n'
-            'Responsabilité\n'
-            'DesertYGL ne répond pas des points mal comptés, d’une partie '
-            'perdue, d’un tournoi, d’une coupure réseau, d’un relais tiers '
-            '(HiveMQ, EMQX), de Scryfall, ni de ce que tu choisis d’envoyer '
-            'ou d’effacer. Tu utilises LifeStack à tes risques.\n\n'
-            'Vie privée et accessibilité\n'
-            'Avant la partie : Vie privée. La partie locale reste sur '
-            'l’appareil. Le salon en ligne, si tu l’ouvres, envoie la table '
-            'chiffrée le temps de la partie. L’écran est en français, le '
-            'texte suit la taille du système, le fond est sombre et les '
-            'boutons ont un nom. Ce n’est pas un audit RGAA officiel.\n\n'
-            'Effets dessinés\n'
-            'Les gouttes, les étincelles grises et les cinq signes du pentagone sont dessinés pour LifeStack. '
-            'Le reste des animations vient de packs séparés (Aura, lames et éclairs de Dolkyns, '
-            'crânes de Viktor Hahn, Ember Flipbooks d’Inkharbor, Crisp Juice, Elemental Spellcraft, '
-            'Elemental Magic, Magic VFX, feux de Spiney, fumée de Beast, '
-            'PVFX Foundry, Slash Effect, verts de ParticleFX Studio). Les sons viennent de '
-            'Fantasy SFX et de Kenney. Le clic des touches vient d’ElevenLabs, '
-            'le son des + d’un notify Pixabay raccourci. Les packs et ces sons ne sont pas de DesertYGL '
-            'et ne sont pas couverts par la GPL. On ne les redistribue pas '
-            'toutes seules.',
+            tt('s_compteur_de_partie_ecrit_par_desertygl_on_po_f1ec52'),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Fermer'),
+            child: Text('Fermer'),
           ),
         ],
       ),
@@ -629,7 +585,7 @@ class _TableScreenState extends State<TableScreen>
         child: Scaffold(
         backgroundColor: Colors.transparent,
         body: DecoratedBox(
-          decoration: const BoxDecoration(gradient: pageGradient),
+          decoration: BoxDecoration(gradient: pageGradient),
           child: SafeArea(
             child: SeatPanes(
               byId: _panes(),
@@ -692,12 +648,9 @@ class _TableScreenState extends State<TableScreen>
                               SnackBar(
                                 content: Text(
                                   tipsOn
-                                      ? 'Bulles d’aide activées. Survole ou '
-                                            'maintiens Mes PV, un adversaire '
-                                            'ou un commandant reçu.'
-                                      : 'Bulles d’aide désactivées.',
+                                      ? tt('s_bulles_d_aide_activees_survole_ou_maintiens_76074c'): tt('tips_disabled_snack'),
                                 ),
-                                duration: const Duration(seconds: 2),
+                                duration: Duration(seconds: 2),
                               ),
                             );
                           case _Menu.transfer:
@@ -1125,8 +1078,8 @@ class _TableScreenState extends State<TableScreen>
                           shrinkWrap: true,
                           padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
                           children: [
-                            const Text(
-                              'À vous',
+                            Text(
+                              tt('coach_your_turn'),
                               style: TextStyle(
                                 fontWeight: FontWeight.w900,
                                 fontSize: 16,
@@ -1240,7 +1193,7 @@ class _LifeFeedStrip extends StatelessWidget {
           onTap: () => showLifeLogSheet(context, controller),
           child: Semantics(
             button: true,
-            label: 'Voir tous les décomptes de points de vie',
+            label: tt('s_voir_tous_les_decomptes_de_points_de_vie_91c3d2'),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               child: Row(
@@ -1478,7 +1431,7 @@ class _Bar extends StatelessWidget {
                 if (onOptionNames != null)
                   PopupMenuItem(
                     value: _DisplayExtra.names,
-                    child: Text(optionNames ? 'Logos seuls' : 'Logos et noms'),
+                    child: Text(optionNames ? 'Logos seuls' : tt('s_logos_et_noms_f14ae3')),
                   ),
                 if (onTableMode != null && phoneMode)
                   PopupMenuItem(
@@ -1506,8 +1459,7 @@ class _Bar extends StatelessWidget {
             slot: slot,
             icon: beginnerTips ? Icons.help : Icons.help_outline,
             tooltip: beginnerTips
-                ? 'Désactiver les bulles d’aide'
-                : 'Activer les bulles d’aide',
+                ? tt('menu_tips_off'): 'Activer les bulles d’aide',
             onPressed: () => onMenu(_Menu.tips),
             emphasize: beginnerTips,
           ),
@@ -1758,8 +1710,7 @@ class _LiveClocksState extends State<_LiveClocks> {
         final chess = widget.controller.game.timerMode == TimerMode.chess;
         widget.controller.flash(
           chess
-              ? 'Banque épuisée — passez la main ?'
-              : 'Tour trop long — passez ?',
+              ? tt('s_banque_epuisee_passez_la_main_b722d7'): tt('s_tour_trop_long_passez_7cd39a'),
         );
       }
       if (!over) _alerted = false;
@@ -2191,10 +2142,10 @@ class _TurnTimerBarState extends State<_TurnTimerBar> {
               ),
             ),
             if (empty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: 2),
                 child: Text(
-                  'Banque épuisée — le dépassement reste compté',
+                  tt('s_banque_epuisee_le_depassement_reste_compte_26ba87'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 11,
@@ -2229,10 +2180,10 @@ class _TurnTimerBarState extends State<_TurnTimerBar> {
             ),
           ),
           if (over)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 2),
               child: Text(
-                'Tour dépassé — passez la main ?',
+                tt('s_tour_depasse_passez_la_main_167d42'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 11,
@@ -2470,11 +2421,11 @@ class _PlanePanel extends StatelessWidget {
             ),
             TextButton(
               onPressed: controller.rollPlanarDie,
-              child: Text('Dé ${game.planarRolls}'),
+              child: Text(tt('planar_die', {'n': '${game.planarRolls}'})),
             ),
             TextButton(
               onPressed: controller.planeswalk,
-              child: Text(game.currentIsPhenomenon ? 'Résoudre' : 'Marcher'),
+              child: Text(game.currentIsPhenomenon ? tt('s_resoudre_94f263'): tt('s_marcher_6c07ce')),
             ),
             TextButton(
               onPressed: () => controller.flash(game.currentPlaneChaos),
@@ -2546,7 +2497,7 @@ class _SchemePanel extends StatelessWidget {
             ),
             TextButton(
               onPressed: controller.nextScheme,
-              child: const Text('Suivant'),
+              child: Text(tt('s_suivant_257a7b')),
             ),
           ],
         ),
@@ -3313,13 +3264,10 @@ class _NeedPhonesGate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = needed >= 3
-        ? 'Trois téléphones pour $players joueurs'
-        : 'Deux téléphones pour $players joueurs';
+        ? tt('d_three_phones', {'players': '$players'})
+        : tt('d_two_phones', {'players': '$players'});
     final body = needed >= 3
-        ? 'Réunis trois téléphones en un grand carré, répartis autour de la table. '
-            'Chaque appareil affiche un côté (A, B ou C).'
-        : 'Pose deux téléphones côte à côte pour former un carré. '
-            'Chaque appareil affiche un côté de la table (A ou B).';
+        ? tt('s_reunis_trois_telephones_en_un_grand_carre_re_f86acb'): tt('s_pose_deux_telephones_cote_a_cote_pour_former_3eb1e6');
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
@@ -3350,7 +3298,7 @@ class _NeedPhonesGate extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: onOpenLink,
                   icon: const Icon(Icons.phonelink),
-                  label: const Text('Relier les téléphones'),
+                  label: Text(tt('bar_link_phones')),
                 ),
               ],
             ],

@@ -1,4 +1,5 @@
 import 'package:mtg_table/domain/models.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Rappels du tour, seulement pour ce qui est vraiment en jeu.
 /// Une option éteinte ou encore à zéro ne fait pas de bruit.
@@ -9,7 +10,7 @@ List<String> turnReminders(Game game, Player me) {
     lines.add('Initiative : en entretien, enfoncez-vous dans le donjon.');
   }
   if (game.monarchId == me.id) {
-    lines.add('Monarque : une carte au début de l’étape de fin.');
+    lines.add(tt('s_monarque_une_carte_au_debut_de_l_etape_de_fi_263201'));
   }
   if (me.rad > 0) {
     lines.add(
@@ -39,7 +40,7 @@ List<String> turnReminders(Game game, Player me) {
     lines.add('Anneau ${me.ring}/4.');
   }
   if (me.blessing) {
-    lines.add('Faveur de la Cité : acquise pour le reste de la partie.');
+    lines.add(tt('s_faveur_de_la_cite_acquise_pour_le_reste_de_l_9e211c'));
   }
   if (me.poison > 0) {
     lines.add('Poison ${me.poison}/${game.poisonThreshold}.');

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/player_profile.dart';
 import 'package:mtg_table/theme/app_theme.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<PlayerProfile?> showPickProfileSheet(
   BuildContext context,
@@ -23,11 +24,10 @@ Future<PlayerProfile?> showPickProfileSheet(
               ),
               const SizedBox(height: 8),
               if (profiles.isEmpty)
-                const Expanded(
+                Expanded(
                   child: Center(
                     child: Text(
-                      'Aucun profil enregistré.\n'
-                      'À côté d’un nom, touchez l’icône Sauver le profil.',
+                      tt('profile_empty'),
                       textAlign: TextAlign.center,
                     ),
                   ),

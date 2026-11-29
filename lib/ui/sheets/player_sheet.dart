@@ -5,6 +5,7 @@ import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/handicap_picker.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
 import 'package:mtg_table/ui/widgets/name_dialog.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showPlayerSheet(
   BuildContext context,
@@ -66,7 +67,7 @@ class PlayerSheet extends StatelessWidget {
               child: Row(
                 children: [
                   IconButton(
-                    tooltip: 'Retour',
+                    tooltip: tt('s_retour_7727eb'),
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.arrow_back),
                   ),
@@ -117,7 +118,7 @@ class PlayerSheet extends StatelessWidget {
                         onPressed: () async {
                           final name = await askName(
                             context,
-                            title: 'Nom du joueur',
+                            title: tt('s_nom_du_joueur_169a0c'),
                             initial: player.name,
                           );
                           if (name == null) return;
@@ -226,7 +227,7 @@ class PlayerSheet extends StatelessWidget {
                         if (player.commanders.length > 1)
                           IconButton.filledTonal(
                             key: ValueKey('cmd-remove-$playerId'),
-                            tooltip: 'Retirer le dernier',
+                            tooltip: tt('s_retirer_le_dernier_3f7177'),
                             onPressed: () =>
                                 controller.removeLastCommander(playerId),
                             icon: const Icon(Icons.person_remove),
@@ -234,11 +235,11 @@ class PlayerSheet extends StatelessWidget {
                         if (player.commanders.length < 4)
                           IconButton.filled(
                             key: ValueKey('cmd-add-$playerId'),
-                            tooltip: 'Ajouter',
+                            tooltip: tt('s_ajouter_18d925'),
                             onPressed: () async {
                               final name = await askName(
                                 context,
-                                title: 'Nouveau commandant',
+                                title: tt('s_nouveau_commandant_1427c7'),
                                 hint: 'Partenaire, compagnon…',
                               );
                               if (name == null) return;
@@ -278,7 +279,7 @@ class PlayerSheet extends StatelessWidget {
                           onTap: () async {
                             final name = await askName(
                               context,
-                              title: 'Nom du commandant',
+                              title: tt('s_nom_du_commandant_8cb2f6'),
                               initial: commander.name,
                             );
                             if (name == null) return;
@@ -291,9 +292,9 @@ class PlayerSheet extends StatelessWidget {
                     const SizedBox(height: 8),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Handicaps de deck (table)'),
-                      subtitle: const Text(
-                        'Ajuste les PV de départ selon le niveau du deck.',
+                      title: Text(tt('s_handicaps_de_deck_table_7469db')),
+                      subtitle: Text(
+                        tt('s_ajuste_les_pv_de_depart_selon_le_niveau_du_d_09e237'),
                       ),
                       value: game.handicapsEnabled,
                       onChanged: controller.setHandicapsEnabled,
@@ -324,9 +325,8 @@ class PlayerSheet extends StatelessWidget {
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: const Text('Abandonner'),
-                    subtitle: const Text(
-                      'Concession. La vie et les dégâts restent visibles. '
-                      'Le drapeau blanc sur le panneau fait la même chose.',
+                    subtitle: Text(
+                      tt('s_concession_la_vie_et_les_degats_restent_visi_515761'),
                     ),
                     value: player.conceded,
                     onChanged: (value) =>
@@ -346,8 +346,8 @@ class PlayerSheet extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       player.treacheryRevealed
-                          ? 'Rôle révélé · ${treacheryRoleLabel(player.treacheryRole)}'
-                          : 'Rôle Traîtrise (secret)',
+                          ? tt('d_role_revealed', {'role': treacheryRoleLabel(player.treacheryRole)})
+                          : tt('s_role_traitrise_secret_580483'),
                       style: const TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 16,
@@ -380,7 +380,7 @@ class PlayerSheet extends StatelessWidget {
                                 ),
                               );
                             },
-                            child: const Text('Voir (privé)'),
+                            child: Text(tt('s_voir_prive_927b2b')),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -393,8 +393,7 @@ class PlayerSheet extends StatelessWidget {
                                   },
                             child: Text(
                               player.treacheryRevealed
-                                  ? 'Déjà révélé'
-                                  : 'Révéler',
+                                  ? tt('s_deja_revele_9c9e4c'): tt('s_reveler_e065f7'),
                             ),
                           ),
                         ),
@@ -462,7 +461,7 @@ class PlayerSheet extends StatelessWidget {
                   OutlinedButton.icon(
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.check),
-                    label: const Text('Retour à la table'),
+                    label: Text(tt('s_retour_a_la_table_995f25')),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(48),
                     ),

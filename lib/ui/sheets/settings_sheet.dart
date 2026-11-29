@@ -4,6 +4,7 @@ import 'package:mtg_table/ui/widgets/finale_fx.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
 import 'package:mtg_table/ui/widgets/language_button.dart';
 import 'package:mtg_table/l10n/l10n.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showSettingsSheet(
   BuildContext context, {
@@ -142,17 +143,14 @@ class _SettingsSheetState extends State<SettingsSheet> {
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_cmd_life_title')),
           subtitle: Text(
-            'Un point de dégâts de combat d’un commandant retire aussi '
-            '1 point de vie. Si vous corrigez, seuls les points vraiment '
-            'retirés reviennent.',
+            tt('settings_cmd_life_body'),
           ),
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_no_end_turn')),
-          subtitle: const Text(
-            'Le bouton disparaît. Un retrait de points met en évidence '
-            'le compte de celui qui les perd.',
+          subtitle: Text(
+            tt('settings_no_end_turn_subtitle'),
           ),
           value: _settings.noEndTurn,
           onChanged: (value) =>
@@ -160,8 +158,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
         ),
         _help(
           'Mana en fin de tour',
-          'Le mana flottant disparaît à l’étape de nettoyage. Activé, '
-              'Fin de tour remet à zéro le mana du joueur qui vient de jouer.',
+          tt('s_le_mana_flottant_disparait_a_l_etape_de_nett_007f71'),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(context.t('settings_reset_mana')),
@@ -171,9 +168,8 @@ class _SettingsSheetState extends State<SettingsSheet> {
           ),
         ),
         _help(
-          'Tempête',
-          'Le compteur de tempête de chaque joueur note ses sorts ce tour-ci. '
-              'Activé, il revient à zéro quand ce joueur termine son tour.',
+          tt('s_tempete_83afa8'),
+          tt('s_le_compteur_de_tempete_de_chaque_joueur_note_d3df8f'),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(context.t('settings_reset_storm')),
@@ -198,7 +194,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_effect_sounds')),
-          subtitle: const Text('Coups, sorts, défaite et victoire'),
+          subtitle: Text(tt('settings_effect_sounds_subtitle')),
           value: _settings.sounds && _settings.effectSounds,
           onChanged: (value) => _update(
             _settings.copyWith(
@@ -247,32 +243,32 @@ class _SettingsSheetState extends State<SettingsSheet> {
           const SizedBox(height: 8),
           _epitaphField(
             controller: _lifeLine,
-            label: 'Phrase de vie',
+            label: tt('s_phrase_de_vie_630190'),
             onChanged: (value) => _update(
               _settings.copyWith(epitaphLife: value, saltLines: const []),
             ),
           ),
           _epitaphField(
             controller: _poisonLine,
-            label: 'Phrase de poison',
+            label: tt('s_phrase_de_poison_b08135'),
             onChanged: (value) =>
                 _update(_settings.copyWith(epitaphPoison: value)),
           ),
           _epitaphField(
             controller: _commanderLine,
-            label: 'Phrase de commandant',
+            label: tt('s_phrase_de_commandant_b74fd7'),
             onChanged: (value) =>
                 _update(_settings.copyWith(epitaphCommander: value)),
           ),
           _epitaphField(
             controller: _leaveLine,
-            label: 'Phrase de départ',
+            label: tt('s_phrase_de_depart_53aac5'),
             onChanged: (value) =>
                 _update(_settings.copyWith(epitaphLeave: value)),
           ),
           _epitaphField(
             controller: _winLine,
-            label: 'Phrase du vainqueur',
+            label: tt('s_phrase_du_vainqueur_94fb86'),
             onChanged: (value) => _update(_settings.copyWith(epitaphWin: value)),
           ),
         ],
@@ -292,10 +288,8 @@ class _SettingsSheetState extends State<SettingsSheet> {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_beginner_tips')),
-          subtitle: const Text(
-            'Éteintes, la table reste nette. Allumées, un maintien ou le i '
-            'explique chaque option : vies, commandants, poison, monarque, '
-            'mana, et le reste. Le bouton ? en haut de la table fait pareil.',
+          subtitle: Text(
+            tt('s_eteintes_la_table_reste_nette_allumees_un_ma_1d41b8'),
           ),
           value: _settings.beginnerTips,
           onChanged: (value) =>
@@ -303,7 +297,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Fil des décomptes de vie'),
+          title: Text(tt('s_fil_des_decomptes_de_vie_26c371')),
           subtitle: const Text(
             'Bandeau des derniers points. Touchez-le pour tout l’historique.',
           ),
@@ -313,11 +307,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Mémoire des commandants'),
-          subtitle: const Text(
-            'Garde sur cet appareil chaque coup de commandant. '
-            'Touchez un commandant reçu pour voir les points pris '
-            'et ce qu’il reste avant la défaite.',
+          title: Text(tt('s_memoire_des_commandants_d09887')),
+          subtitle: Text(
+            tt('s_garde_sur_cet_appareil_chaque_coup_de_comman_92f80c'),
           ),
           value: _settings.rememberCommanderLog,
           onChanged: (value) =>
@@ -325,7 +317,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Journal de cartes (Scryfall)'),
+          title: Text(tt('s_journal_de_cartes_scryfall_94afd3')),
           subtitle: const Text(
             'Enregistrer une carte / terrain, suggestions d’effets, '
             'confirmation avant d’appliquer les PV',
@@ -336,10 +328,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Proposer les handicaps avant la partie'),
-          subtitle: const Text(
-            'Paliers, ou points de vie libres de −30 à +30. '
-            'À cocher aussi sur l’écran de départ.',
+          title: Text(tt('s_proposer_les_handicaps_avant_la_partie_53aea7')),
+          subtitle: Text(
+            tt('s_paliers_ou_points_de_vie_libres_de_30_a_30_a_d84633'),
           ),
           value: _settings.handicapsEnabled,
           onChanged: (value) =>
@@ -362,10 +353,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
         const SizedBox(height: 12),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('Noms sous les logos'),
-          subtitle: const Text(
-            'Sans nom, les symboles seuls, y compris le soleil et la lune '
-            'au centre. Avec le nom, chaque logo est légendé.',
+          title: Text(tt('s_noms_sous_les_logos_f784f5')),
+          subtitle: Text(
+            tt('s_sans_nom_les_symboles_seuls_y_compris_le_sol_3c1337'),
           ),
           value: _settings.optionNames,
           onChanged: (value) =>
@@ -382,23 +372,19 @@ class _SettingsSheetState extends State<SettingsSheet> {
         const SizedBox(height: 12),
         _help(
           'Seuil de commandant',
-          'Vingt-et-un points de dégâts de combat du même commandant '
-              'éliminent. − et + changent ce seuil pour la partie. '
-              'Le Duel Commander ne compte pas cette règle.',
+          tt('s_vingt_et_un_points_de_degats_de_combat_du_me_f56d88'),
           _StepperTile(
-            label: 'Seuil de commandant (officiel : 21)',
+            label: tt('s_seuil_de_commandant_officiel_21_a494b1'),
             value: _settings.commanderThreshold,
             onChanged: (value) =>
                 _update(_settings.copyWith(commanderThreshold: value)),
           ),
         ),
         _help(
-          'Seuil de poison',
-          'Dix marqueurs poison font perdre. En Géant à deux têtes, '
-              'laisser 10 ici applique le seuil officiel de 15. '
-              'Un autre nombre est respecté tel quel.',
+          tt('s_seuil_de_poison_5cc1c0'),
+          tt('s_dix_marqueurs_poison_font_perdre_en_geant_a_e3c6e5'),
           _StepperTile(
-          label: 'Seuil de poison',
+          label: tt('s_seuil_de_poison_5cc1c0'),
           value: _settings.poisonThreshold,
           min: 1,
           max: 20,
@@ -410,10 +396,8 @@ class _SettingsSheetState extends State<SettingsSheet> {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_tournament')),
-          subtitle: const Text(
-            'Le compteur et l’horloge, si elle est allumée, restent visibles. '
-            'Le journal, la recherche de carte et les conseils de deck sont fermés '
-            'pendant le match. L’arbitre peut interdire les appareils.',
+          subtitle: Text(
+            tt('s_le_compteur_et_l_horloge_si_elle_est_allumee_490145'),
           ),
           value: _settings.tournament,
           onChanged: (value) => _update(_settings.copyWith(tournament: value)),
@@ -423,24 +407,23 @@ class _SettingsSheetState extends State<SettingsSheet> {
           title: Text(context.t('settings_timer')),
           subtitle: Text(
             _settings.timersEnabled
-                ? 'Activé. Le temps du tour et de la partie s’affiche.'
-                : 'Désactivé. Aucun temps n’est affiché ni imposé.',
+                ? tt('s_active_le_temps_du_tour_et_de_la_partie_s_af_da8cf0'): tt('s_desactive_aucun_temps_n_est_affiche_ni_impos_3cd1dc'),
           ),
           value: _settings.timersEnabled,
           onChanged: (value) =>
               _update(_settings.copyWith(timersEnabled: value)),
         ),
         if (_settings.timersEnabled) ...[
-        const SizedBox(height: 4),
+        SizedBox(height: 4),
         SegmentedButton<TimerMode>(
-          segments: const [
+          segments: [
             ButtonSegment(
               value: TimerMode.alert,
-              label: Text('Alerte tour'),
+              label: Text(tt('s_alerte_tour_7ca486')),
             ),
             ButtonSegment(
               value: TimerMode.chess,
-              label: Text('Horloge'),
+              label: Text(tt('s_horloge_1ec269')),
             ),
           ],
           selected: {_settings.timerMode},
@@ -450,7 +433,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
         const SizedBox(height: 8),
         if (_settings.timerMode == TimerMode.alert) ...[
           Text(
-            'Barre sous le menu · alerte quand le tour dépasse la limite.',
+            tt('s_barre_sous_le_menu_alerte_quand_le_tour_depa_440686'),
             style: TextStyle(
               fontSize: 13,
               color: Colors.white.withValues(alpha: 0.55),
@@ -463,7 +446,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
             children: [
               for (final seconds in const [0, 60, 90, 120, 180, 300])
                 ChoiceChip(
-                  label: Text(seconds == 0 ? 'Sans alerte' : '${seconds}s'),
+                  label: Text(seconds == 0 ? tt('s_sans_alerte_01b4d6'): '${seconds}s'),
                   selected: _settings.turnAlertSeconds == seconds,
                   onSelected: (_) =>
                       _update(_settings.copyWith(turnAlertSeconds: seconds)),
@@ -471,7 +454,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
             ],
           ),
           _StepperTile(
-            label: 'Limite en secondes (0 = sans alerte)',
+            label: tt('s_limite_en_secondes_0_sans_alerte_262946'),
             value: _settings.turnAlertSeconds,
             min: 0,
             max: 600,
@@ -481,8 +464,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
           ),
         ] else ...[
           Text(
-            'Chaque joueur a une banque pour ses tours. '
-            'Le dépassement reste en négatif. Les secondes bonus reviennent en fin de tour.',
+            tt('s_chaque_joueur_a_une_banque_pour_ses_tours_le_4fa1f5'),
             style: TextStyle(
               fontSize: 13,
               color: Colors.white.withValues(alpha: 0.55),
@@ -503,7 +485,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
             ],
           ),
           const SizedBox(height: 8),
-          const Text('Secondes rendues à chaque fin de tour'),
+          Text(tt('s_secondes_rendues_a_chaque_fin_de_tour_bced1f')),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -511,7 +493,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
             children: [
               for (final seconds in const [0, 10, 15, 30])
                 ChoiceChip(
-                  label: Text(seconds == 0 ? 'Aucune' : '+$seconds s'),
+                  label: Text(seconds == 0 ? tt('s_aucune_99ffba'): '+$seconds s'),
                   selected: _settings.chessBonusSeconds == seconds,
                   onSelected: (_) =>
                       _update(_settings.copyWith(chessBonusSeconds: seconds)),

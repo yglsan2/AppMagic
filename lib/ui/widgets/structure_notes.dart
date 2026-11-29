@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/play_structure.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class StructureNotes extends StatelessWidget {
   const StructureNotes({super.key, required this.seats});
@@ -13,20 +14,18 @@ class StructureNotes extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Structure jouée',
+        Text(
+          tt('s_structure_jouee_6292e8'),
           style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Compté sur les cartes notées pendant la soirée, pas sur le deck entier.',
+        Text(
+          tt('s_compte_sur_les_cartes_notees_pendant_la_soir_d0b15a'),
         ),
         for (final seat in noted) ...[
           const SizedBox(height: 8),
           Text(
-            '${seat.name} · ${seat.lands} terrains, ${seat.ramp} accélérations, '
-            '${seat.draw} pioches, ${seat.creatures} créatures, '
-            '${seat.threats} sorts de 6 ou plus',
+            tt('d_seat_structure', {'name': seat.name, 'lands': '${seat.lands}', 'ramp': '${seat.ramp}', 'draw': '${seat.draw}', 'creatures': '${seat.creatures}', 'threats': '${seat.threats}'}),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           for (final note in seat.notes)

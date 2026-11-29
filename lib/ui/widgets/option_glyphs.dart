@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/repeat_tap.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 
 /// Symbole d’une option. Sombre quand elle ne compte pas, allumé quand elle est en jeu.
@@ -113,21 +114,21 @@ double tableSkySlot(bool names) => names ? 68 : skyLane;
 
 /// Nom court sous le symbole. Le dessin porte l’idée, le mot lève le doute.
 String? markCaption(OptionMarkKind kind) => switch (kind) {
-  OptionMarkKind.sun => 'Jour',
-  OptionMarkKind.moon => 'Nuit',
+  OptionMarkKind.sun => tt('s_jour_45760b'),
+  OptionMarkKind.moon => tt('s_nuit_7750f9'),
   OptionMarkKind.poison => 'Poison',
   OptionMarkKind.crown => 'Monarque',
   OptionMarkKind.initiative => 'Initiative',
   OptionMarkKind.tax => 'Taxe',
-  OptionMarkKind.blessing => 'Cité',
-  OptionMarkKind.energy => 'Énergie',
+  OptionMarkKind.blessing => tt('s_cite_92f6cb'),
+  OptionMarkKind.energy => tt('s_energie_c4debb'),
   OptionMarkKind.experience => 'XP',
-  OptionMarkKind.treasure => 'Trésor',
-  OptionMarkKind.storm => 'Tempête',
+  OptionMarkKind.treasure => tt('s_tresor_6390dd'),
+  OptionMarkKind.storm => tt('s_tempete_83afa8'),
   OptionMarkKind.clue => 'Indice',
   OptionMarkKind.food => 'Nourriture',
   OptionMarkKind.blood => 'Sang',
-  OptionMarkKind.trail => 'Carte',
+  OptionMarkKind.trail => tt('s_carte_a2ce94'),
   OptionMarkKind.gold => 'Or',
   OptionMarkKind.powerstone => 'Pierre',
   OptionMarkKind.rad => 'Radiation',
@@ -474,7 +475,7 @@ class DayNightControl extends StatelessWidget {
           key: const ValueKey('sky-sun'),
           kind: OptionMarkKind.sun,
           lit: state == DayState.day,
-          label: 'Jour',
+          label: tt('s_jour_45760b'),
           disc: mark,
           showCaption: showCaption,
           litColor: const Color(0xFFFFE3B0),
@@ -487,7 +488,7 @@ class DayNightControl extends StatelessWidget {
           key: const ValueKey('sky-moon'),
           kind: OptionMarkKind.moon,
           lit: state == DayState.night,
-          label: 'Nuit',
+          label: tt('s_nuit_7750f9'),
           disc: mark,
           showCaption: showCaption,
           litColor: const Color(0xFFD7E4FF),

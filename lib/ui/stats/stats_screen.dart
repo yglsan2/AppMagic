@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:mtg_table/domain/stats.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/tools/curve_screen.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class StatsScreen extends StatelessWidget {
   const StatsScreen({
@@ -23,7 +24,7 @@ class StatsScreen extends StatelessWidget {
         title: const Text('Parties & stats'),
         actions: [
           IconButton(
-            tooltip: 'Analyse de deck',
+            tooltip: tt('s_analyse_de_deck_fff702'),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
@@ -35,15 +36,15 @@ class StatsScreen extends StatelessWidget {
           ),
           if (ledger.games.isNotEmpty)
             IconButton(
-              tooltip: 'Exporter CSV',
+              tooltip: tt('s_exporter_csv_5bd288'),
               onPressed: () async {
                 await Clipboard.setData(
                   ClipboardData(text: ledger.buildCsv()),
                 );
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('CSV copié — collez dans Excel / Sheets'),
+                  SnackBar(
+                    content: Text(tt('copy_csv_done')),
                   ),
                 );
               },
@@ -56,8 +57,8 @@ class StatsScreen extends StatelessWidget {
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Effacer l’historique ?'),
-                    content: const Text(
-                      'Supprime les parties enregistrées sur cet appareil.',
+                    content: Text(
+                      tt('s_supprime_les_parties_enregistrees_sur_cet_ap_b12548'),
                     ),
                     actions: [
                       TextButton(
@@ -78,13 +79,11 @@ class StatsScreen extends StatelessWidget {
         ],
       ),
       body: ledger.games.isEmpty
-          ? const Center(
+          ? Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  'Aucune partie enregistrée pour l’instant.\n'
-                  'Quand quelqu’un gagne, la table propose d’archiver '
-                  'avant une revanche — ou au retour au salon.',
+                  tt('s_aucune_partie_enregistree_pour_l_instant_nqu_f7e688'),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -99,7 +98,7 @@ class StatsScreen extends StatelessWidget {
                 if (ledger.averageDurationSec() != null) ...[
                   const SizedBox(height: 4),
                   Text(
-                    'Durée moyenne · ${_formatDur(ledger.averageDurationSec()!)}',
+                    tt('d_avg_duration', {'duration': _formatDur(ledger.averageDurationSec()!)}),
                   ),
                 ],
                 const SizedBox(height: 8),
@@ -152,8 +151,8 @@ class StatsScreen extends StatelessWidget {
                 ],
                 if (duels.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  const Text(
-                    'Face à face',
+                  Text(
+                    tt('s_face_a_face_a69bef'),
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
@@ -171,8 +170,8 @@ class StatsScreen extends StatelessWidget {
                     ),
                 ],
                 const SizedBox(height: 12),
-                const Text(
-                  'Dernières parties',
+                Text(
+                  tt('s_dernieres_parties_7d2cb3'),
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 8),

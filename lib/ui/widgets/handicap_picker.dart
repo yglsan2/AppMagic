@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/handicap.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Sélecteur de handicap : paliers + valeur PV libre (−30…+30).
 class HandicapPicker extends StatelessWidget {
@@ -54,12 +55,12 @@ class HandicapPicker extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Niveau du deck · départ $_start PV',
+              tt('d_deck_level', {'start': '$_start'}),
               style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
             ),
             const SizedBox(height: 4),
             Text(
-              'Choisissez un palier, ou réglez un bonus/malus exact.',
+              tt('s_choisissez_un_palier_ou_reglez_un_bonus_malu_726ec3'),
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.white.withValues(alpha: 0.55),

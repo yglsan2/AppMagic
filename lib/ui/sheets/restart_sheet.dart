@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/setup/first_player_draw.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 enum RestartKind { zero, rematch }
 
@@ -91,13 +92,12 @@ class _RestartSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              initial == RestartKind.rematch ? 'Revanche' : 'Remise à zéro',
+              initial == RestartKind.rematch ? 'Revanche' : tt('restart_zero'),
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 6),
             Text(
-              'Les noms, couleurs et commandants restent. '
-              'Vies, dégâts, poison et taxes repartent au départ.',
+              tt('restart_keep_names'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
             ),
             const SizedBox(height: 18),
@@ -122,14 +122,14 @@ class _RestartSheet extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: () => _run(context, RestartKind.zero),
               icon: const Icon(Icons.restart_alt),
-              label: const Text('Remise à zéro'),
+              label: Text(tt('restart_zero')),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size.fromHeight(52),
               ),
             ),
             const SizedBox(height: 6),
             Text(
-              'Tout remettre comme au début (manche 1).',
+              tt('s_tout_remettre_comme_au_debut_manche_1_96bbec'),
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.white.withValues(alpha: 0.55),
@@ -167,7 +167,7 @@ class _WhoStartsSheet extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Demandez à la table : perdant d’abord, même ordre, ou nouveau tirage.',
+              tt('restart_who_starts_hint'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
             ),
             const SizedBox(height: 16),
@@ -199,7 +199,7 @@ class _WhoStartsSheet extends StatelessWidget {
             TextButton.icon(
               onPressed: () => Navigator.pop(context, _StartChoice.shuffle),
               icon: const Icon(Icons.shuffle),
-              label: const Text('Mélanger les places puis tirer'),
+              label: Text(tt('s_melanger_les_places_puis_tirer_d36eb3')),
             ),
           ],
         ),

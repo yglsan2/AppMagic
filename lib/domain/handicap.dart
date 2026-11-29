@@ -1,3 +1,4 @@
+import 'package:mtg_table/l10n/tt.dart';
 /// Handicaps pour équilibrer des decks de niveaux différents.
 ///
 /// Les paliers sont des raccourcis. La valeur réelle est toujours
@@ -30,29 +31,27 @@ extension DeckBracketX on DeckBracket {
       this == DeckBracket.custom ? 0 : handicapPoints * lifePerHandicapPoint;
 
   String get label => switch (this) {
-    DeckBracket.precon => 'Préconstruit',
+    DeckBracket.precon => tt('s_preconstruit_62e16b'),
     DeckBracket.budget => 'Petit budget',
-    DeckBracket.fair => 'Équilibré',
-    DeckBracket.strong => 'Optimisé',
-    DeckBracket.cedh => 'Compétitif (cEDH)',
+    DeckBracket.fair => tt('s_equilibre_009928'),
+    DeckBracket.strong => tt('s_optimise_74ec3f'),
+    DeckBracket.cedh => tt('s_competitif_cedh_c62169'),
     DeckBracket.custom => 'Personnalisé',
   };
 
   String get help => switch (this) {
     DeckBracket.precon =>
-      'Deck prêt à jouer, ou très tranquille. +10 points de vie '
-          'face à des decks plus forts.',
+      tt('s_deck_pret_a_jouer_ou_tres_tranquille_10_poin_1f7936'),
     DeckBracket.budget =>
       'Deck modeste. +5 points de vie.',
     DeckBracket.fair =>
-      'Même niveau que la table : aucun bonus ni malus de PV.',
+      tt('s_meme_niveau_que_la_table_aucun_bonus_ni_malu_35bb79'),
     DeckBracket.strong =>
-      'Deck très optimisé. −5 points de vie pour rééquilibrer.',
+      tt('s_deck_tres_optimise_5_points_de_vie_pour_reeq_ec57bc'),
     DeckBracket.cedh =>
-      'Deck de tournoi, souvent très cher. −10 points de vie.',
+      tt('s_deck_de_tournoi_souvent_tres_cher_10_points_6717d1'),
     DeckBracket.custom =>
-      'Valeur libre : réglez le bonus ou malus de PV exactement '
-          'comme la table le souhaite (−30 à +30).',
+      tt('s_valeur_libre_reglez_le_bonus_ou_malus_de_pv_7d71e6'),
   };
 
   String detailFor(int lifeDelta) {
@@ -60,11 +59,11 @@ extension DeckBracketX on DeckBracket {
       return 'Personnalisé · ${formatLifeDelta(lifeDelta)} PV';
     }
     return switch (this) {
-      DeckBracket.precon => '+2 pts · +10 PV — préconstruit',
+      DeckBracket.precon => tt('s_2_pts_10_pv_preconstruit_3519cc'),
       DeckBracket.budget => '+1 pt · +5 PV — petit budget',
-      DeckBracket.fair => '0 · table au même niveau',
-      DeckBracket.strong => '−1 pt · −5 PV — deck optimisé',
-      DeckBracket.cedh => '−2 pts · −10 PV — compétitif (cEDH)',
+      DeckBracket.fair => tt('s_0_table_au_meme_niveau_d98148'),
+      DeckBracket.strong => tt('s_1_pt_5_pv_deck_optimise_25f660'),
+      DeckBracket.cedh => tt('s_2_pts_10_pv_competitif_cedh_70a7cf'),
       DeckBracket.custom => 'Personnalisé · ${formatLifeDelta(lifeDelta)} PV',
     };
   }

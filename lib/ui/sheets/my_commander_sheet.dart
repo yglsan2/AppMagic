@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Couronne du rectangle : un ou deux commandants, avec un nom.
 Future<void> showMyCommander(
@@ -65,7 +66,7 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
   Widget build(BuildContext context) {
     final player = widget.player;
     return AlertDialog(
-      title: const Text('Mon commandant'),
+      title: Text(tt('s_mon_commandant_7becae')),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,7 +89,7 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(
               labelText: _count == 1 ? 'Nom' : 'Cdt 1',
-              hintText: _count == 1 ? 'Vide : Cdt ${player.name}' : 'Vide : Cdt 1',
+              hintText: _count == 1 ? 'Vide : Cdt ${player.name}' : tt('s_vide_cdt_1_df69bb'),
               isDense: true,
             ),
           ),
@@ -97,9 +98,9 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
             TextField(
               controller: _second,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Cdt 2',
-                hintText: 'Vide : Cdt 2',
+                hintText: tt('s_vide_cdt_2_c78428'),
                 isDense: true,
               ),
             ),
@@ -113,7 +114,7 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
         ),
         FilledButton(
           onPressed: _save,
-          child: const Text('Enregistrer'),
+          child: Text(tt('s_enregistrer_aed882')),
         ),
       ],
     );
@@ -233,12 +234,12 @@ class MyCommanderButton extends StatelessWidget {
       onTap: () => showMyCommander(context, controller, player.id),
       child: showTips
           ? mark
-          : SeatNote(message: 'Mon commandant', child: mark),
+          : SeatNote(message: tt('s_mon_commandant_7becae'), child: mark),
     );
     return HelpTip(
       enabled: showTips,
       longPress: false,
-      title: 'Mon commandant',
+      title: tt('s_mon_commandant_7becae'),
       message:
           'Un ou deux commandants, avec un nom si tu veux. '
           'Un champ vide laisse Cdt et ton nom, ou Cdt 1 et Cdt 2.',

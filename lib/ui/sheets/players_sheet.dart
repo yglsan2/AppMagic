@@ -3,6 +3,7 @@ import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/name_dialog.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showPlayersSheet(BuildContext context, GameController controller) {
   return showModalBottomSheet<void>(
@@ -33,15 +34,14 @@ class PlayersSheet extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           children: [
-            const Text(
-              'Joueurs à table',
+            Text(
+              tt('s_joueurs_a_table_55402c'),
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
             Text(
               game.sharedLife
-                  ? 'Vie partagée : le nombre reste pair.'
-                  : 'Changez le nombre sans quitter la partie.',
+                  ? tt('s_vie_partagee_le_nombre_reste_pair_3e64c0'): tt('s_changez_le_nombre_sans_quitter_la_partie_bae054'),
             ),
             const SizedBox(height: 16),
             Wrap(
@@ -83,7 +83,7 @@ class PlayersSheet extends StatelessWidget {
                 onTap: () async {
                   final name = await askName(
                     context,
-                    title: 'Nom du joueur',
+                    title: tt('s_nom_du_joueur_169a0c'),
                     initial: player.name,
                   );
                   if (name == null) return;
@@ -97,7 +97,7 @@ class PlayersSheet extends StatelessWidget {
                     ? null
                     : () => controller.addPlayer(),
                 icon: const Icon(Icons.person_add_alt_1),
-                label: const Text('Ajouter un joueur'),
+                label: Text(tt('s_ajouter_un_joueur_0e870f')),
               ),
             ),
           ],

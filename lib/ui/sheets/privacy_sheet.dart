@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_table/l10n/l10n.dart';
 import 'package:mtg_table/data/app_log.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Transparence données / RGPD + actions d’effacement (app locale).
 Future<void> showPrivacySheet(
@@ -37,80 +38,50 @@ class _PrivacySheet extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: [
-        const Text(
-          'Vie privée & données (RGPD)',
+        Text(
+          tt('privacy_title'),
           style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 8),
         Text(
-          'LifeStack fonctionne sans compte. '
-          'La partie sur un seul téléphone, ou entre téléphones du même lieu, '
-          'reste sur les appareils. Le salon en ligne est un choix : '
-          'les noms et les scores partent chiffrés, et le code du salon est la clé. '
-          'La recherche de carte passe par Scryfall.',
+          tt('s_lifestack_fonctionne_sans_compte_la_partie_s_2a9adb'),
           style: TextStyle(color: Colors.white.withValues(alpha: 0.75)),
         ),
         const SizedBox(height: 16),
-        const _Block(
-          title: 'Responsable du traitement',
+        _Block(
+          title: tt('s_responsable_du_traitement_77c2c1'),
           body:
-              'Vous-même, sur votre appareil. Aucun compte n’est créé chez '
-              'un éditeur distant pour cette application.',
+              tt('s_vous_meme_sur_votre_appareil_aucun_compte_n_c622dc'),
         ),
-        const _Block(
-          title: 'Données stockées localement',
+        _Block(
+          title: tt('s_donnees_stockees_localement_b44f2e'),
           body:
-              '• Réglages et partie en cours\n'
-              '• Profils joueurs, historique de parties, soirée multi-tables\n'
-              '• Cache Scryfall (noms / textes / URLs d’images)\n'
-              '• Journal technique d’erreurs (reste sur l’appareil, rien n’est envoyé)',
+              tt('s_reglages_et_partie_en_cours_n_profils_joueur_83b0f2'),
         ),
-        const _Block(
-          title: 'Réseau',
+        _Block(
+          title: tt('s_reseau_836d64'),
           body:
-              'Uniquement vers api.scryfall.com (HTTPS) lorsque vous cherchez '
-              'une carte ou une illustration. Le salon en ligne, si vous l’ouvrez, '
-              'envoie la table chiffrée à un relais (HiveMQ, ou EMQX s’il ne répond pas) '
-              'le temps de la relier. Le relais ne reçoit pas le texte de la partie : '
-              'le code saisi à la table est la clé. Aucune télémétrie publicitaire.',
+              tt('s_uniquement_vers_api_scryfall_com_https_lorsq_474409'),
         ),
-        const _Block(
-          title: 'Bases légales (app locale)',
+        _Block(
+          title: tt('s_bases_legales_app_locale_6aabf5'),
           body:
-              'Intérêt légitime / exécution du service que vous demandez '
-              '(suivre une partie). Pas de revente de données.',
+              tt('s_interet_legitime_execution_du_service_que_vo_354aec'),
         ),
-        const _Block(
-          title: 'Vos droits',
+        _Block(
+          title: tt('s_vos_droits_d8527c'),
           body:
-              'Accès et portabilité : export QR / code MTGS1 et MTGN1, '
-              'récaps texte.\n'
-              'Effacement : boutons ci-dessous. Les données restent jusqu’à '
-              'ce que vous les effaciez, ou que vous désinstalliez l’application.\n'
-              'Opposition : n’ouvrez pas le salon en ligne, et n’utilisez pas '
-              'la recherche de cartes, si vous ne voulez aucun appel réseau.\n'
-              'Pas de profilage, pas de publicité, pas de revente.',
+              tt('s_acces_et_portabilite_export_qr_code_mtgs1_et_3cae42'),
         ),
-        const _Block(
-          title: 'Accessibilité (RGAA)',
+        _Block(
+          title: tt('s_accessibilite_rgaa_1ae62c'),
           body:
-              'L’interface est en français. Le texte suit la taille choisie '
-              'dans le système, dans une limite encore lisible à table. '
-              'Le fond est sombre, les chiffres restent clairs, et les '
-              'actions principales ont un nom (pas seulement une icône). '
-              'LifeStack n’a pas passé d’audit RGAA et ne déclare pas '
-              'une conformité officielle.',
+              tt('s_l_interface_est_en_francais_le_texte_suit_la_54dfb0'),
         ),
-        const _Block(
-          title: 'Magic et responsabilité',
+        _Block(
+          title: tt('s_magic_et_responsabilite_2261bf'),
           body:
-              'LifeStack est écrit par DesertYGL et publié sous la GNU GPL '
-              'version 3, sans garantie. Magic: The Gathering, les cartes, '
-              'les images et les règles appartiennent à Wizards of the Coast. '
-              'Ce compteur n’est pas officiel. DesertYGL n’est pas responsable '
-              'd’un score faux, d’une partie, d’un tournoi, d’un réseau, '
-              'de Scryfall, des relais du salon, ni de l’usage que vous '
-              'en faites.',
+              tt('s_lifestack_est_ecrit_par_desertygl_et_publie_5e9f1a'),
         ),
         const SizedBox(height: 12),
         if (onClearCacheOnly != null)
@@ -132,9 +103,8 @@ class _PrivacySheet extends StatelessWidget {
               context: context,
               builder: (context) => AlertDialog(
                 title: Text(context.t('privacy_wipe_confirm_title')),
-                content: const Text(
-                  'Supprime parties, profils, soirée, réglages et caches '
-                  'sur cet appareil. Irréversible.',
+                content: Text(
+                  tt('privacy_wipe_confirm_body'),
                 ),
                 actions: [
                   TextButton(

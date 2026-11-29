@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/life_series.dart';
 import 'package:mtg_table/domain/models.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class LifeGraph extends StatelessWidget {
   const LifeGraph({super.key, required this.game, required this.log});
@@ -16,8 +17,8 @@ class LifeGraph extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Points de vie',
+        Text(
+          tt('s_points_de_vie_f51898'),
           style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
         ),
         const SizedBox(height: 8),

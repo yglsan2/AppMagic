@@ -6,6 +6,7 @@ import 'package:mtg_table/data/app_log.dart';
 import 'package:mtg_table/data/retry.dart';
 import 'package:mtg_table/data/safe_image.dart';
 import 'package:mtg_table/data/scryfall_client.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class CardSearchScreen extends StatefulWidget {
   const CardSearchScreen({super.key});
@@ -19,12 +20,12 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
   Timer? _debounce;
   bool _loading = false;
   String? _error;
-  List<_CardHit> _hits = const [];
+  List<_CardHit> _hits = [];
   int _type = 0;
   int _mv = 3;
 
   static const _types = ['creature', 'instant', 'sorcery'];
-  static const _typeLabels = ['Créature', 'Éphémère', 'Rituel'];
+  static final _typeLabels = [tt('s_creature_14f0c2'), tt('s_ephemere_3c34c0'), 'Rituel'];
 
   @override
   void dispose() {
@@ -74,8 +75,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
               oracle: card.effectText,
               image: card.imageUrl,
               legal: card.legalLabel.isEmpty
-                  ? 'Légalité non précisée'
-                  : card.legalLabel,
+                  ? tt('s_legalite_non_precisee_07c52f'): card.legalLabel,
               price: card.priceLabel,
             ),
         ];
@@ -86,7 +86,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
       AppLog.error('cardSearch', error, stack);
       if (!mounted) return;
       setState(() {
-        _error = 'Pas de réseau, ou Scryfall ne répond pas (4 essais).';
+        _error = tt('s_pas_de_reseau_ou_scryfall_ne_repond_pas_4_es_115277');
         _loading = false;
       });
     }
@@ -108,7 +108,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
         }
         final decoded = jsonDecode(response.body);
         if (decoded is! Map) {
-          throw StateError('réponse invalide');
+          throw StateError(tt('s_reponse_invalide_3a2e1f'));
         }
         return Map<String, dynamic>.from(decoded);
       });
@@ -121,7 +121,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
       AppLog.error('cardRandom', error, stack);
       if (!mounted) return;
       setState(() {
-        _error = 'Pas de réseau, ou Scryfall ne répond pas (4 essais).';
+        _error = tt('s_pas_de_reseau_ou_scryfall_ne_repond_pas_4_es_115277');
         _loading = false;
       });
     }
@@ -134,11 +134,11 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Outils'),
-          bottom: const TabBar(
+          bottom: TabBar(
             tabs: [
               Tab(text: 'Cartes'),
-              Tab(text: 'Hasard'),
-              Tab(text: 'Mémo'),
+              Tab(text: tt('s_hasard_6c953e')),
+              Tab(text: tt('s_memo_e36fa1')),
             ],
           ),
         ),
@@ -151,8 +151,8 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
                   child: TextField(
                     controller: _query,
                     textInputAction: TextInputAction.search,
-                    decoration: const InputDecoration(
-                      hintText: 'Nom, type, texte…',
+                    decoration: InputDecoration(
+                      hintText: tt('s_nom_type_texte_e2dacd'),
                       prefixIcon: Icon(Icons.search),
                     ),
                     onChanged: _schedule,
@@ -172,17 +172,17 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
                         _CardTile(hit: _hits[index]),
                   ),
                 ),
-                const Padding(
+                Padding(
                   padding: EdgeInsets.all(8),
-                  child: Text('Données de cartes : Scryfall'),
+                  child: Text(tt('s_donnees_de_cartes_scryfall_d4b5f2')),
                 ),
               ],
             ),
             ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                const Text(
-                  'Une carte au hasard, façon Momir ou Jhoira : choisissez un type et un coût de mana.',
+                Text(
+                  tt('s_une_carte_au_hasard_facon_momir_ou_jhoira_ch_b803c2'),
                 ),
                 const SizedBox(height: 12),
                 Wrap(
@@ -199,69 +199,69 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    const Text('Coût de mana'),
+                    Text(tt('s_cout_de_mana_c7aa46')),
                     IconButton(
                       onPressed: _mv > 0 ? () => setState(() => _mv--) : null,
-                      icon: const Icon(Icons.remove),
+                      icon: Icon(Icons.remove),
                     ),
                     Text(
                       '$_mv',
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: TextStyle(fontWeight: FontWeight.w800),
                     ),
                     IconButton(
                       onPressed: _mv < 15 ? () => setState(() => _mv++) : null,
-                      icon: const Icon(Icons.add),
+                      icon: Icon(Icons.add),
                     ),
                   ],
                 ),
                 FilledButton(
                   onPressed: _loading ? null : _random,
-                  child: const Text('Tirer'),
+                  child: Text('Tirer'),
                 ),
                 if (_error != null) ...[
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Text(_error!),
                 ],
                 for (final hit in _hits) _CardTile(hit: hit),
               ],
             ),
             ListView(
-              padding: const EdgeInsets.all(16),
-              children: const [
+              padding: EdgeInsets.all(16),
+              children: [
                 _Memo(
                   title: 'Commander',
                   body:
-                      'Chacun commence à 40 points de vie. Un joueur perd s’il a reçu 21 points de dégâts ou plus d’un même commandant. Les dégâts de deux commandants différents ne se cumulent pas.',
+                      tt('s_chacun_commence_a_40_points_de_vie_un_joueur_593bb1'),
                 ),
                 _Memo(
                   title: 'Plusieurs commandants',
                   body:
-                      'Partenaire, Partenaire de, Amis pour la vie, un docteur et son compagnon, ou un background : chacun a son compteur de 21 et sa taxe. 15 points d’un commandant et 15 d’un autre ne font pas perdre. La taxe augmente de 2 à chaque lancement depuis la zone de commandement.',
+                      tt('s_partenaire_partenaire_de_amis_pour_la_vie_un_918a2b'),
                 ),
                 _Memo(
                   title: 'Duel Commander',
                   body:
-                      '20 points de vie, avec la taxe de commandant, sans les dégâts de commandant. Ce format ne les compte pas. Vous pouvez les réactiver dans Plus d’options, avant de lancer.',
+                      tt('s_20_points_de_vie_avec_la_taxe_de_commandant_792782'),
                 ),
                 _Memo(
-                  title: 'Autres départs',
+                  title: tt('s_autres_departs_884f66'),
                   body:
-                      'Bagarre : 25 points de vie. Briseur de serment : 20, avec un sort signature. Géant à deux têtes : un total pour l’équipe, ici 30. Les dégâts de commandant restent comptés joueur par joueur.',
+                      tt('s_bagarre_25_points_de_vie_briseur_de_serment_a11034'),
                 ),
                 _Memo(
-                  title: 'Poison, monarque, initiative',
+                  title: tt('s_poison_monarque_initiative_882801'),
                   body:
-                      'Dix marqueurs poison font perdre la partie. Le monarque pioche une carte au début de son étape de fin. S’il subit des dégâts de combat, l’attaquant devient monarque. L’initiative change de la même façon : elle passe à celui qui inflige les dégâts de combat.',
+                      tt('s_dix_marqueurs_poison_font_perdre_la_partie_l_f3a946'),
                 ),
                 _Memo(
-                  title: 'Jour, nuit, dé planaire',
+                  title: tt('s_jour_nuit_de_planaire_3c78c3'),
                   body:
-                      'La partie passe en nuit si le joueur dont c’est le tour n’a lancé aucun sort. Elle repasse au jour s’il en a lancé au moins deux. Le dé planaire a quatre faces blanches, une planeswalk et une chaos.',
+                      tt('s_la_partie_passe_en_nuit_si_le_joueur_dont_c_b8f484'),
                 ),
                 _Memo(
                   title: 'Fin de tour',
                   body:
-                      'Quand vous passez au joueur suivant, le mana flottant et la tempête de celui qui vient de jouer reviennent à zéro. C’est un réglage, désactivable.',
+                      tt('s_quand_vous_passez_au_joueur_suivant_le_mana_6cebaf'),
                 ),
               ],
             ),
@@ -372,12 +372,12 @@ class _CardHit {
       }
     }
     return _CardHit(
-      name: json['name'] as String? ?? 'Carte',
+      name: json['name'] as String? ?? tt('s_carte_a2ce94'),
       mana: json['mana_cost'] as String? ?? '',
       typeLine: json['type_line'] as String? ?? '',
       oracle: oracle,
       image: image,
-      legal: legalBits.isEmpty ? 'Légalité non précisée' : legalBits.join(', '),
+      legal: legalBits.isEmpty ? tt('s_legalite_non_precisee_07c52f'): legalBits.join(', '),
       price: price,
     );
   }
@@ -409,7 +409,7 @@ class _CardTile extends StatelessWidget {
             child: SafeNetworkImage(
               url: hit.image,
               height: 280,
-              errorBuilder: (_, _, _) => const Text('Image indisponible'),
+              errorBuilder: (_, _, _) => Text(tt('s_image_indisponible_cfd06b')),
             ),
           ),
         Padding(
@@ -419,7 +419,7 @@ class _CardTile extends StatelessWidget {
             child: Text(
               [
                 hit.oracle,
-                if (hit.legal.isNotEmpty) 'Légal : ${hit.legal}',
+                if (hit.legal.isNotEmpty) tt('d_legal', {'legal': hit.legal}),
                 if (hit.price.isNotEmpty) 'Prix : ${hit.price}',
               ].join('\n\n'),
             ),

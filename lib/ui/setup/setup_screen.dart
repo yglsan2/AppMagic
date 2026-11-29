@@ -14,6 +14,7 @@ import 'package:mtg_table/ui/widgets/language_button.dart';
 import 'package:mtg_table/l10n/app_lang.dart';
 import 'package:mtg_table/l10n/l10n.dart';
 import 'package:mtg_table/l10n/format_l10n.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class SetupScreen extends StatefulWidget {
   const SetupScreen({
@@ -94,6 +95,8 @@ class _SetupScreenState extends State<SetupScreen> {
   late bool _bounty;
   late bool _handicaps;
   late int _count;
+  late int _poison;
+  late int _cmdThreshold;
   /// 1 = compact ; 2 = deux téléphones ; 3 = trois (9–10).
   int _phonePanels = 1;
   bool _more = false;
@@ -114,6 +117,8 @@ class _SetupScreenState extends State<SetupScreen> {
     _bounty = group?.bounty ?? false;
     // Préférence réglages, sauf vie partagée (2HG) où les handicaps n’ont pas de sens.
     _handicaps = widget.settings.handicapsEnabled && !_shared;
+    _poison = widget.settings.poisonThreshold;
+    _cmdThreshold = widget.settings.commanderThreshold;
     final source = group?.players ?? const <PlaygroupPlayer>[];
     _count = _normalizedCount(
       source.isEmpty ? info.defaultPlayers : source.length,
@@ -286,10 +291,12 @@ class _SetupScreenState extends State<SetupScreen> {
       sharedLife: _shared,
       resetManaOnTurn: widget.settings.resetManaOnTurn,
       resetStormOnTurn: widget.settings.resetStormOnTurn,
-      commanderThreshold: widget.settings.commanderThreshold,
+      commanderThreshold: _format == MatchFormat.custom
+          ? _cmdThreshold
+          : widget.settings.commanderThreshold,
       poisonThreshold: poisonThresholdFor(
         _format,
-        widget.settings.poisonThreshold,
+        _format == MatchFormat.custom ? _poison : widget.settings.poisonThreshold,
       ),
       turnAlertSeconds: widget.settings.turnAlertSeconds,
       timerMode: widget.settings.timerMode,
@@ -401,12 +408,12 @@ class _SetupScreenState extends State<SetupScreen> {
                 child: ExpansionTile(
                   tilePadding: EdgeInsets.zero,
                   childrenPadding: const EdgeInsets.only(bottom: 8),
-                  title: const Text(
-                    'Outils & soirée',
+                  title: Text(
+                    tt('setup_tools_night_title'),
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                   ),
                   subtitle: Text(
-                    'Soirée multi-tables, import, stats, cartes…',
+                    tt('setup_tools_night_subtitle'),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 12,
@@ -423,7 +430,7 @@ class _SetupScreenState extends State<SetupScreen> {
                             onPressed: widget.onOpenNight,
                             icon: const Icon(Icons.nightlife),
                             label: Text(
-                              widget.nightLabel ?? 'Soirée multi-tables',
+                              widget.nightLabel ?? tt('setup_night_multi_tables'),
                             ),
                           ),
                           OutlinedButton.icon(
@@ -470,8 +477,7 @@ class _SetupScreenState extends State<SetupScreen> {
                 enabled: widget.settings.beginnerTips,
                 title: context.t('setup_formats'),
                 message:
-                    'Maintenez un format, ou touchez le i, pour lire '
-                    'l’explication. Le nom anglais reste entre parenthèses.',
+                    tt('setup_formats_tip_message'),
                 showIcon: true,
                 child: const Text(
                   'Format',
@@ -886,16 +892,15 @@ class _SetupScreenState extends State<SetupScreen> {
                   tilePadding: EdgeInsets.zero,
                   childrenPadding: const EdgeInsets.only(bottom: 8),
                   initiallyExpanded: _format == MatchFormat.custom,
-                  title: const Text(
-                    'Équilibrer les decks (optionnel)',
+                  title: Text(
+                    tt('setup_balance_decks_title'),
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                   ),
                   subtitle: Text(
                     _shared
-                        ? 'Indisponible en Géant à deux têtes'
-                        : _handicaps
+                        ? tt('setup_balance_unavailable_2hg'): _handicaps
                         ? 'Handicaps actifs · PV −30…+30'
-                        : 'Préconstruit ou deck compétitif, points de vie en plus ou en moins',
+                        : tt('setup_balance_hint'),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 12,
@@ -905,9 +910,8 @@ class _SetupScreenState extends State<SetupScreen> {
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(context.t('setup_handicaps_title')),
-                      subtitle: const Text(
-                        'Un préconstruit peut commencer à 50 points de vie, '
-                        'un deck compétitif à 30.',
+                      subtitle: Text(
+                        tt('setup_handicaps_subtitle'),
                       ),
                       value: _handicaps && !_shared,
                       onChanged: _shared
@@ -965,8 +969,8 @@ class _SetupScreenState extends State<SetupScreen> {
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(context.t('setup_planechase')),
-                  subtitle: const Text(
-                    'Cartes de plan, et un dé : quatre faces blanches, une planeswalk, une chaos.',
+                  subtitle: Text(
+                    tt('setup_planechase_subtitle'),
                   ),
                   value: _planechase,
                   onChanged: (value) => setState(() => _planechase = value),
@@ -974,8 +978,8 @@ class _SetupScreenState extends State<SetupScreen> {
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(context.t('setup_archenemy')),
-                  subtitle: const Text(
-                    'Un joueur contre le reste de la table, avec des stratagèmes.',
+                  subtitle: Text(
+                    tt('setup_archenemy_subtitle'),
                   ),
                   value: _archenemy,
                   onChanged: (value) => setState(() => _archenemy = value),
@@ -1039,6 +1043,50 @@ class _SetupScreenState extends State<SetupScreen> {
                     ),
                   ],
                 ),
+                if (_format == MatchFormat.custom) ...[
+                  Row(
+                    children: [
+                      Expanded(child: Text(tt('s_seuil_de_poison_5cc1c0'))),
+                      IconButton(
+                        onPressed: _poison > 1
+                            ? () => setState(() => _poison--)
+                            : null,
+                        icon: const Icon(Icons.remove),
+                      ),
+                      Text(
+                        '$_poison',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                      IconButton(
+                        onPressed: _poison < 30
+                            ? () => setState(() => _poison++)
+                            : null,
+                        icon: const Icon(Icons.add),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Expanded(child: Text(tt('s_seuil_de_commandant_officiel_21_a494b1'))),
+                      IconButton(
+                        onPressed: _cmdThreshold > 1
+                            ? () => setState(() => _cmdThreshold--)
+                            : null,
+                        icon: const Icon(Icons.remove),
+                      ),
+                      Text(
+                        '$_cmdThreshold',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                      IconButton(
+                        onPressed: _cmdThreshold < 40
+                            ? () => setState(() => _cmdThreshold++)
+                            : null,
+                        icon: const Icon(Icons.add),
+                      ),
+                    ],
+                  ),
+                ],
               ],
               const SizedBox(height: 8),
               Semantics(
@@ -1048,8 +1096,7 @@ class _SetupScreenState extends State<SetupScreen> {
                   onPressed: _start,
                   child: Text(
                     _format == MatchFormat.treachery
-                        ? 'Lancer · tirage + rôles Traîtrise'
-                        : 'Lancer · tirage du premier',
+                        ? tt('setup_start_treachery'): 'Lancer · tirage du premier',
                   ),
                 ),
               ),
@@ -1063,10 +1110,7 @@ class _SetupScreenState extends State<SetupScreen> {
               ],
               const SizedBox(height: 8),
               Text(
-                'Un seul écran suffit. Pour brancher d’autres téléphones '
-                'avec LifeStack : lancez la partie, puis les deux mains '
-                'qui se serrent, en haut. '
-                'Ou rejoignez une table déjà ouverte.',
+                tt('setup_footer_hint'),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,

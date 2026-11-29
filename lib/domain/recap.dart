@@ -1,6 +1,7 @@
 import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/domain/stats.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Texte de récap partageable en fin de partie.
 String buildGameRecap({
@@ -11,7 +12,7 @@ String buildGameRecap({
   final standing = game.alive;
   final winner = game.winnerLabel();
   final buf = StringBuffer();
-  buf.writeln('📜 Récap LifeStack');
+  buf.writeln(tt('s_recap_lifestack_50e3e5'));
   buf.writeln(formatInfo(game.format).label);
   buf.writeln(
     'Durée · ${_formatDuration(duration)} · manche ${game.roundNumber}',
@@ -27,7 +28,7 @@ String buildGameRecap({
   for (final player in game.players) {
     final cmds = player.commanders.map((c) => c.name).join(' / ');
     final defeated = game.isDefeated(player);
-    final status = defeated ? 'éliminé' : '${player.life} PV';
+    final status = defeated ? tt('s_elimine_cc0878'): '${player.life} PV';
     final cmdBit = cmds.isEmpty ? '' : ' ($cmds)';
     final poisonBit = player.poison > 0 ? ' · poison ${player.poison}' : '';
     final lethal = defeated ? game.lethalBanner(player) : null;
@@ -61,7 +62,7 @@ String buildGameRecap({
 
 String buildArchivedRecap(ArchivedGame game) {
   final buf = StringBuffer();
-  buf.writeln('📜 Récap LifeStack');
+  buf.writeln(tt('s_recap_lifestack_50e3e5'));
   buf.writeln(game.format);
   buf.writeln(
     'Durée · ${_formatDuration(Duration(seconds: game.durationSec))}',
@@ -114,7 +115,7 @@ String buildJournalExport(GameController controller) {
     buf.writeln('');
   }
   if (controller.historyLength > 0) {
-    buf.writeln('Actions (récentes → anciennes) :');
+    buf.writeln(tt('s_actions_recentes_anciennes_5d79db'));
     for (var i = controller.historyLength - 1; i >= 0; i--) {
       buf.writeln('· ${controller.historyLabel(i)}');
     }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mtg_table/l10n/l10n.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/theme/app_theme.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class FirstPlayerDraw extends StatefulWidget {
   const FirstPlayerDraw({
@@ -134,7 +135,7 @@ class _FirstPlayerDrawState extends State<FirstPlayerDraw>
                         ? '${winner!.name} commence.'
                         : _rolling && spotlight != null
                         ? spotlight.name
-                        : 'Le nom s’arrête sur celui qui joue en premier.',
+                        : tt('s_le_nom_s_arrete_sur_celui_qui_joue_en_premie_7b8f7b'),
                     key: ValueKey(_winner ?? (_rolling ? _highlight : 'idle')),
                     textAlign: TextAlign.center,
                     maxLines: 2,

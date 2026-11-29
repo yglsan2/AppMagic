@@ -3,6 +3,7 @@ import 'package:mtg_table/l10n/app_lang.dart';
 import 'package:mtg_table/l10n/catalog_en.dart';
 import 'package:mtg_table/l10n/catalog_fr.dart';
 import 'package:mtg_table/l10n/catalog_lv.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Accès aux chaînes : `L10n.of(context).t('key')` ou `context.t('key')`.
 class L10n {
@@ -58,6 +59,7 @@ class L10nProvider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ttLang = lang;
     return _L10nScope(l10n: L10n(lang), child: child);
   }
 }

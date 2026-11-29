@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/session_transfer.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showExportTransferSheet(
   BuildContext context,
@@ -11,8 +12,8 @@ Future<void> showExportTransferSheet(
   final code = encodeSessionTransfer(controller.exportSession());
   if (code == null) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Impossible d’encoder la partie. Réessayez.'),
+      SnackBar(
+        content: Text(tt('s_impossible_d_encoder_la_partie_reessayez_33cf78')),
       ),
     );
     return Future<void>.value();
@@ -28,17 +29,14 @@ Future<void> showExportTransferSheet(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Transférer la partie',
+              Text(
+                tt('s_transferer_la_partie_2534a2'),
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 6),
               Text(
                 fits
-                    ? 'Scannez ce QR sur l’autre téléphone : Outils, puis Importer. '
-                          'Ou copiez le code.'
-                    : 'Partie trop riche pour un QR fiable : copiez le code '
-                          'et collez-le sur l’autre appareil.',
+                    ? tt('s_scannez_ce_qr_sur_l_autre_telephone_outils_p_156e4a'): tt('s_partie_trop_riche_pour_un_qr_fiable_copiez_l_a87d84'),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
               ),
@@ -63,19 +61,19 @@ Future<void> showExportTransferSheet(
                     await Clipboard.setData(ClipboardData(text: code));
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Code copié')),
+                      SnackBar(content: Text(tt('s_code_copie_84269a'))),
                     );
                   } on Object {
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Copie impossible sur cet appareil.'),
+                      SnackBar(
+                        content: Text(tt('s_copie_impossible_sur_cet_appareil_55b390')),
                       ),
                     );
                   }
                 },
                 icon: const Icon(Icons.copy),
-                label: const Text('Copier le code'),
+                label: Text(tt('s_copier_le_code_4822d5')),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context),
@@ -163,16 +161,16 @@ class _ImportSheetState extends State<_ImportSheet> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Collez le code généré sur l’autre téléphone (QR ou copie).',
+            tt('s_collez_le_code_genere_sur_l_autre_telephone_b6bbb1'),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _controller,
             maxLines: 4,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               hintText: 'MTGS1.…',
-              labelText: 'Code de partie',
+              labelText: tt('s_code_de_partie_bb299b'),
             ),
           ),
           if (_error != null) ...[
@@ -193,7 +191,7 @@ class _ImportSheetState extends State<_ImportSheet> {
               Expanded(
                 child: FilledButton(
                   onPressed: _submit,
-                  child: const Text('Ouvrir'),
+                  child: Text(tt('s_ouvrir_08d2d2')),
                 ),
               ),
             ],

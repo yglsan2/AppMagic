@@ -6,6 +6,7 @@ import 'package:mtg_table/data/app_log.dart';
 import 'package:mtg_table/data/repository.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/l10n/app_lang.dart';
+import 'package:mtg_table/l10n/tt.dart';
 import 'package:mtg_table/l10n/l10n.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/night/night_hub_screen.dart';
@@ -32,7 +33,7 @@ void main() {
     AppLog.error('zone', error, stack);
     return true;
   };
-  runApp(const TableMtgApp());
+  runApp(TableMtgApp());
 }
 
 class TableMtgApp extends StatefulWidget {
@@ -123,7 +124,7 @@ class _TableMtgAppState extends State<TableMtgApp> {
       supportedLocales: [
         for (final item in AppLang.supported) item.locale,
       ],
-      localizationsDelegates: const [
+      localizationsDelegates: [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
@@ -137,13 +138,13 @@ class _TableMtgAppState extends State<TableMtgApp> {
         );
         return MediaQuery(
           data: media.copyWith(textScaler: scale),
-          child: child ?? const SizedBox.shrink(),
+          child: child ?? SizedBox.shrink(),
         );
       },
       home: Builder(
         builder: (context) {
           if (!_app.ready) {
-            return const Scaffold(
+            return Scaffold(
               body: Center(
                 child: Text(
                   'LifeStack',
@@ -160,7 +161,7 @@ class _TableMtgAppState extends State<TableMtgApp> {
               resumeLabel: _app.resumeLabel,
               nightLabel: _app.night == null
                   ? null
-                  : switch (lang) { AppLang.fr => 'Soirée · ${_app.night!.code}', AppLang.en => 'Night · ${_app.night!.code}', AppLang.lv => 'Vakars · ${_app.night!.code}' },
+                  : tt('d_night_title', {'code': _app.night!.code}),
               profiles: _app.profiles,
               onSaveProfile: _app.upsertProfile,
               onLang: (lang) => _app.updateSettings(

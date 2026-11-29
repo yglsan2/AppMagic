@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Sens de lecture d’un espace. 0 = bas de l’écran, 2 = joueur d’en face.
 ///
@@ -254,7 +255,7 @@ class _HelpTipState extends State<HelpTip> {
   Future<void> _showHelp(BuildContext context) {
     final facing = SeatFacing.of(context);
     if (facing.turned) return _showTurnedHelp(context, facing);
-    final title = widget.title ?? 'À propos';
+    final title = widget.title ?? tt('menu_about');
     return showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -309,7 +310,7 @@ class _HelpTipState extends State<HelpTip> {
 
   /// Panneau centré, tourné comme l’espace qui l’a ouvert.
   Future<void> _showTurnedHelp(BuildContext context, SeatFacing facing) {
-    final title = widget.title ?? 'À propos';
+    final title = widget.title ?? tt('menu_about');
     return showDialog<void>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.72),
@@ -437,7 +438,7 @@ class _HelpTipState extends State<HelpTip> {
       children: [
         Flexible(child: tip),
         IconButton(
-          tooltip: turned ? null : 'Explication',
+          tooltip: turned ? null : tt('s_explication_9a36d3'),
           visualDensity: VisualDensity.compact,
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints(minWidth: 36, minHeight: 36),

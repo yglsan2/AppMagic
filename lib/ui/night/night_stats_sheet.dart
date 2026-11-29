@@ -3,6 +3,7 @@ import 'package:mtg_table/l10n/l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:mtg_table/domain/night_session.dart';
 import 'package:mtg_table/theme/app_theme.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showNightStatsSheet(BuildContext context, NightSession night) {
   return showModalBottomSheet<void>(
@@ -39,9 +40,9 @@ class NightStatsSheet extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Stats de la soirée',
+                  tt('s_stats_de_la_soiree_e47070'),
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                 ),
               ),
@@ -66,7 +67,7 @@ class NightStatsSheet extends StatelessWidget {
                 onPressed: () => _copy(
                   context,
                   night.buildCsv(),
-                  'CSV copié — collez dans Excel / Sheets.',
+                  tt('s_csv_copie_collez_dans_excel_sheets_bd0844'),
                 ),
                 icon: const Icon(Icons.table_chart_outlined, size: 18),
                 label: Text(context.t('copy_csv')),
@@ -75,7 +76,7 @@ class NightStatsSheet extends StatelessWidget {
                 onPressed: () => _copy(
                   context,
                   night.buildRecap(),
-                  'Récap texte copié.',
+                  tt('s_recap_texte_copie_b69ac2'),
                 ),
                 icon: const Icon(Icons.copy_all, size: 18),
                 label: Text(context.t('copy_text')),
@@ -92,7 +93,7 @@ class NightStatsSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '3 pts victoire · 2 équipe · 1 présence',
+                  tt('s_3_pts_victoire_2_equipe_1_presence_b4b61d'),
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.white.withValues(alpha: 0.45),
@@ -101,7 +102,7 @@ class NightStatsSheet extends StatelessWidget {
                 const SizedBox(height: 8),
                 if (board.isEmpty)
                   Text(
-                    'Aucune partie archivée pour l’instant.',
+                    tt('s_aucune_partie_archivee_pour_l_instant_0aebba'),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.6),
                     ),
@@ -127,11 +128,15 @@ class NightStatsSheet extends StatelessWidget {
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       subtitle: Text(
-                        '${board[i].wins}V (${board[i].soloWins} solo · '
-                        '${board[i].teamWins} équipe) · '
-                        '${board[i].games} parties'
-                        '${board[i].avgDurationSec > 0 ? ' · '
-                            '~${(board[i].avgDurationSec / 60).round()} min' : ''}',
+                        tt('d_board_line', {
+                          'wins': '${board[i].wins}',
+                          'solo': '${board[i].soloWins}',
+                          'team': '${board[i].teamWins}',
+                          'games': '${board[i].games}',
+                          'extra': board[i].avgDurationSec > 0
+                              ? ' · ~${(board[i].avgDurationSec / 60).round()} min'
+                              : '',
+                        }),
                       ),
                       trailing: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -157,8 +162,8 @@ class NightStatsSheet extends StatelessWidget {
                     ),
                 if (duels.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  const Text(
-                    'Face à face',
+                  Text(
+                    tt('s_face_a_face_a69bef'),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 8),

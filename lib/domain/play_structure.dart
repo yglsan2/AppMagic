@@ -1,5 +1,6 @@
 import 'package:mtg_table/domain/journal_event.dart';
 import 'package:mtg_table/domain/models.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class SeatStructure {
   const SeatStructure({
@@ -53,7 +54,7 @@ bool textWipes(String text) {
   return lower.contains('destroy all') ||
       lower.contains('exile all') ||
       lower.contains('return all') ||
-      lower.contains('détruisez toutes') ||
+      lower.contains(tt('s_detruisez_toutes_934fe1')) ||
       lower.contains('exilez toutes');
 }
 
@@ -76,7 +77,7 @@ bool typeIsLand(String typeLine) {
 
 bool typeIsCreature(String typeLine) {
   final lower = typeLine.toLowerCase();
-  return lower.contains('creature') || lower.contains('créature');
+  return lower.contains('creature') || lower.contains(tt('s_creature_564ef8'));
 }
 
 /// Conseils à partir d’une liste complète (deck collé), pas d’une partie.
@@ -103,8 +104,7 @@ List<String> deckStructureNotes({
   }
   if (lands >= 38 && ramp >= 8 && draw >= 8 && creatures < 20) {
     notes.add(
-      'Terrains, accélération et pioche sont tous hauts. '
-      'Le deck manque de créatures à poser une fois la mana en place.',
+      tt('s_terrains_acceleration_et_pioche_sont_tous_ha_973442'),
     );
   }
   return notes;

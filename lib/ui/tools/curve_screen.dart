@@ -4,6 +4,7 @@ import 'package:mtg_table/domain/deck_audit.dart';
 import 'package:mtg_table/domain/mana_curve.dart';
 import 'package:mtg_table/domain/stats.dart';
 import 'package:mtg_table/theme/app_theme.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class CurveScreen extends StatefulWidget {
   const CurveScreen({super.key, required this.ledger});
@@ -55,7 +56,7 @@ class _CurveScreenState extends State<CurveScreen> {
         if (!mounted) return;
         setState(() {
           _busy = false;
-          _error = 'Scryfall ne répond pas. Les terrains de base restent lisibles.';
+          _error = tt('s_scryfall_ne_repond_pas_les_terrains_de_base_ce1c17');
           _audit = _auditOf(zoned, const {});
         });
         return;
@@ -109,24 +110,18 @@ class _CurveScreenState extends State<CurveScreen> {
   Widget build(BuildContext context) {
     final audit = _audit;
     return Scaffold(
-      appBar: AppBar(title: const Text('Analyse de deck')),
+      appBar: AppBar(title: Text(tt('s_analyse_de_deck_fff702'))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          const Text(
-            'Outil à part, hors de la partie. Collez jusqu’à 110 cartes : '
-            'le commandant, le deck, puis la réserve. '
-            'Une liste Arena, avec le code d’édition, passe aussi. '
-            'Les cartes inconnues restent dans la taille. '
-            'Les cartes rares ou peu vues en commandant sont signalées à part. '
-            'Les repères décrivent la construction, sans proposer d’achats. '
-            'Ça reste fermé pendant un match de tournoi.',
+          Text(
+            tt('s_outil_a_part_hors_de_la_partie_collez_jusqu_5e79ba'),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _commander,
-            decoration: const InputDecoration(
-              labelText: 'Commandant, si la liste n’a pas de section',
+            decoration: InputDecoration(
+              labelText: tt('s_commandant_si_la_liste_n_a_pas_de_section_ecbb0c'),
             ),
           ),
           const SizedBox(height: 8),
@@ -134,16 +129,16 @@ class _CurveScreenState extends State<CurveScreen> {
             controller: _list,
             minLines: 10,
             maxLines: 16,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               alignLabelWithHint: true,
-              labelText: 'Deck complet',
+              labelText: tt('s_deck_complet_c06be9'),
               hintText: 'Commandant\n1 Atraxa, Praetors\' Voice\n\nDeck\n1 Sol Ring\n36 Forest\n\nRéserve\n1 Swords to Plowshares',
             ),
           ),
           const SizedBox(height: 12),
           FilledButton(
             onPressed: _busy ? null : _analyze,
-            child: Text(_busy ? 'Lecture…' : 'Analyser'),
+            child: Text(_busy ? tt('s_lecture_304d18'): 'Analyser'),
           ),
           if (_error != null) ...[
             const SizedBox(height: 12),
@@ -152,23 +147,17 @@ class _CurveScreenState extends State<CurveScreen> {
           if (audit != null) ...[
             const SizedBox(height: 16),
             Text(
-              '${audit.commanderCards} commandant · ${audit.mainCards} deck · '
-              '${audit.sideCards} réserve · ${audit.recognized} reconnues · '
-              '${audit.unknown} inconnues',
+              tt('d_audit_counts', {'commander': '${audit.commanderCards}', 'main': '${audit.mainCards}', 'side': '${audit.sideCards}', 'recognized': '${audit.recognized}', 'unknown': '${audit.unknown}'}),
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
             if (audit.dropped > 0)
               Text(
-                '${audit.dropped} cartes au-delà de 110 n’ont pas été lues.',
+                tt('d_audit_dropped', {'dropped': '${audit.dropped}'}),
                 style: const TextStyle(color: dangerWarn),
               ),
             const SizedBox(height: 8),
             Text(
-              '${audit.curve.lands} terrains · ${audit.curve.spells} sorts · '
-              'moyenne ${audit.curve.averageSpellMv.toStringAsFixed(1)} · '
-              '${audit.ramp} accélérations · ${audit.draw} pioches · '
-              '${audit.interaction} interactions · ${audit.wipes} vidages · '
-              '${audit.fixing} terrains multicolores · ${audit.threats} gros sorts',
+              tt('d_audit_curve', {'lands': '${audit.curve.lands}', 'spells': '${audit.curve.spells}', 'avg': audit.curve.averageSpellMv.toStringAsFixed(1), 'ramp': '${audit.ramp}', 'draw': '${audit.draw}', 'interaction': '${audit.interaction}', 'wipes': '${audit.wipes}', 'fixing': '${audit.fixing}', 'threats': '${audit.threats}'}),
             ),
             if (audit.manaLine.isNotEmpty) ...[
               const SizedBox(height: 6),
@@ -200,16 +189,13 @@ class _CurveScreenState extends State<CurveScreen> {
               ],
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Répartition',
+            Text(
+              tt('s_repartition_ab17a6'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             const SizedBox(height: 6),
             Text(
-              '${audit.creatures} créatures · ${audit.instants} éphémères · '
-              '${audit.sorceries} rituels · ${audit.artifacts} artefacts · '
-              '${audit.enchantments} enchantements · '
-              '${audit.planeswalkers} planeswalkers',
+              tt('d_audit_types', {'creatures': '${audit.creatures}', 'instants': '${audit.instants}', 'sorceries': '${audit.sorceries}', 'artifacts': '${audit.artifacts}', 'enchantments': '${audit.enchantments}', 'planeswalkers': '${audit.planeswalkers}'}),
             ),
             const SizedBox(height: 16),
             const Text(
@@ -244,20 +230,20 @@ class _CurveScreenState extends State<CurveScreen> {
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             if (audit.weaknesses.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: 6),
-                child: Text('Rien de net sur cette liste.'),
+                child: Text(tt('s_rien_de_net_sur_cette_liste_6d3eb4')),
               ),
             for (final line in audit.weaknesses)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(line),
               ),
-            ..._nameBlock('Hors identité', audit.offIdentity),
+            ..._nameBlock(tt('s_hors_identite_a6d8a5'), audit.offIdentity),
             ..._nameBlock('Doublons', audit.duplicates),
-            ..._nameBlock('Illégales en commandant', audit.illegal),
+            ..._nameBlock(tt('s_illegales_en_commandant_7c2ced'), audit.illegal),
             ..._nameBlock(
-              'Peu jouées en commandant',
+              tt('s_peu_jouees_en_commandant_d417f2'),
               audit.rarelyPlayed,
             ),
             ..._nameBlock('Inconnues', audit.unknownNames),

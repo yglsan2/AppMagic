@@ -8,6 +8,7 @@ import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/widgets/option_glyphs.dart';
 import 'package:mtg_table/ui/widgets/player_panel.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showTableLinkSheet(
   BuildContext context, {
@@ -42,31 +43,27 @@ class _TableLinkSheet extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           children: [
-            const Text(
-              'LifeStack entre téléphones',
+            Text(
+              tt('s_lifestack_entre_telephones_e19c13'),
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Un seul écran suffit. Pour brancher plusieurs téléphones '
-              'qui ont la même application : choisissez l’affichage, '
-              'puis créez ou rejoignez la table.',
+            Text(
+              tt('s_un_seul_ecran_suffit_pour_brancher_plusieurs_a4d2d8'),
             ),
             const SizedBox(height: 6),
-            const Text(
-              'À 2, 3 ou 4 joueurs aussi : deux ou trois téléphones branchés, '
-              'chacun joue sur SON écran, synchronisé en temps réel.',
+            Text(
+              tt('s_a_2_3_ou_4_joueurs_aussi_deux_ou_trois_telep_babfc9'),
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Affichage de cet écran',
+            Text(
+              tt('s_affichage_de_cet_ecran_aa5f6e'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             const SizedBox(height: 4),
-            const Text(
-              'Mon téléphone : cet écran est un siège, relié aux autres LifeStack. '
-              'La table : tous les joueurs restent sur cet écran.',
+            Text(
+              tt('s_mon_telephone_cet_ecran_est_un_siege_relie_a_d0e18c'),
             ),
             const SizedBox(height: 8),
             FilledButton.icon(
@@ -74,8 +71,7 @@ class _TableLinkSheet extends StatelessWidget {
               icon: const Icon(Icons.phone_android),
               label: Text(
                 !link.center && (link.linked || link.centerChosen)
-                    ? 'Mon téléphone LifeStack · actuel'
-                    : 'Mon téléphone LifeStack',
+                    ? tt('s_mon_telephone_lifestack_actuel_c695a6'): tt('s_mon_telephone_lifestack_222d42'),
               ),
             ),
             const SizedBox(height: 8),
@@ -84,15 +80,13 @@ class _TableLinkSheet extends StatelessWidget {
               icon: const Icon(Icons.table_restaurant),
               label: Text(
                 link.center
-                    ? 'La table entière · actuel'
-                    : 'La table entière',
+                    ? tt('s_la_table_entiere_actuel_b3f6c4'): tt('bar_whole_table'),
               ),
             ),
             if (!link.center && !link.linked) ...[
               const SizedBox(height: 8),
               Text(
-                'Affichage choisi. Créez ou rejoignez ci-dessous : '
-                'cet écran passera alors à votre siège.',
+                tt('s_affichage_choisi_creez_ou_rejoignez_ci_desso_87c36b'),
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
               ),
             ],
@@ -106,14 +100,13 @@ class _TableLinkSheet extends StatelessWidget {
             ],
             if (!link.linked) ...[
               const SizedBox(height: 16),
-              const Text(
-                'Même Wi-Fi',
+              Text(
+                tt('s_meme_wi_fi_c6a7c1'),
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Jusqu’à 12 joueurs. Le QR contient l’adresse : '
-                'l’appareil photo peut la copier, puis collez-la.',
+              Text(
+                tt('s_jusqu_a_12_joueurs_le_qr_contient_l_adresse_b35241'),
               ),
               const SizedBox(height: 8),
               FilledButton.icon(
@@ -126,7 +119,7 @@ class _TableLinkSheet extends StatelessWidget {
                             : null,
                       ),
                 icon: const Icon(Icons.wifi),
-                label: const Text('Créer la table'),
+                label: Text(tt('s_creer_la_table_bfaeae')),
               ),
               const SizedBox(height: 8),
               OutlinedButton.icon(
@@ -144,17 +137,16 @@ class _TableLinkSheet extends StatelessWidget {
                         if (session != null) controller.adoptSession(session);
                       },
                 icon: const Icon(Icons.login),
-                label: Text(link.searching ? 'Recherche…' : 'Rejoindre'),
+                label: Text(link.searching ? 'Recherche…' : tt('s_rejoindre_9480bb')),
               ),
               const SizedBox(height: 16),
-              const Text(
-                'Groupe isolé',
+              Text(
+                tt('s_groupe_isole_5fdfde'),
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Quatre téléphones, sans le Wi-Fi du lieu. '
-                'Les autres touchent ce téléphone dans la liste.',
+              Text(
+                tt('s_quatre_telephones_sans_le_wi_fi_du_lieu_les_f272db'),
               ),
               const SizedBox(height: 8),
               FilledButton.icon(
@@ -167,13 +159,13 @@ class _TableLinkSheet extends StatelessWidget {
                             : null,
                       ),
                 icon: const Icon(Icons.wifi_tethering),
-                label: const Text('Ouvrir le groupe'),
+                label: Text(tt('s_ouvrir_le_groupe_adc507')),
               ),
               const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: link.searching ? null : () => link.seekDirect(),
                 icon: const Icon(Icons.radar),
-                label: const Text('Chercher un groupe'),
+                label: Text(tt('s_chercher_un_groupe_bae567')),
               ),
               for (final peer in link.nearby)
                 ListTile(
@@ -186,18 +178,17 @@ class _TableLinkSheet extends StatelessWidget {
                       final session = link.latestSession;
                       if (session != null) controller.adoptSession(session);
                     },
-                    child: const Text('Rejoindre'),
+                    child: Text(tt('s_rejoindre_9480bb')),
                   ),
                 ),
               const SizedBox(height: 16),
-              const Text(
-                'Salon en ligne',
+              Text(
+                tt('s_salon_en_ligne_10d273'),
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Jusqu’à 12, avec internet. Les noms et les scores partent chiffrés. '
-                'Le code est la clé : montrez-le seulement à la table.',
+              Text(
+                tt('s_jusqu_a_12_avec_internet_les_noms_et_les_sco_54a1a5'),
               ),
               const SizedBox(height: 8),
               FilledButton.icon(
@@ -205,7 +196,7 @@ class _TableLinkSheet extends StatelessWidget {
                     ? null
                     : () => link.hostOnline(controller.exportSession()),
                 icon: const Icon(Icons.cloud_outlined),
-                label: const Text('Ouvrir un salon'),
+                label: Text(tt('s_ouvrir_un_salon_a43072')),
               ),
               const SizedBox(height: 8),
               OutlinedButton.icon(
@@ -223,7 +214,7 @@ class _TableLinkSheet extends StatelessWidget {
                         if (session != null) controller.adoptSession(session);
                       },
                 icon: const Icon(Icons.vpn_key_outlined),
-                label: const Text('Rejoindre un salon'),
+                label: Text(tt('s_rejoindre_un_salon_5f9aa5')),
               ),
             ],
             if (link.code != null) ...[
@@ -269,8 +260,7 @@ class _TableLinkSheet extends StatelessWidget {
                       SnackBar(
                         content: Text(
                           link.path == TablePath.online
-                              ? 'Code copié'
-                              : 'Adresse copiée',
+                              ? tt('s_code_copie_84269a'): tt('s_adresse_copiee_9f11eb'),
                         ),
                       ),
                     );
@@ -278,8 +268,7 @@ class _TableLinkSheet extends StatelessWidget {
                   icon: const Icon(Icons.copy, size: 18),
                   label: Text(
                     link.path == TablePath.online
-                        ? 'Copier le code'
-                        : 'Copier l’adresse',
+                        ? tt('s_copier_le_code_4822d5'): 'Copier l’adresse',
                   ),
                 ),
               ],
@@ -289,7 +278,7 @@ class _TableLinkSheet extends StatelessWidget {
               ),
               if (link.phones > 1)
                 Text(
-                  '${link.phones} téléphones sur cette table',
+                  tt('d_phones_table', {'phones': '${link.phones}'}),
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
@@ -309,20 +298,19 @@ class _TableLinkSheet extends StatelessWidget {
                   final ok = await link.joinTable(link.code!);
                   if (!ok && context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Table introuvable pour l’instant.')),
+                      SnackBar(content: Text(tt('s_table_introuvable_pour_l_instant_fec1ef'))),
                     );
                   }
                 },
                 icon: const Icon(Icons.refresh),
-                label: Text('Réessayer de rejoindre ${_prettyCode(link.code!)}'),
+                label: Text(tt('d_retry_join', {'code': _prettyCode(link.code!)}),),
               ),
             ],
             // Table assemblée : qui couvre quel siège (puzzle des téléphones).
             if (link.linked && link.seats.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                'Sièges pris : '
-                '${link.seats.values.map((id) => game.playerById(id).name).join(', ')}',
+                tt('d_seats_taken', {'names': link.seats.values.map((id) => game.playerById(id).name).join(', ')}),
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
               ),
             ],
@@ -347,7 +335,7 @@ class _TableLinkSheet extends StatelessWidget {
                         onPressed: () => link.claim(
                           mine == player.id ? null : player.id,
                         ),
-                        child: Text(mine == player.id ? 'Libérer' : 'C’est moi'),
+                        child: Text(mine == player.id ? tt('s_liberer_991ddb'): tt('s_c_est_moi_b1cbce')),
                       )
                     : null,
               ),
@@ -355,7 +343,7 @@ class _TableLinkSheet extends StatelessWidget {
               TextButton.icon(
                 onPressed: link.stop,
                 icon: const Icon(Icons.link_off),
-                label: const Text('Couper la liaison'),
+                label: Text(tt('s_couper_la_liaison_e98f2e')),
               ),
           ],
         );
@@ -372,30 +360,28 @@ Future<Map<String, dynamic>?> promptJoinTable(
   final path = await showDialog<TablePath>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Rejoindre'),
+      title: Text(tt('s_rejoindre_9480bb')),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'Le Wi-Fi du lieu si les téléphones se voient. '
-            'Un groupe isolé pour quatre. '
-            'Un salon en ligne si aucun réseau local ne tient.',
+          Text(
+            tt('s_le_wi_fi_du_lieu_si_les_telephones_se_voient_544275'),
           ),
           const SizedBox(height: 12),
           OutlinedButton(
             onPressed: () => Navigator.pop(context, TablePath.lan),
-            child: const Text('Ce Wi-Fi'),
+            child: Text(tt('s_ce_wi_fi_9c9ce6')),
           ),
           const SizedBox(height: 8),
           OutlinedButton(
             onPressed: () => Navigator.pop(context, TablePath.direct),
-            child: const Text('Groupe isolé'),
+            child: Text(tt('s_groupe_isole_5fdfde')),
           ),
           const SizedBox(height: 8),
           OutlinedButton(
             onPressed: () => Navigator.pop(context, TablePath.online),
-            child: const Text('Salon en ligne'),
+            child: Text(tt('s_salon_en_ligne_10d273')),
           ),
         ],
       ),
@@ -425,7 +411,7 @@ Future<Map<String, dynamic>?> promptJoinTable(
       final peer = await showDialog<DirectPeer>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Groupe isolé'),
+          title: Text(tt('s_groupe_isole_5fdfde')),
           content: SizedBox(
             width: 280,
             child: ListenableBuilder(
@@ -475,12 +461,12 @@ String? _qrPayload(TableLinkController link) {
 }
 
 String _hostHint(TableLinkController link) {
-  if (!link.hosting) return 'Vous êtes sur la table ${link.code}.';
+  if (!link.hosting) return tt('d_you_on_table', {'code': link.code ?? ''});
   return switch (link.path) {
     TablePath.lan =>
       'Les autres saisissent le code, ou collent l’adresse lue sur le QR.',
     TablePath.direct =>
-      'Quatre téléphones au plus. Les autres : Groupe isolé, puis ce téléphone.',
+      tt('s_quatre_telephones_au_plus_les_autres_groupe_aed086'),
     TablePath.online =>
       'Les autres saisissent ce code, ou le collent depuis le QR.',
   };
@@ -492,10 +478,10 @@ String _seatPlace(TableLinkController link, String playerId, int life) {
     if (entry.value == playerId) owner = entry.key;
   }
   if (owner == null) {
-    return link.linked ? '$life PV · à la table, sans téléphone' : '$life PV';
+    return link.linked ? tt('d_life_table', {'life': '$life'}) : '$life PV';
   }
   if (owner == link.deviceId) return '$life PV · cet appareil';
-  return '$life PV · autre téléphone';
+  return tt('d_life_other_phone', {'life': '$life'});
 }
 
 Future<String?> _askJoin(BuildContext context, {required String hint}) async {
@@ -503,7 +489,7 @@ Future<String?> _askJoin(BuildContext context, {required String hint}) async {
   final code = await showDialog<String>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Rejoindre'),
+      title: Text(tt('s_rejoindre_9480bb')),
       content: TextField(
         controller: field,
         autofocus: true,
@@ -520,7 +506,7 @@ Future<String?> _askJoin(BuildContext context, {required String hint}) async {
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, field.text.trim()),
-          child: const Text('Rejoindre'),
+          child: Text(tt('s_rejoindre_9480bb')),
         ),
       ],
     ),
@@ -547,15 +533,13 @@ class LinkedSeatPicker extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       children: [
-        const Text(
-          'Qui joue sur ce téléphone ?',
+        Text(
+          tt('s_qui_joue_sur_ce_telephone_5c87c2'),
           style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
         ),
         const SizedBox(height: 8),
         Text(
-          'Ton compteur prend l’écran. Les autres restent en bandeau. '
-          'Pour garder tout le monde sur cet écran, touchez les deux mains, '
-          'puis « La table entière ».',
+          tt('s_ton_compteur_prend_l_ecran_les_autres_resten_42fdaa'),
           style: TextStyle(color: Colors.white.withValues(alpha: 0.72)),
         ),
         const SizedBox(height: 12),
@@ -576,7 +560,7 @@ class LinkedSeatPicker extends StatelessWidget {
             subtitle: Text('${player.life} PV'),
             trailing: FilledButton(
               onPressed: () => link.claim(player.id),
-              child: const Text('C’est moi'),
+              child: Text(tt('s_c_est_moi_b1cbce')),
             ),
           ),
       ],
@@ -609,14 +593,13 @@ class LinkedPanelPicker extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       children: [
-        const Text(
-          'Quel côté pour ce téléphone ?',
+        Text(
+          tt('s_quel_cote_pour_ce_telephone_b63942'),
           style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
         ),
         const SizedBox(height: 8),
         Text(
-          'Posez les téléphones côte à côte pour former un grand carré. '
-          'Chaque appareil affiche une tranche de la table.',
+          tt('s_posez_les_telephones_cote_a_cote_pour_former_eeb7ab'),
           style: TextStyle(color: Colors.white.withValues(alpha: 0.72)),
         ),
         const SizedBox(height: 12),
@@ -633,7 +616,7 @@ class LinkedPanelPicker extends StatelessWidget {
                 ),
               ),
             ),
-            title: Text('Côté ${panelLabel(i)}'),
+            title: Text(tt('d_side_label', {'side': panelLabel(i)})),
             subtitle: Text(
               '${panelSeatIndexes(players: game.players.length, panelIndex: i, panelCount: panelCount, shift: game.seatShift).length} joueurs',
             ),
@@ -644,7 +627,7 @@ class LinkedPanelPicker extends StatelessWidget {
                       link.setCenter(false);
                       link.claim(panelSeatId(i));
                     },
-              child: Text(taken.contains(i) ? 'Pris' : 'Ici'),
+              child: Text(taken.contains(i) ? tt('s_pris_62f536'): tt('s_ici_918d10')),
             ),
           ),
       ],
@@ -850,7 +833,7 @@ class _OpponentCard extends StatelessWidget {
                   Row(
                     children: [
                       _LifeStep(
-                        tooltip: 'Retirer 1 PV à ${player.name}',
+                        tooltip: tt('d_remove_pv', {'name': player.name}),
                         icon: Icons.remove,
                         onPressed: () => controller.addLife(
                           player.id,
@@ -870,7 +853,7 @@ class _OpponentCard extends StatelessWidget {
                         ),
                       ),
                       _LifeStep(
-                        tooltip: 'Ajouter 1 PV à ${player.name}',
+                        tooltip: tt('d_add_pv', {'name': player.name}),
                         icon: Icons.add,
                         onPressed: () => controller.addLife(player.id, 1),
                       ),

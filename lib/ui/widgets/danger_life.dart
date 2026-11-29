@@ -771,7 +771,7 @@ class _ThreatPanelShellState extends State<ThreatPanelShell>
                     ),
                   ),
                 if (widget.victorious && _style == FinaleStyle.seal)
-                  const IgnorePointer(
+                  IgnorePointer(
                     child: CustomPaint(
                       painter: SealPainter(progress: 1, gold: true),
                       child: SizedBox.expand(),

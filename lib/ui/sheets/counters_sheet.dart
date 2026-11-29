@@ -8,6 +8,7 @@ import 'package:mtg_table/ui/widgets/help_tip.dart';
 import 'package:mtg_table/ui/widgets/name_dialog.dart';
 import 'package:mtg_table/ui/widgets/option_glyphs.dart';
 import 'package:mtg_table/ui/widgets/repeat_tap.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showCountersSheet(
   BuildContext context,
@@ -71,7 +72,7 @@ class CountersSheet extends StatelessWidget {
               for (final commander in player.commanders)
                 _StatRow(
                   label: 'Taxe ${commander.name}',
-                  note: 'Taxe de commandement : +2 à chaque lancement.',
+                  note: tt('s_taxe_de_commandement_2_a_chaque_lancement_702b23'),
                   tip: tips ? tipTax : null,
                   mark: OptionMarkKind.tax,
                   value: commander.tax,
@@ -81,8 +82,7 @@ class CountersSheet extends StatelessWidget {
             _StatRow(
               label: statLabel(Stat.poison),
               note:
-                  'À ${controller.game.poisonThreshold} marqueurs, défaite. '
-                  'Ce n’est pas une perte de vie.',
+                  tt('d_poison_defeat', {'threshold': '${controller.game.poisonThreshold}'}),
               tip: tips ? tipPoison(controller.game.poisonThreshold) : null,
               mark: OptionMarkKind.poison,
               danger: player.readStat(Stat.poison) >=
@@ -105,9 +105,8 @@ class CountersSheet extends StatelessWidget {
                   Expanded(child: bubble(tipMonarch, const Text('Monarque'))),
                 ],
               ),
-              subtitle: const Text(
-                'Un seul à la table. Pioche au début de son étape de fin. '
-                'Les dégâts de combat le transmettent.',
+              subtitle: Text(
+                tt('s_un_seul_a_la_table_pioche_au_debut_de_son_et_dfc9cc'),
               ),
               value: controller.game.monarchId == playerId,
               onChanged: (_) => controller.toggleMonarch(playerId),
@@ -127,9 +126,8 @@ class CountersSheet extends StatelessWidget {
                   ),
                 ],
               ),
-              subtitle: const Text(
-                'Une seule personne. Les salles se suivent dessous. '
-                'Les dégâts de combat la transmettent.',
+              subtitle: Text(
+                tt('s_une_seule_personne_les_salles_se_suivent_des_69091f'),
               ),
               value: controller.game.initiativeId == playerId,
               onChanged: (_) => controller.toggleInitiative(playerId),
@@ -144,11 +142,11 @@ class CountersSheet extends StatelessWidget {
                 label: statLabel(stat),
                 note: switch (stat) {
                   Stat.storm =>
-                    'Sorts déjà lancés ce tour. Remis à zéro en fin de tour.',
-                  Stat.treasure => 'Jetons Trésor, sacrifiés pour un mana.',
-                  Stat.energy => 'Marqueurs énergie, gagnés et dépensés à la main.',
+                    tt('s_sorts_deja_lances_ce_tour_remis_a_zero_en_fi_da253a'),
+                  Stat.treasure => tt('s_jetons_tresor_sacrifies_pour_un_mana_88bb3b'),
+                  Stat.energy => tt('s_marqueurs_energie_gagnes_et_depenses_a_la_ma_9d4390'),
                   Stat.experience =>
-                    'Marqueurs expérience, souvent à la mort d’une créature.',
+                    tt('s_marqueurs_experience_souvent_a_la_mort_d_une_73f180'),
                   Stat.clue => 'Jeton Indice.',
                   Stat.food => 'Jeton Nourriture.',
                   Stat.blood => 'Jeton Sang.',
@@ -172,8 +170,8 @@ class CountersSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            const Text(
-              'Mana flottant. Vidé en fin de tour si le réglage est actif.',
+            Text(
+              tt('s_mana_flottant_vide_en_fin_de_tour_si_le_regl_84eb03'),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -195,12 +193,12 @@ class CountersSheet extends StatelessWidget {
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             const SizedBox(height: 4),
-            const Text(
-              'Toujours dans les règles, simplement moins vus à la table.',
+            Text(
+              tt('s_toujours_dans_les_regles_simplement_moins_vu_1b1061'),
             ),
             _StatRow(
               label: 'Anneau',
-              note: 'Nombre de tentations. Le dernier palier est à 4.',
+              note: tt('s_nombre_de_tentations_le_dernier_palier_est_a_1ad6f6'),
               tip: tips ? tipRing : null,
               mark: OptionMarkKind.ring,
               level: player.ring,
@@ -221,7 +219,7 @@ class CountersSheet extends StatelessWidget {
                   Expanded(
                     child: bubble(
                       tipBlessing,
-                      const Text('Bénédiction de la Cité'),
+                      Text(tt('label_citys_blessing')),
                     ),
                   ),
                 ],
@@ -238,8 +236,7 @@ class CountersSheet extends StatelessWidget {
               _StatRow(
                 label: statLabel(stat),
                 note: stat == Stat.speed
-                    ? 'De 0 à 4. Une seule hausse par tour.'
-                    : 'Rappel au début du tour : meule, puis retire 1 à la main.',
+                    ? tt('s_de_0_a_4_une_seule_hausse_par_tour_170068'): tt('s_rappel_au_debut_du_tour_meule_puis_retire_1_36ae97'),
                 tip: tips ? tipForStat(stat, player) : null,
                 mark: kindForStat(stat),
                 value: player.readStat(stat),
@@ -249,7 +246,7 @@ class CountersSheet extends StatelessWidget {
               _StatRow(
                 label: player.signatureName,
                 note:
-                    'Sort signature. Surcoût actuel : ${player.signatureCasts * 2}.',
+                    tt('d_signature_cost', {'cost': '${player.signatureCasts * 2}'}),
                 tip: tips ? tipSignature : null,
                 mark: OptionMarkKind.signature,
                 value: player.readStat(Stat.signature),
@@ -292,14 +289,14 @@ class CountersSheet extends StatelessWidget {
                 onPressed: () async {
                   final name = await askName(
                     context,
-                    title: 'Nouveau suivi',
+                    title: tt('s_nouveau_suivi_5261e2'),
                     hint: 'Ex. indices, nourriture, sang…',
                   );
                   if (name == null) return;
                   controller.addCustom(playerId, name);
                 },
                 icon: const Icon(Icons.add),
-                label: const Text('Ajouter un suivi'),
+                label: Text(tt('s_ajouter_un_suivi_ebe20a')),
               ),
             ),
           ],
@@ -575,7 +572,7 @@ class _DungeonBlock extends StatelessWidget {
             if (room.finished)
               TextButton(
                 onPressed: () => controller.leaveDungeon(player.id),
-                child: const Text('Recommencer'),
+                child: Text(tt('s_recommencer_fe3f0c')),
               ),
           ],
         ),

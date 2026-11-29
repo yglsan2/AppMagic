@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/planar_decks.dart';
 import 'package:mtg_table/theme/app_theme.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<void> showDiceSheet(BuildContext context, GameController controller) {
   return showModalBottomSheet<void>(
@@ -31,7 +32,7 @@ class _DiceSheetState extends State<DiceSheet> {
   final Random _random = Random();
   int _sides = 20;
   int _count = 1;
-  String _result = 'Prêt';
+  String _result = tt('s_pret_76dd26');
   String _detail = '';
 
   void _roll() {
@@ -49,7 +50,7 @@ class _DiceSheetState extends State<DiceSheet> {
     final face = _random.nextBool();
     setState(() {
       _result = face ? 'Pile' : 'Face';
-      _detail = 'Pièce';
+      _detail = tt('s_piece_153d91');
     });
   }
 
@@ -58,7 +59,7 @@ class _DiceSheetState extends State<DiceSheet> {
     setState(() {
       _result = planarFaceLabel(roll.face);
       _detail = widget.controller.game.planechase
-          ? 'Coût ${roll.cost} · prochain ${roll.cost + 1}'
+          ? tt('d_roll_cost', {'cost': '${roll.cost}', 'next': '${roll.cost + 1}'})
           : 'Pas de course planaire';
     });
   }
@@ -99,10 +100,10 @@ class _DiceSheetState extends State<DiceSheet> {
     setState(() {
       if (winners.length == 1) {
         _result = players[winners.first].name;
-        _detail = 'Plus haut dé · $best\n${rolls.join(' · ')}';
+        _detail = tt('d_best_roll', {'best': '$best', 'rolls': rolls.join(' · ')});
         widget.controller.setActive(winners.first);
       } else {
-        _result = 'Égalité';
+        _result = tt('s_egalite_3f5343');
         _detail = rolls.join(' · ');
       }
     });
@@ -125,7 +126,7 @@ class _DiceSheetState extends State<DiceSheet> {
     final pick = open[_random.nextInt(open.length)];
     setState(() {
       _result = pick.name;
-      _detail = 'Adversaire au hasard';
+      _detail = tt('s_adversaire_au_hasard_8681f7');
     });
   }
 
@@ -163,7 +164,7 @@ class _DiceSheetState extends State<DiceSheet> {
               icon: const Icon(Icons.remove),
             ),
             Text(
-              '$_count dé${_count > 1 ? 's' : ''}',
+              tt('d_dice_count', {'count': '$_count', 's': _count > 1 ? 's' : ''}),
               style: const TextStyle(fontSize: 18),
             ),
             IconButton(
@@ -172,17 +173,17 @@ class _DiceSheetState extends State<DiceSheet> {
             ),
           ],
         ),
-        FilledButton(onPressed: _roll, child: const Text('Lancer')),
+        FilledButton(onPressed: _roll, child: Text(tt('s_lancer_f7407e'))),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           alignment: WrapAlignment.center,
           children: [
-            OutlinedButton(onPressed: _coin, child: const Text('Pièce')),
+            OutlinedButton(onPressed: _coin, child: Text(tt('s_piece_153d91'))),
             OutlinedButton(
               onPressed: _planar,
-              child: const Text('Dé planaire'),
+              child: Text(tt('s_de_planaire_b315df')),
             ),
             OutlinedButton(
               onPressed: _starter,
@@ -190,11 +191,11 @@ class _DiceSheetState extends State<DiceSheet> {
             ),
             OutlinedButton(
               onPressed: _highRoll,
-              child: const Text('Plus haut d20'),
+              child: Text(tt('s_plus_haut_d20_bd5a1b')),
             ),
             OutlinedButton(
               onPressed: _randomOpponent,
-              child: const Text('Adversaire au hasard'),
+              child: Text(tt('s_adversaire_au_hasard_8681f7')),
             ),
           ],
         ),
