@@ -1111,11 +1111,19 @@ class _TableScreenState extends State<TableScreen>
                       ),
                           Positioned.fill(
                             child: Center(
-                              child: buildTableSky(
-                                context,
-                                controller: widget.controller,
-                                onExplain: _explainSky,
-                              ),
+                              // Au-delà de 4 joueurs, le centre animé prend de
+                              // la place : mini-bouton statique, sauf si
+                              // plusieurs téléphones sont assemblés.
+                              child: game.players.length <= 4 ||
+                                      (widget.link != null &&
+                                          widget.link!.linked &&
+                                          game.phonePanels.clamp(1, 3) > 1)
+                                  ? buildTableSky(
+                                      context,
+                                      controller: widget.controller,
+                                      onExplain: _explainSky,
+                                    )
+                                  : _MiniSky(controller: widget.controller),
                             ),
                           ),
                         ],
@@ -1676,6 +1684,44 @@ Widget buildTableSky(
 }
 
 const _skyLane = skyLane;
+
+/// Centre statique au-delà de 4 joueurs (hors table multi-téléphones) :
+/// un petit bouton jour/nuit, sans animation ni place perdue.
+class _MiniSky extends StatelessWidget {
+  const _MiniSky({required this.controller});
+
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = controller.game.dayState;
+    final icon = switch (state) {
+      DayState.day => Icons.wb_sunny_rounded,
+      DayState.night => Icons.nightlight_round,
+      DayState.unset => Icons.brightness_medium_rounded,
+    };
+    final color = switch (state) {
+      DayState.day => const Color(0xFFFFC56B),
+      DayState.night => const Color(0xFFB7C9EE),
+      DayState.unset => Colors.white54,
+    };
+    return Semantics(
+      button: true,
+      label: 'Jour / nuit',
+      child: InkWell(
+        onTap: () => _toggleSky(
+          controller,
+          state == DayState.day ? DayState.night : DayState.day,
+        ),
+        borderRadius: BorderRadius.circular(999),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Icon(icon, size: 22, color: color),
+        ),
+      ),
+    );
+  }
+}
 
 /// Deux moitiés de même hauteur, le trou du soleil et de la lune au milieu.
 /// Le nombre de joueurs change ce qu’il y a au-dessus et en dessous, pas le centre.

@@ -295,6 +295,31 @@ class _TableLinkSheet extends StatelessWidget {
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
               ),
             ],
+            // Connexion perdue mais table connue : on propose de réessayer.
+            if (!link.linked && link.code != null && !link.searching) ...[
+              const SizedBox(height: 8),
+              FilledButton.icon(
+                onPressed: () async {
+                  final ok = await link.joinTable(link.code!);
+                  if (!ok && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Table introuvable pour l’instant.')),
+                    );
+                  }
+                },
+                icon: const Icon(Icons.refresh),
+                label: Text('Réessayer de rejoindre ${_prettyCode(link.code!)}'),
+              ),
+            ],
+            // Table assemblée : qui couvre quel siège (puzzle des téléphones).
+            if (link.linked && link.seats.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                'Sièges pris : '
+                '${link.seats.values.map((id) => game.playerById(id).name).join(', ')}',
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
+              ),
+            ],
             const SizedBox(height: 12),
             for (final player in game.players)
               ListTile(
