@@ -59,3 +59,6 @@ key.properties
 # pas dans un dépôt public.
 /assets/vfx/*.png
 /assets/sfx/*
+
+# builds locaux
+LifeStack-Windows.zip
