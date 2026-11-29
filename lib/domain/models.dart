@@ -11,6 +11,7 @@ enum MatchFormat {
   limited,
   twoHeaded,
   oathbreaker,
+  jumpstart,
   custom,
 }
 
@@ -300,6 +301,23 @@ const formatCatalog = <FormatInfo>[
     commanderTax: true,
     sharedLife: false,
     defaultPlayers: 4,
+  ),
+  FormatInfo(
+    format: MatchFormat.jumpstart,
+    label: 'Jumpstart',
+    detail: '2 joueurs · 40 PV · decks préfabriqués · sans commandant',
+    help:
+        'Deux decks Jumpstart préfabriqués, mélangés et joués tels quels. '
+        '40 points de vie, deux joueurs, sans commandant, sans taxe et '
+        'sans les 21 points de dégâts. Partie rapide, idéale pour '
+        'découvrir.',
+    startingLife: 40,
+    commanderDamage: false,
+    commanderTax: false,
+    sharedLife: false,
+    defaultPlayers: 2,
+    minPlayers: 2,
+    maxPlayers: 2,
   ),
   FormatInfo(
     format: MatchFormat.custom,

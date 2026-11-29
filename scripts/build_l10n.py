@@ -412,6 +412,19 @@ add(
     "Each player has a planeswalker commander and a signature spell.",
     "Katram spēlētājam ir planeswalker komandieris un paraksta burvestība.",
 )
+add("format_jumpstart_label", "Jumpstart", "Jumpstart", "Jumpstart")
+add(
+    "format_jumpstart_detail",
+    "2 joueurs · 40 PV · decks préfabriqués · sans commandant",
+    "2 players · 40 life · prebuilt decks · no commander",
+    "2 spēlētāji · 40 dzīvība · gatavas klājas · bez komandiera",
+)
+add(
+    "format_jumpstart_help",
+    "Deux decks Jumpstart préfabriqués, joués tels quels. 40 points de vie, deux joueurs, sans commandant ni taxe. Partie rapide, idéale pour découvrir.",
+    "Two prebuilt Jumpstart decks, played as-is. 40 life, two players, no commander, no tax. A quick game, great for getting started.",
+    "Divas gatavas Jumpstart klājas, spēlējamas uzreiz. 40 dzīvība, divi spēlētāji, bez komandiera un bez nodokļiem. Ātra spēle, lieliski, lai sāktu.",
+)
 add("format_custom_label", "Personnalisé", "Custom", "Pielāgots")
 add(
     "format_custom_detail",

@@ -31,7 +31,6 @@ import 'package:mtg_table/ui/widgets/option_glyphs.dart';
 import 'package:mtg_table/ui/widgets/finale_fx.dart';
 import 'package:mtg_table/ui/widgets/player_panel.dart';
 import 'package:mtg_table/ui/widgets/table_audio.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
 class TableScreen extends StatefulWidget {
   const TableScreen({
@@ -159,35 +158,12 @@ class _TableScreenState extends State<TableScreen>
   /// Siège affiché en mode Focus (indépendant du tour actif).
   String? _focusPlayerId;
 
-  Timer? _wakelockTimer;
-
-  /// (Ré)active le wakelock selon le réglage. Le heartbeat ci-dessous
-  /// et le lifecycle observer le rappellent : certains Android (doze,
-  /// économie d'énergie, retour au premier plan) perdent le wakelock.
-  void _syncWakelock() {
-    final on = widget.settings.keepAwake;
-    unawaited(
-      (on ? WakelockPlus.enable() : WakelockPlus.disable())
-          .catchError((_) {}),
-    );
-  }
-
-  Future<void> _reassertWakelock() async {
-    if (!widget.settings.keepAwake) return;
-    try {
-      if (!await WakelockPlus.enabled) await WakelockPlus.enable();
-    } catch (_) {}
-  }
+  // Wakelock géré globalement par AppController (app_state) : actif tant
+  // qu'une partie est en cours et que keepAwake est on, sur tous les écrans.
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _syncWakelock();
-    // Contournement : le wakelock peut être perdu (doze, batterie faible).
-    _wakelockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
-      unawaited(_reassertWakelock());
-    });
     widget.controller.addListener(_onGame);
     widget.link?.addListener(_onLink);
     widget.link?.onSession = _onRemoteSession;
@@ -196,10 +172,6 @@ class _TableScreenState extends State<TableScreen>
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _syncWakelock();
-  }
-
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -218,9 +190,6 @@ class _TableScreenState extends State<TableScreen>
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller.removeListener(_onGame);
       widget.controller.addListener(_onGame);
-    }
-    if (oldWidget.settings.keepAwake != widget.settings.keepAwake) {
-      _syncWakelock();
     }
     if (!widget.settings.beginnerTips) {
       _coachLines = const [];
@@ -497,15 +466,10 @@ class _TableScreenState extends State<TableScreen>
       SystemChrome.setPreferredOrientations(DeviceOrientation.values);
     }
     _toastTimer?.cancel();
-    _wakelockTimer?.cancel();
-    WidgetsBinding.instance.removeObserver(this);
     widget.controller.removeListener(_onGame);
     widget.link?.removeListener(_onLink);
     if (widget.link?.onSession == _onRemoteSession) {
       widget.link?.onSession = null;
-    }
-    if (widget.settings.keepAwake) {
-      unawaited(WakelockPlus.disable().catchError((_) {}));
     }
     super.dispose();
   }

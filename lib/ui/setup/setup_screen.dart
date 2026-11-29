@@ -214,6 +214,9 @@ class _SetupScreenState extends State<SetupScreen> {
         _tax = info.commanderTax;
         _shared = info.sharedLife;
         _count = info.defaultPlayers;
+      } else {
+        // Mode Personnalisé : on ouvre directement les réglages libres.
+        _more = true;
       }
       _count = _normalizedCount(_count, info);
       _syncPhonePanels();
@@ -882,6 +885,7 @@ class _SetupScreenState extends State<SetupScreen> {
                 child: ExpansionTile(
                   tilePadding: EdgeInsets.zero,
                   childrenPadding: const EdgeInsets.only(bottom: 8),
+                  initiallyExpanded: _format == MatchFormat.custom,
                   title: const Text(
                     'Équilibrer les decks (optionnel)',
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
@@ -985,24 +989,53 @@ class _SetupScreenState extends State<SetupScreen> {
                   value: _bounty,
                   onChanged: (value) => setState(() => _bounty = value),
                 ),
-                Row(
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: Text(context.t('setup_starting_life'))),
-                    IconButton(
-                      onPressed: _life > 1
-                          ? () => setState(() => _life--)
-                          : null,
-                      icon: const Icon(Icons.remove),
+                    Row(
+                      children: [
+                        Expanded(child: Text(context.t('setup_starting_life'))),
+                        IconButton(
+                          onPressed: _life > 1
+                              ? () => setState(() => _life--)
+                              : null,
+                          icon: const Icon(Icons.remove),
+                        ),
+                        Text(
+                          '$_life',
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                        IconButton(
+                          onPressed: _life < 200
+                              ? () => setState(() => _life++)
+                              : null,
+                          icon: const Icon(Icons.add),
+                        ),
+                      ],
                     ),
-                    Text(
-                      '$_life',
-                      style: const TextStyle(fontWeight: FontWeight.w800),
-                    ),
-                    IconButton(
-                      onPressed: _life < 200
-                          ? () => setState(() => _life++)
-                          : null,
-                      icon: const Icon(Icons.add),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [20, 30, 40, 50, 60, 100]
+                          .map(
+                            (preset) => ActionChip(
+                              label: Text('$preset'),
+                              labelStyle: TextStyle(
+                                fontWeight: _life == preset
+                                    ? FontWeight.w800
+                                    : FontWeight.w500,
+                                color: _life == preset
+                                    ? Theme.of(context).colorScheme.onPrimary
+                                    : null,
+                              ),
+                              backgroundColor: _life == preset
+                                  ? Theme.of(context).colorScheme.primary
+                                  : null,
+                              onPressed: () => setState(() => _life = preset),
+                            ),
+                          )
+                          .toList(),
                     ),
                   ],
                 ),

@@ -1,7 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:mtg_table/data/app_log.dart';
 import 'package:mtg_table/data/repository.dart';
 import 'package:mtg_table/domain/game_controller.dart';
@@ -11,7 +12,7 @@ import 'package:mtg_table/net/table_link.dart';
 import 'package:mtg_table/domain/player_profile.dart';
 import 'package:mtg_table/domain/stats.dart';
 
-class AppController extends ChangeNotifier {
+class AppController extends ChangeNotifier with WidgetsBindingObserver {
   AppController(this.repo);
 
   final AppRepository repo;
@@ -26,8 +27,43 @@ class AppController extends ChangeNotifier {
   bool ready = false;
   bool awaitingFirstPlayer = false;
   Timer? _saveTimer;
+  Timer? _wakeTimer;
+
+  /// Le wakelock est actif dès qu'une partie est en cours (match != null)
+  /// et que le réglage keepAwake est on : l'écran ne s'éteint jamais pendant
+  /// une session de jeu, quel que soit l'écran affiché. Un heartbeat et le
+  /// lifecycle observer le ré-affirment (doze, économie d'énergie, etc.).
+  bool get _wakeNeeded => settings.keepAwake && match != null;
+
+  void _syncWake() {
+    final on = _wakeNeeded;
+    unawaited(
+      (on ? WakelockPlus.enable() : WakelockPlus.disable())
+          .catchError((_) {}),
+    );
+    _wakeTimer?.cancel();
+    _wakeTimer = null;
+    if (on) {
+      _wakeTimer = Timer.periodic(const Duration(seconds: 20), (_) {
+        unawaited(_reassertWake());
+      });
+    }
+  }
+
+  Future<void> _reassertWake() async {
+    if (!_wakeNeeded) return;
+    try {
+      if (!await WakelockPlus.enabled) await WakelockPlus.enable();
+    } catch (_) {}
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _syncWake();
+  }
 
   Future<void> boot() async {
+    WidgetsBinding.instance.addObserver(this);
     try {
       settings = await repo.loadSettings();
       group = await repo.loadGroup();
@@ -49,6 +85,7 @@ class AppController extends ChangeNotifier {
     }
     ready = true;
     notifyListeners();
+    _syncWake();
   }
 
   Future<void> _persistNight() async {
@@ -143,6 +180,7 @@ class AppController extends ChangeNotifier {
       _saveTimer?.cancel();
       match = null;
       awaitingFirstPlayer = false;
+      _syncWake();
       SchedulerBinding.instance.addPostFrameCallback((_) {
         current.dispose();
       });
@@ -226,6 +264,7 @@ class AppController extends ChangeNotifier {
     resumeLabel = null;
     awaitingFirstPlayer = true;
     notifyListeners();
+    _syncWake();
     SchedulerBinding.instance.addPostFrameCallback((_) => previous?.dispose());
     await repo.saveGroup(group!);
     await repo.saveSession(match!);
@@ -254,6 +293,7 @@ class AppController extends ChangeNotifier {
       resumeLabel = null;
       awaitingFirstPlayer = drawFirst;
       notifyListeners();
+      _syncWake();
       SchedulerBinding.instance.addPostFrameCallback((_) => previous?.dispose());
       await repo.saveGroup(group!);
       await repo.saveSession(match!);
@@ -284,6 +324,7 @@ class AppController extends ChangeNotifier {
     settings = next;
     match?.applyRules(next);
     notifyListeners();
+    _syncWake();
     repo.saveSettings(next);
   }
 
@@ -337,6 +378,7 @@ class AppController extends ChangeNotifier {
     await repo.clearAllLocalData();
     await repo.saveSettings(settings);
     notifyListeners();
+    _syncWake();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       previous?.dispose();
     });
@@ -375,6 +417,7 @@ class AppController extends ChangeNotifier {
     match = null;
     awaitingFirstPlayer = false;
     notifyListeners();
+    _syncWake();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       current?.dispose();
     });
@@ -401,6 +444,9 @@ class AppController extends ChangeNotifier {
   @override
   void dispose() {
     _saveTimer?.cancel();
+    _wakeTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(WakelockPlus.disable().catchError((_) {}));
     match?.dispose();
     super.dispose();
   }
