@@ -72,7 +72,7 @@ Color markColor(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.gold => const Color(0xFFFFC14A),
   OptionMarkKind.powerstone => const Color(0xFF9AA4FF),
   OptionMarkKind.letter => Colors.white,
-  OptionMarkKind.abandon => const Color(0xFFFF6B6B),
+  OptionMarkKind.abandon => const Color(0xFFC62828),
 };
 
 /// Noms sous les logos. Absent : symboles seuls, comme au centre de la table.

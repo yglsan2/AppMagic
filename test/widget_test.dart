@@ -1178,10 +1178,16 @@ void main() {
       matching: find.bySemanticsLabel('Abandonner'),
     );
     expect(flag, findsOneWidget);
+    // Garde-fou : une confirmation s’ouvre avant d’abandonner.
     await tester.tap(flag);
+    await tester.pump();
+    expect(find.text('Abandonner ?'), findsOneWidget);
+    expect(controller.playerById(ana.id).conceded, isFalse);
+    await tester.tap(find.text('Abandonner').last);
     await tester.pump();
     expect(controller.playerById(ana.id).conceded, isTrue);
     expect(controller.game.isDefeated(controller.playerById(ana.id)), isTrue);
+    // Revenir en partie reste direct, sans confirmation.
     await tester.tap(flag);
     await tester.pump();
     expect(controller.playerById(ana.id).conceded, isFalse);

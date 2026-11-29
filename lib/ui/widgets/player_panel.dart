@@ -1181,18 +1181,18 @@ class _SeatOptions extends StatelessWidget {
             buzz(haptic);
           },
         ),
-      if (full || player.conceded)
-        toggle(
-          tip: tipAbandon,
-          kind: OptionMarkKind.abandon,
-          label: 'Abandonner',
-          active: player.conceded,
-          onTap: () {
-            controller.setConceded(player.id, !player.conceded);
-            buzz(haptic);
-          },
-        ),
     ];
+    // L’abandon n’est pas une option de jeu : on le rend à part, après un
+    // séparateur, avec une confirmation pour éviter les faux clics.
+    final abandon = (full || player.conceded)
+        ? toggle(
+            tip: tipAbandon,
+            kind: OptionMarkKind.abandon,
+            label: 'Abandonner',
+            active: player.conceded,
+            onTap: () => _confirmAbandon(context, controller, player, haptic),
+          )
+        : null;
     final parameters = <Widget>[
       for (final stat in statPlayOrder)
         if (stat != Stat.poison &&
@@ -1302,6 +1302,16 @@ class _SeatOptions extends StatelessWidget {
                     if (i > 0) const SizedBox(width: 2),
                     marks[i],
                   ],
+                  if (abandon != null) ...[
+                    const SizedBox(width: 10),
+                    Container(
+                      width: 1,
+                      height: 24,
+                      color: Colors.white.withValues(alpha: 0.18),
+                    ),
+                    const SizedBox(width: 8),
+                    abandon,
+                  ],
                 ],
               ),
             ),
@@ -1309,6 +1319,48 @@ class _SeatOptions extends StatelessWidget {
         },
       ),
     );
+  }
+
+  /// Garde-fou : une bulle demande confirmation avant d’abandonner.
+  /// Revenir en partie, lui, reste direct (pas de confirmation).
+  static Future<void> _confirmAbandon(
+    BuildContext context,
+    GameController controller,
+    Player player,
+    bool haptic,
+  ) async {
+    if (player.conceded) {
+      controller.setConceded(player.id, false);
+      buzz(haptic);
+      return;
+    }
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Abandonner ?'),
+        content: Text(
+          '${player.name} sera hors de la partie (Concession). '
+          'Ses points et ses dégâts restent visibles.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Annuler'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: TextButton.styleFrom(
+              foregroundColor: const Color(0xFFC62828),
+            ),
+            child: const Text('Abandonner'),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) {
+      controller.setConceded(player.id, true);
+      buzz(haptic);
+    }
   }
 }
 
@@ -1373,14 +1425,11 @@ class _LifePad extends StatelessWidget {
     buzz(haptic);
   }
 
-  Widget _side({
+  Widget _big({
     required String big,
-    required String five,
     required Color fill,
-    required Color fiveFill,
     required Color textColor,
     required int step,
-    required int jump,
     String? semantics,
   }) {
     final button = Semantics(
@@ -1404,9 +1453,9 @@ class _LifePad extends StatelessWidget {
                   applyHeightToLastDescent: false,
                 ),
                 style: TextStyle(
-                  // Un peu plus petit que 64 : de l’air autour des gros −/+,
-                  // pour ne pas viser les boutons commandant à côté.
-                  fontSize: 56,
+                  // Plus petit que le chiffre central et que les −/+ commandant :
+                  // les gros −/+ restent les plus gros, mais bien proportionnés.
+                  fontSize: 48,
                   height: 1,
                   leadingDistribution: TextLeadingDistribution.even,
                   fontWeight: FontWeight.w500,
@@ -1418,46 +1467,45 @@ class _LifePad extends StatelessWidget {
         ),
       ),
     );
-    if (!showFive) return button;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxHeight < 100) return button;
-        return Column(
-          children: [
-            Expanded(child: button),
-            const SizedBox(height: 5),
-            SizedBox(
-              height: 44,
-              width: double.infinity,
-              child: Material(
-                color: fiveFill,
-                borderRadius: BorderRadius.circular(14),
-                child: InkWell(
-                  onTap: () {
-                    TableAudio.playTouch();
-                    _delta(jump);
-                  },
-                  onLongPress: () {
-                    TableAudio.playTouch();
-                    _delta(jump * 2);
-                  },
-                  borderRadius: BorderRadius.circular(14),
-                  child: Center(
-                    child: Text(
-                      five,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        height: 1,
-                        color: textColor,
-                      ),
-                    ),
-                  ),
-                ),
+    return button;
+  }
+
+  /// Le −5 / +5, posé sur le côté intérieur du gros bouton (vers le chiffre) :
+  /// moins exposé aux doigts qui dérapent.
+  Widget _five({
+    required String label,
+    required Color fill,
+    required Color textColor,
+    required int jump,
+  }) {
+    return SizedBox(
+      height: 44,
+      width: double.infinity,
+      child: Material(
+        color: fill,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          onTap: () {
+            TableAudio.playTouch();
+            _delta(jump);
+          },
+          onLongPress: () {
+            TableAudio.playTouch();
+            _delta(jump * 2);
+          },
+          borderRadius: BorderRadius.circular(14),
+          child: Center(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                height: 1,
+                color: textColor,
               ),
             ),
-          ],
-        );
-      },
+          ),
+        ),
+      ),
     );
   }
 
@@ -1479,23 +1527,36 @@ class _LifePad extends StatelessWidget {
           children: [
             Expanded(
               child: Padding(
-                // Marge autour des gros −/+ : on ne colle plus les boutons
-                // commandant juste à côté.
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 5,
-                ),
-                child: _side(
-                  big: '−',
-                  five: '−5',
-                  fill: const Color(0xFF5C2432).withValues(alpha: 0.92),
-                  fiveFill: const Color(0xFF421824),
-                  textColor: const Color(0xFFFFE4E8),
-                  step: -1,
-                  jump: -5,
-                  semantics: opponent
-                      ? 'Retirer un point à ${target.name}'
-                      : 'Retirer un point de ma vie',
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: _big(
+                        big: '−',
+                        fill: const Color(0xFF5C2432).withValues(alpha: 0.92),
+                        textColor: const Color(0xFFFFE4E8),
+                        step: -1,
+                        semantics: opponent
+                            ? 'Retirer un point à ${target.name}'
+                            : 'Retirer un point de ma vie',
+                      ),
+                    ),
+                    // −5 sur le bord intérieur (côté chiffre) : on ne le vise
+                    // pas par inadvertance.
+                    if (showFive) ...[
+                      const SizedBox(width: 4),
+                      Expanded(
+                        flex: 1,
+                        child: _five(
+                          label: '−5',
+                          fill: const Color(0xFF421824),
+                          textColor: const Color(0xFFFFE4E8),
+                          jump: -5,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),
@@ -1578,18 +1639,32 @@ class _LifePad extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 5,
-                ),
-                child: _side(
-                  big: '+',
-                  five: '+5',
-                  fill: _gainStep,
-                  fiveFill: _gainJump,
-                  textColor: _gainInk,
-                  step: 1,
-                  jump: 5,
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+                child: Row(
+                  children: [
+                    // +5 sur le bord intérieur (côté chiffre).
+                    if (showFive) ...[
+                      Expanded(
+                        flex: 1,
+                        child: _five(
+                          label: '+5',
+                          fill: _gainJump,
+                          textColor: _gainInk,
+                          jump: 5,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                    ],
+                    Expanded(
+                      flex: 3,
+                      child: _big(
+                        big: '+',
+                        fill: _gainStep,
+                        textColor: _gainInk,
+                        step: 1,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -2706,9 +2781,9 @@ class _StepKey extends StatelessWidget {
     required this.fill,
     required this.foreground,
     required this.onStep,
-    this.width = 56,
-    this.height = 56,
-    this.fontSize = 32,
+    this.width = 62,
+    this.height = 62,
+    this.fontSize = 36,
   });
 
   final String label;
@@ -2902,7 +2977,7 @@ class _BandCmdStrip extends StatelessWidget {
     }
 
     final counters = SizedBox(
-      height: 46,
+      height: 62,
       child: Row(
         children: [
           if (!received)
