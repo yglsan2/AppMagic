@@ -1404,7 +1404,9 @@ class _LifePad extends StatelessWidget {
                   applyHeightToLastDescent: false,
                 ),
                 style: TextStyle(
-                  fontSize: 64,
+                  // Un peu plus petit que 64 : de l’air autour des gros −/+,
+                  // pour ne pas viser les boutons commandant à côté.
+                  fontSize: 56,
                   height: 1,
                   leadingDistribution: TextLeadingDistribution.even,
                   fontWeight: FontWeight.w500,
@@ -1476,17 +1478,25 @@ class _LifePad extends StatelessWidget {
         final pad = Row(
           children: [
             Expanded(
-              child: _side(
-                big: '−',
-                five: '−5',
-                fill: const Color(0xFF5C2432).withValues(alpha: 0.92),
-                fiveFill: const Color(0xFF421824),
-                textColor: const Color(0xFFFFE4E8),
-                step: -1,
-                jump: -5,
-                semantics: opponent
-                    ? 'Retirer un point à ${target.name}'
-                    : 'Retirer un point de ma vie',
+              child: Padding(
+                // Marge autour des gros −/+ : on ne colle plus les boutons
+                // commandant juste à côté.
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 5,
+                ),
+                child: _side(
+                  big: '−',
+                  five: '−5',
+                  fill: const Color(0xFF5C2432).withValues(alpha: 0.92),
+                  fiveFill: const Color(0xFF421824),
+                  textColor: const Color(0xFFFFE4E8),
+                  step: -1,
+                  jump: -5,
+                  semantics: opponent
+                      ? 'Retirer un point à ${target.name}'
+                      : 'Retirer un point de ma vie',
+                ),
               ),
             ),
             Expanded(
@@ -1567,14 +1577,20 @@ class _LifePad extends StatelessWidget {
               ),
             ),
             Expanded(
-              child: _side(
-                big: '+',
-                five: '+5',
-                fill: _gainStep,
-                fiveFill: _gainJump,
-                textColor: _gainInk,
-                step: 1,
-                jump: 5,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 5,
+                ),
+                child: _side(
+                  big: '+',
+                  five: '+5',
+                  fill: _gainStep,
+                  fiveFill: _gainJump,
+                  textColor: _gainInk,
+                  step: 1,
+                  jump: 5,
+                ),
               ),
             ),
           ],
@@ -2641,6 +2657,8 @@ class _OwnLosses extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(height: 112, child: life),
+          // Petit espace entre le gros pad PV et les boutons commandant.
+          if (strip != null) const SizedBox(height: 6),
           ?strip,
         ],
       );
@@ -2660,6 +2678,7 @@ class _OwnLosses extends StatelessWidget {
               child: Column(
                 children: [
                   Expanded(child: life),
+                  if (stripWidget != null) const SizedBox(height: 6),
                   ?stripWidget,
                 ],
               ),
@@ -2669,7 +2688,10 @@ class _OwnLosses extends StatelessWidget {
         return Column(
           children: [
             Expanded(child: life),
-            if (showStrip) stripWidget,
+            if (showStrip) ...[
+              const SizedBox(height: 6),
+              stripWidget,
+            ],
           ],
         );
       },
