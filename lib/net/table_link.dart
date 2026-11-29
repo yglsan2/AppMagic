@@ -342,7 +342,7 @@ class _TableHost {
     try {
       _beacon = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
       _beacon!.broadcastEnabled = true;
-      _timer = Timer.periodic(const Duration(seconds: 1), (_) => _announce());
+      _timer = Timer.periodic(const Duration(seconds: 3), (_) => _announce());
       _announce();
     } on Object {
       // Le code et l’adresse suffisent si le réseau bloque l’annonce.

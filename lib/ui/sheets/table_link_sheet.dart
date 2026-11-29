@@ -52,6 +52,12 @@ class _TableLinkSheet extends StatelessWidget {
               'qui ont la même application : choisissez l’affichage, '
               'puis créez ou rejoignez la table.',
             ),
+            const SizedBox(height: 6),
+            const Text(
+              'À 2, 3 ou 4 joueurs aussi : deux ou trois téléphones branchés, '
+              'chacun joue sur SON écran, synchronisé en temps réel.',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 16),
             const Text(
               'Affichage de cet écran',

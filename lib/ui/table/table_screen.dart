@@ -185,7 +185,7 @@ class _TableScreenState extends State<TableScreen>
     WidgetsBinding.instance.addObserver(this);
     _syncWakelock();
     // Contournement : le wakelock peut être perdu (doze, batterie faible).
-    _wakelockTimer = Timer.periodic(const Duration(seconds: 20), (_) {
+    _wakelockTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       unawaited(_reassertWakelock());
     });
     widget.controller.addListener(_onGame);
@@ -288,12 +288,20 @@ class _TableScreenState extends State<TableScreen>
     });
   }
 
+  /// Dernier état publié sur le réseau : on ne republish que si l'historique
+  /// a bougé (un vrai commit), pas à chaque rebuild de siège ou flash.
+  int _lastPublishedHistory = -1;
+
   void _onGame() {
     if (!mounted) return;
     _syncSkyHelp();
     final link = widget.link;
     if (link != null && link.linked && !widget.controller.applyingRemote) {
-      link.publishLocal(widget.controller.exportSession());
+      final history = widget.controller.historyLength;
+      if (history != _lastPublishedHistory) {
+        _lastPublishedHistory = history;
+        link.publishLocal(widget.controller.exportSession());
+      }
     }
     final crown = widget.controller.crownChange;
     final fresh = crown != null &&
