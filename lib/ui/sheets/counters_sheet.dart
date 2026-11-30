@@ -228,9 +228,7 @@ class CountersSheet extends StatelessWidget {
                 tt('s_une_fois_obtenue_elle_reste_pour_la_partie_b09cf2'),
               ),
               value: player.blessing,
-              onChanged: player.blessing
-                  ? null
-                  : (_) => controller.toggleBlessing(playerId),
+              onChanged: (_) => controller.toggleBlessing(playerId),
             ),
             for (final stat in [Stat.rad, Stat.speed])
               _StatRow(

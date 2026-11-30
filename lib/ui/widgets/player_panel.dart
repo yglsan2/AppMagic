@@ -1048,8 +1048,7 @@ class _SeatOptions extends StatelessWidget {
             buzz(haptic);
           },
         ),
-      if (full || game.monarchId == player.id)
-        toggle(
+      toggle(
           tip: tipMonarch,
           kind: OptionMarkKind.crown,
           label: tt('label_monarch'),
@@ -1059,8 +1058,7 @@ class _SeatOptions extends StatelessWidget {
             buzz(haptic);
           },
         ),
-      if (full || game.initiativeId == player.id)
-        toggle(
+      toggle(
           tip: tipInitiative,
           kind: OptionMarkKind.initiative,
           label: tt('label_initiative'),
@@ -1089,8 +1087,7 @@ class _SeatOptions extends StatelessWidget {
                 buzz(haptic);
               },
             ),
-      if (player.blessing)
-        toggle(
+      toggle(
           tip: tipBlessing,
           kind: OptionMarkKind.blessing,
           label: tt('label_citys_blessing'),

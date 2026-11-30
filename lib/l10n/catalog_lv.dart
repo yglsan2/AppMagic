@@ -384,7 +384,7 @@ const Map<String, String> catalogLv = {
   's_jusqu_a_12_joueurs_le_qr_contient_l_adresse_b35241': 'Līdz 12 spēlētājiem. QR satur adresi: kamera to var nokopēt, tad ielīmējiet.',
   's_l_interface_est_en_francais_le_texte_suit_la_54dfb0': 'Saskarne ir franču valodā. Teksts seko sistēmā izvēlētajam izmēram, robežās, kas vēl ir salasāms pie galda. Fons ir tumšs, skaitļi paliek skaidri, un galvenajām darbībām ir nosaukums (ne tikai ikona). LifeStack nav izgājis RGAA auditu un nepretendē uz oficiālu atbilstību.',
   's_la_bourse_marquee_d_un_dollar_avec_le_triden_9da579': 'Soma, kas iezīmēta ar dolāru, ar komandiera tridentu. Šī komandiera atkārtota izlikšana no komandieru zonas maksā par 2 manu vairāk katru reizi',
-  's_la_cite_avec_la_fleche_qui_monte_c_est_la_be_2cf422': 'Pilsēta ar augšup vērsto bultiņu ir Pilsētas svētība. To iegūst ar Ascension: desmit pastāvīgie, tad tā paliek līdz spēles beigām. Kad',
+  's_la_cite_avec_la_fleche_qui_monte_c_est_la_be_2cf422': 'Pilsēta ar augšup vērsto bultiņu ir Pilsētas svētība. To iegūst ar Ascension: desmit pastāvīgie. To var ieslēgt un izslēgt no zobrata vai spēlētāja paneļa.',
   's_la_couronne_c_est_le_monarque_personne_ne_l_cb23ea': 'Kronis ir monarhs. Sākumā nevienam tā nav. Pieskarieties lodziņam, kad kārts liek kļūt par monarhu. Kaujas brūce no',
   's_la_liste_de_ce_qui_a_ete_compte_dans_cette_p_526f49': 'Saraksts ar to, kas šajā spēlē tika skaitīts: dzīvība, komandieri, žurnāls.',
   's_la_partie_passe_en_nuit_si_le_joueur_dont_c_b8f484': 'Spēle pāriet naktī, ja spēlētājs, kuram ir gājiens, nav izlicis nevienu burvestību. Tā atgriežas dienā, ja viņš ir izlicis vismaz divas. Plānu kauliņam ir četri',
@@ -849,7 +849,7 @@ const Map<String, String> catalogLv = {
   's_un_nombre_quelconque_de_cartes_790679': 'jebkurš kāršu skaits',
   's_un_ou_deux_commandants_avec_un_nom_si_tu_veu_2af729': 'Viens vai divi komandieri, ar vārdu, ja vēlaties. Tukšs lauks atstāj Kom un jūsu vārdu, vai Kom 1 un Kom 2.',
   's_une_arche_de_lianes_des_ronces_hautes_du_pol_2f0cb2': 'Vīteņu arka, augsti ērkšķi, zaļi ziedputekšņi.',
-  's_une_fois_obtenue_elle_reste_pour_la_partie_b09cf2': 'Kad iegūts, paturiet to līdz spēles beigām.',
+  's_une_fois_obtenue_elle_reste_pour_la_partie_b09cf2': 'Var ieslēgt un izslēgt jebkurā laikā (zobrats vai spēlētāja panelis).',
   's_une_phrase_par_cause_nom_vainqueur_perte_cau_f05795': 'Viena frāze katram cēlonim. {nom}, {vainqueur}, {perte}, {cause}.',
   'd_player': 'Spēlētājs',
   'd_player_n': 'Spēlētājs {n}',
@@ -1342,4 +1342,5 @@ const Map<String, String> catalogLv = {
   'd_ajout_de': 'Pievienots {name}',
   'd_rename_deviens': '{old} kļūst par {new}',
   's_pile_face': 'Astes',
+  'd2_player_name_retire_la_benediction': '{v0} zaudē pilsētas svētību',
 };

@@ -660,11 +660,13 @@ void main() {
     expect(legacy.paneNamed('Yann'), ScorePane.own);
   });
 
-  test('la bénédiction ne se retire pas', () {
+  test('la bénédiction se met et se retire (toggle)', () {
     final game = pod();
     final id = game.game.players[0].id;
     game.toggleBlessing(id);
     expect(game.playerById(id).blessing, isTrue);
+    game.toggleBlessing(id);
+    expect(game.playerById(id).blessing, isFalse);
     game.toggleBlessing(id);
     expect(game.playerById(id).blessing, isTrue);
     game.undo();

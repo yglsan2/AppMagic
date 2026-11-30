@@ -104,13 +104,13 @@ void main() {
     expect(p.life, 40);
   });
 
-  test('la bénédiction ne se retire pas (CR 702.153)', () {
+  test('la bénédiction se met et se retire (toggle)', () {
     final c = pod();
     final a = c.game.players[0];
     c.toggleBlessing(a.id);
     expect(c.playerById(a.id).blessing, isTrue);
     c.toggleBlessing(a.id);
-    expect(c.playerById(a.id).blessing, isTrue);
+    expect(c.playerById(a.id).blessing, isFalse);
   });
 
   test('21 dégâts du même commandant éliminent', () {

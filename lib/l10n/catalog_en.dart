@@ -384,7 +384,7 @@ const Map<String, String> catalogEn = {
   's_jusqu_a_12_joueurs_le_qr_contient_l_adresse_b35241': 'Up to 12 players. The QR contains the address: the camera can copy it, then paste it.',
   's_l_interface_est_en_francais_le_texte_suit_la_54dfb0': 'The interface is in French. Text follows the size chosen in the system, within a limit still readable at the table. The background is dark, numbers stay clear, and main actions have a name (not just an icon). LifeStack has not passed a RGAA audit and does not claim official conformance.',
   's_la_bourse_marquee_d_un_dollar_avec_le_triden_9da579': 'The purse marked with a dollar, with the commander’s trident. Recasting this commander from the command zone costs 2 more mana each time',
-  's_la_cite_avec_la_fleche_qui_monte_c_est_la_be_2cf422': 'The city with the rising arrow is the City’s Blessing. You get it through Ascension: ten permanents, then you keep it for the rest of the game. Once',
+  's_la_cite_avec_la_fleche_qui_monte_c_est_la_be_2cf422': 'The city with the rising arrow is the City’s Blessing. You get it through Ascension: ten permanents. You can turn it on and off from the gear or the player panel.',
   's_la_couronne_c_est_le_monarque_personne_ne_l_cb23ea': 'The crown is the monarch. Nobody is at the start. Tap the pip when a card says to become the monarch. A combat wound from a',
   's_la_liste_de_ce_qui_a_ete_compte_dans_cette_p_526f49': 'The list of what was counted in this game: life, commanders, journal.',
   's_la_partie_passe_en_nuit_si_le_joueur_dont_c_b8f484': 'The game turns to night if the player whose turn it is cast no spell. It turns back to day if they cast at least two. The planar die has four',
@@ -849,7 +849,7 @@ const Map<String, String> catalogEn = {
   's_un_nombre_quelconque_de_cartes_790679': 'any number of cards',
   's_un_ou_deux_commandants_avec_un_nom_si_tu_veu_2af729': 'One or two commanders, with a name if you want. An empty field leaves Cmd and your name, or Cmd 1 and Cmd 2.',
   's_une_arche_de_lianes_des_ronces_hautes_du_pol_2f0cb2': 'An arch of vines, tall thorns, green pollen.',
-  's_une_fois_obtenue_elle_reste_pour_la_partie_b09cf2': 'Once obtained, you keep it for the game.',
+  's_une_fois_obtenue_elle_reste_pour_la_partie_b09cf2': 'Can be turned on and off at any time (gear or player panel).',
   's_une_phrase_par_cause_nom_vainqueur_perte_cau_f05795': 'One phrase per cause. {nom}, {vainqueur}, {perte}, {cause}.',
   'd_player': 'Player',
   'd_player_n': 'Player {n}',
@@ -1342,4 +1342,5 @@ const Map<String, String> catalogEn = {
   'd_ajout_de': 'Added {name}',
   'd_rename_deviens': '{old} becomes {new}',
   's_pile_face': 'Tails',
+  'd2_player_name_retire_la_benediction': '{v0} loses the City’s Blessing',
 };

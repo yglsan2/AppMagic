@@ -1497,9 +1497,14 @@ class GameController extends ChangeNotifier {
 
   void toggleBlessing(String playerId) {
     final player = playerById(playerId);
-    // La bénédiction ne se retire pas une fois acquise (CR 702.153).
-    if (player.blessing) return;
-    _commitSeat(playerId, tt('d2_player_name_a_la_benediction_b6d68a', {'v0': displayPlayerName(player.name)}), () => player.blessing = true);
+    final on = !player.blessing;
+    _commitSeat(
+      playerId,
+      on
+          ? tt('d2_player_name_a_la_benediction_b6d68a', {'v0': displayPlayerName(player.name)})
+          : tt('d2_player_name_retire_la_benediction', {'v0': displayPlayerName(player.name)}),
+      () => player.blessing = on,
+    );
   }
 
   void toggleMonarch(String playerId) {

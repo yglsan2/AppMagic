@@ -384,7 +384,7 @@ const Map<String, String> catalogFr = {
   's_jusqu_a_12_joueurs_le_qr_contient_l_adresse_b35241': 'Jusqu’à 12 joueurs. Le QR contient l’adresse : l’appareil photo peut la copier, puis collez-la.',
   's_l_interface_est_en_francais_le_texte_suit_la_54dfb0': 'L’interface est en français. Le texte suit la taille choisie dans le système, dans une limite encore lisible à table. Le fond est sombre, les chiffres restent clairs, et les actions principales ont un nom (pas seulement une icône). LifeStack n’a pas passé d’audit RGAA et ne déclare pas une conformité officielle.',
   's_la_bourse_marquee_d_un_dollar_avec_le_triden_9da579': 'La bourse marquée d’un dollar, avec le trident du commandant. Relancer ce commandant depuis la zone de commandement coûte 2 de mana de plus à chaque fois. Le nombre affiché est ce coût en plus. + après un lancement, − si on s’est trompé.',
-  's_la_cite_avec_la_fleche_qui_monte_c_est_la_be_2cf422': 'La cité avec la flèche qui monte, c’est la bénédiction. On l’obtient par l’Ascension : dix permanents, puis on la garde pour toute la partie. Une fois allumée, elle reste. Pour annuler une erreur, utilisez l’historique.',
+  's_la_cite_avec_la_fleche_qui_monte_c_est_la_be_2cf422': 'La cité avec la flèche qui monte, c’est la bénédiction. On l’obtient par l’Ascension : dix permanents. Vous pouvez l’allumer et l’éteindre depuis la roue crantée ou le panneau du joueur.',
   's_la_couronne_c_est_le_monarque_personne_ne_l_cb23ea': 'La couronne, c’est le monarque. Personne ne l’est au début. Touchez la pastille quand une carte dit de devenir le monarque. Une blessure de combat d’une créature adverse lui vole la couronne. Au début de votre étape de fin, piochez une carte : Fin de tour vous le demande. Personne n’est indétrônable.',
   's_la_liste_de_ce_qui_a_ete_compte_dans_cette_p_526f49': 'La liste de ce qui a été compté dans cette partie : vies, commandants, journal.',
   's_la_partie_passe_en_nuit_si_le_joueur_dont_c_b8f484': 'La partie passe en nuit si le joueur dont c’est le tour n’a lancé aucun sort. Elle repasse au jour s’il en a lancé au moins deux. Le dé planaire a quatre faces blanches, une planeswalk et une chaos.',
@@ -849,7 +849,7 @@ const Map<String, String> catalogFr = {
   's_un_nombre_quelconque_de_cartes_790679': 'un nombre quelconque de cartes',
   's_un_ou_deux_commandants_avec_un_nom_si_tu_veu_2af729': 'Un ou deux commandants, avec un nom si tu veux. Un champ vide laisse Cdt et ton nom, ou Cdt 1 et Cdt 2.',
   's_une_arche_de_lianes_des_ronces_hautes_du_pol_2f0cb2': 'Une arche de lianes, des ronces hautes, du pollen vert.',
-  's_une_fois_obtenue_elle_reste_pour_la_partie_b09cf2': 'Une fois obtenue, elle reste pour la partie.',
+  's_une_fois_obtenue_elle_reste_pour_la_partie_b09cf2': 'Allumable et éteignable à tout moment (roue crantée ou panneau du joueur).',
   's_une_phrase_par_cause_nom_vainqueur_perte_cau_f05795': 'Une phrase par cause. {nom}, {vainqueur}, {perte}, {cause}.',
   'd_player': 'Joueur',
   'd_player_n': 'Joueur {n}',
@@ -1342,4 +1342,5 @@ const Map<String, String> catalogFr = {
   'd_ajout_de': 'Ajout de {name}',
   'd_rename_deviens': '{old} devient {new}',
   's_pile_face': 'Pile',
+  'd2_player_name_retire_la_benediction': '{v0} perd la bénédiction',
 };
