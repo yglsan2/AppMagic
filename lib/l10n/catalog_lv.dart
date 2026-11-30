@@ -1311,7 +1311,7 @@ const Map<String, String> catalogLv = {
   'd_et_autres_noms_ae5976': '{v0}, un {v1} citi vārdi',
   's_deux_65936c': 'Divi',
   's_plusieurs_commandants_eb0944': 'Vairāki komandieri',
-  'd_chaos_n_012b92': 'Chaos\n{v0}',
+  'd_chaos_n_012b92': 'Haoss\n{v0}',
   's_plan_0b6cbd': 'Plakne',
   'd_vide_cdt_343113': 'Tukšs: Kom {v0}',
   'd_couleur_de_10caf0': '{v0} krāsa',

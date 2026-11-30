@@ -57,4 +57,34 @@ void main() {
           reason: 'lv ${entry.key} contient du cyrillique: ${entry.value}');
     }
   });
+
+  test('tt() ne leve jamais et signale les problèmes via onL10nIssue', () {
+    final issues = <L10nIssue>[];
+    onL10nIssue = (issue, key, detail) => issues.add(issue);
+    try {
+      // clé inconnue -> repli sur la clé + notification, pas d'exception
+      expect(tt('cle_inexistante_xyz'), 'cle_inexistante_xyz');
+      expect(issues, contains(L10nIssue.missingKey));
+
+      // placeholder non fourni -> vidé, notifié, jamais de {v0} affiché
+      final k = catalogFor('fr').keys.firstWhere((k) =>
+          RegExp(r'\{v0\}').hasMatch(catalogFor('fr')[k]!) &&
+          !RegExp(r'\{v1\}').hasMatch(catalogFor('fr')[k]!));
+      final out = tt(k, {});
+      expect(out.contains('{v0}'), false,
+          reason: 'placeholder {v0} encore présent dans: $out');
+      expect(issues, contains(L10nIssue.unresolvedPlaceholder));
+
+      // vars null -> texte tel quel (templates affichés volontairement)
+      final tpl = tt(k);
+      expect(tpl.contains('{v0}'), true);
+
+      // un handler qui throw ne doit pas faire planter tt()
+      onL10nIssue = (issue, key, detail) => throw StateError('boom');
+      expect(tt('cle_inexistante_xyz'), 'cle_inexistante_xyz');
+    } finally {
+      onL10nIssue = null;
+      ttLang = AppLang.fr;
+    }
+  });
 }
