@@ -1251,4 +1251,5 @@ const Map<String, String> catalogEn = {
   'd_sort_a30ac2': '{v0} · spell {v1}',
   's_lanceur_gagne_autant': 'The caster gains that much life',
   's_vous_gagnez_la_somme': 'You gain the life lost this way',
+  'btn_chaos': 'Chaos',
 };

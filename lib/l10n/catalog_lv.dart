@@ -1251,4 +1251,5 @@ const Map<String, String> catalogLv = {
   'd_sort_a30ac2': '{v0} · burvestība {v1}',
   's_lanceur_gagne_autant': 'Lancējs iegūst tikpat dzīvības',
   's_vous_gagnez_la_somme': 'Jūs iegūstiet zaudēto dzīvību summu',
+  'btn_chaos': 'Haoss',
 };

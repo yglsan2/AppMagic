@@ -75,7 +75,7 @@ class NightPod {
     }
     return NightPod(
       id: json['id'] as String? ?? newId('pod'),
-      label: json['label'] as String? ?? 'Table',
+      label: json['label'] as String? ?? tt('settings_view_table'),
       playerNames: [
         for (final n in (json['playerNames'] as List? ?? [])) '$n',
       ],

@@ -2427,7 +2427,7 @@ class _PlanePanel extends StatelessWidget {
             ),
             TextButton(
               onPressed: () => controller.flash(game.currentPlaneChaos),
-              child: const Text('Chaos'),
+              child: Text(tt('btn_chaos')),
             ),
           ],
         ),
