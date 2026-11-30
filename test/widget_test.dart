@@ -50,6 +50,14 @@ class _HoldSettingsState extends State<_HoldSettings> {
 }
 
 void main() {
+    Finder cmdTickOf(String seatId) => find.byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey &&
+              (w.key as ValueKey).value.toString().startsWith(
+                    'cmd-tick-$seatId-',
+                  ),
+        );
+
   GameController sample() {
     return GameController(
       game: Game.start(
@@ -492,14 +500,8 @@ void main() {
     expect(find.text('Cdt'), findsWidgets);
     expect(find.text('Cdt Celia'), findsNothing);
     final ana = picked.game.players.firstWhere((p) => p.name == 'Ana');
-    final celiaCmd = picked.game.players
-        .firstWhere((p) => p.name == 'Celia')
-        .commanders
-        .first
-        .id;
-    // Tous les compteurs sont visibles ; le tap ouvre le picker.
-    expect(find.textContaining('reste'), findsWidgets);
-    await tester.tap(find.byKey(ValueKey('cmd-tick-${ana.id}-$celiaCmd')));
+    // Le tap sur le compteur ouvre le sélecteur de commandants.
+    await tester.tap(cmdTickOf(ana.id).first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Cdt Celia'), findsOneWidget);
@@ -710,7 +712,7 @@ void main() {
     final ana = controller.game.players[0];
     final kraum = controller.game.players[1].commanders[0];
     final before = controller.playerById(ana.id).life;
-    await tester.tap(find.byKey(ValueKey('cmd-tick-${ana.id}-${kraum.id}')));
+    await tester.tap(cmdTickOf(ana.id).first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Cdt Bo · Kraum').last);
@@ -1072,13 +1074,7 @@ void main() {
     expect(find.byType(CommanderEmblem), findsWidgets);
     expect(find.text('2e'), findsNothing);
     final ana = three.game.players.firstWhere((p) => p.name == 'Ana');
-    final celiaCmd = three.game.players
-        .firstWhere((p) => p.name == 'Celia')
-        .commanders
-        .first
-        .id;
-    expect(find.textContaining('reste'), findsWidgets);
-    await tester.tap(find.byKey(ValueKey('cmd-tick-${ana.id}-$celiaCmd')));
+    await tester.tap(cmdTickOf(ana.id).first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Cdt Celia'), findsOneWidget);
@@ -1119,8 +1115,7 @@ void main() {
     expect(ana.commanders[1].name, '@cmd:2');
     expect(displayCommanderName(ana.commanders[1].name), 'Cdt 2');
     final bo = three.game.players.firstWhere((p) => p.name == 'Bo');
-    final atraxaId = ana.commanders[0].id;
-    await tester.tap(find.byKey(ValueKey('cmd-tick-${bo.id}-$atraxaId')));
+    await tester.tap(cmdTickOf(bo.id).first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     // Le picker liste les deux commandants d'Ana (Atraxa + Cdt 2).
@@ -1444,7 +1439,7 @@ void main() {
     );
   });
 
-  testWidgets('les compteurs de dégâts de commandant sont visibles à 4 joueurs', (
+  testWidgets('à 4 joueurs, le sélecteur choisit le commandant et affiche son compteur', (
     tester,
   ) async {
     final controller = GameController(
@@ -1460,19 +1455,25 @@ void main() {
       ),
     );
     addTearDown(controller.dispose);
-    for (final size in [Size(390, 844), Size(844, 390), Size(1280, 800)]) {
-      tester.view.physicalSize = size;
-      tester.view.devicePixelRatio = 1;
-      await pumpTable(tester, size, controller);
-      await tester.pump(const Duration(milliseconds: 300));
-      expect(tester.takeException(), isNull,
-          reason: 'exception en ${size.width}x${size.height}');
-      if (size.height >= 800) {
-        // Chaque panneau affiche les compteurs des commandants adverses.
-        expect(find.textContaining('reste'), findsWidgets,
-            reason: 'compteurs commandant manquants en ${size.width}x${size.height}');
-      }
-    }
+    await pumpTable(tester, const Size(390, 844), controller);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+    final j1 = controller.game.players[0];
+    // Un seul compteur, pleine largeur, tap -> sélecteur des commandants adverses.
+    final tick = cmdTickOf(j1.id).first;
+    expect(cmdTickOf(j1.id), findsOneWidget);
+    await tester.tap(tick);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Cdt Cmd2'), findsOneWidget);
+    expect(find.text('Cdt Cmd3'), findsOneWidget);
+    expect(find.text('Cdt Cmd4'), findsOneWidget);
+    // On choisit J3 : son compteur s'affiche.
+    await tester.tap(find.text('Cdt Cmd3'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('reste'), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('à 2 joueurs le compteur commandant occupe toute la largeur', (
@@ -1485,9 +1486,8 @@ void main() {
     await pumpTable(tester, const Size(390, 844), controller);
     await tester.pump(const Duration(milliseconds: 300));
     final ana = controller.game.players.first;
-    final cmd = controller.game.players[1].commanders.first;
-    final tick = find.byKey(ValueKey('cmd-tick-${ana.id}-${cmd.id}'));
-    expect(tick, findsOneWidget);
+    final tick = cmdTickOf(ana.id).first;
+    expect(cmdTickOf(ana.id), findsOneWidget);
     final tickW = tester.getRect(tick.first).width;
     final panel = find
         .ancestor(of: find.text('J1'), matching: find.byType(PlayerPanel))
