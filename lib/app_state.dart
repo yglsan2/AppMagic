@@ -76,7 +76,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
       if (session != null) {
         final preview = GameController.restore(session);
         final names = preview.game.players
-            .map((player) => player.name)
+            .map((player) => displayPlayerName(player.name))
             .join(', ');
         resumeLabel = tt('d_resume', {'round': '${preview.game.roundNumber}', 'names': names});
         preview.dispose();

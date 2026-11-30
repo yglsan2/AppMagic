@@ -125,7 +125,7 @@ class _CombatCrownAsk extends StatelessWidget {
                   for (final player in opponents)
                     FilledButton(
                       onPressed: () => controller.answerCombat(player.id),
-                      child: Text(player.name),
+                      child: Text(displayPlayerName(player.name)),
                     ),
                 TextButton(
                   onPressed: () => controller.answerCombat(null),
@@ -429,7 +429,7 @@ class _TableScreenState extends State<TableScreen>
   void _choosePane(String playerId, ScorePane pane) {
     final player = widget.controller.game.playerById(playerId);
     setState(() => _sessionPane[playerId] = pane);
-    _toastPane('${player.name} : ${scorePaneLabel(pane)}');
+    _toastPane('${displayPlayerName(player.name)} : ${scorePaneLabel(pane)}');
   }
 
   void _savePane(String playerId) {
@@ -2124,7 +2124,7 @@ class _TurnTimerBarState extends State<_TurnTimerBar> {
                     Padding(
                       padding: const EdgeInsets.only(right: 10),
                       child: Text(
-                        '${player.name} ${_formatClock(player.id == active.id ? bank : Duration(milliseconds: player.clockBankMs))}',
+                        '${displayPlayerName(player.name)} ${_formatClock(player.id == active.id ? bank : Duration(milliseconds: player.clockBankMs))}',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: player.id == active.id

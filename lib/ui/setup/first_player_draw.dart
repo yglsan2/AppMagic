@@ -132,9 +132,9 @@ class _FirstPlayerDrawState extends State<FirstPlayerDraw>
                   duration: Duration(milliseconds: 220),
                   child: Text(
                     _winner != null
-                        ? tt('d_starts', {'name': winner!.name})
+                        ? tt('d_starts', {'name': displayPlayerName(winner!.name)})
                         : _rolling && spotlight != null
-                        ? spotlight.name
+                        ? displayPlayerName(spotlight.name)
                         : tt('s_le_nom_s_arrete_sur_celui_qui_joue_en_premie_7b8f7b'),
                     key: ValueKey(_winner ?? (_rolling ? _highlight : 'idle')),
                     textAlign: TextAlign.center,
@@ -204,7 +204,7 @@ class _FirstPlayerDrawState extends State<FirstPlayerDraw>
                 else ...[
                   FilledButton(
                     onPressed: () => widget.onPicked(_winner!),
-                    child: Text(context.t('draw_go', {'name': winner!.name})),
+                    child: Text(context.t('draw_go', {'name': displayPlayerName(winner!.name)})),
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton(
@@ -313,7 +313,7 @@ class _SeatTile extends StatelessWidget {
                     const SizedBox(width: 14),
                     Expanded(
                       child: Text(
-                        player.name,
+                        displayPlayerName(player.name),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

@@ -69,6 +69,16 @@ String scorePaneLabel(ScorePane pane) => switch (pane) {
 
 String playerNameKey(String name) => name.trim().toLowerCase();
 
+/// Nom affiché : re-traduit à la volée les noms par défaut stockés dans une
+/// partie ("Joueur 3", "Player 3", "Spēlētājs 3") dans la langue courante.
+String displayPlayerName(String name) {
+  final m = RegExp(r'^(?:joueur|player|spēlētājs)\s+(\d+)$', caseSensitive: false)
+      .firstMatch(name.trim());
+  if (m == null) return name;
+  return tt('d_player_n', {'n': m.group(1)!});
+}
+
+
 /// Mode de chronométrage.
 enum TimerMode {
   /// Compteur de tour simple + alerte (turnAlertSeconds).
@@ -1310,10 +1320,10 @@ String commanderChipLabel(Player owner, Commander commander) {
 
 /// Nom affiché. En Géant à deux têtes, le camp est devant le nom.
 String seatTitle(Game game, Player player) {
-  if (!game.sharedLife) return player.name;
+  if (!game.sharedLife) return displayPlayerName(player.name);
   final index = game.indexOf(player.id);
-  if (index < 0) return player.name;
-  return tt('d2_eq_index_2_1_player_name_61321a', {'v0': index ~/ 2 + 1, 'v1': player.name});
+  if (index < 0) return displayPlayerName(player.name);
+  return tt('d2_eq_index_2_1_player_name_61321a', {'v0': index ~/ 2 + 1, 'v1': displayPlayerName(player.name)});
 }
 
 String statLabel(Stat stat) {
