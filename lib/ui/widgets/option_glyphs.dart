@@ -116,25 +116,25 @@ double tableSkySlot(bool names) => names ? 68 : skyLane;
 String? markCaption(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.sun => tt('s_jour_45760b'),
   OptionMarkKind.moon => tt('s_nuit_7750f9'),
-  OptionMarkKind.poison => 'Poison',
-  OptionMarkKind.crown => 'Monarque',
-  OptionMarkKind.initiative => 'Initiative',
+  OptionMarkKind.poison => tt('label_poison'),
+  OptionMarkKind.crown => tt('label_monarch'),
+  OptionMarkKind.initiative => tt('label_initiative'),
   OptionMarkKind.tax => tt('s_taxe_20c864'),
   OptionMarkKind.blessing => tt('s_cite_92f6cb'),
   OptionMarkKind.energy => tt('s_energie_c4debb'),
   OptionMarkKind.experience => 'XP',
   OptionMarkKind.treasure => tt('s_tresor_6390dd'),
   OptionMarkKind.storm => tt('s_tempete_83afa8'),
-  OptionMarkKind.clue => 'Indice',
-  OptionMarkKind.food => 'Nourriture',
-  OptionMarkKind.blood => 'Sang',
+  OptionMarkKind.clue => tt('s_indice_c1beb4'),
+  OptionMarkKind.food => tt('s_nourriture_21b8ee'),
+  OptionMarkKind.blood => tt('s_sang_f1d0f1'),
   OptionMarkKind.trail => tt('s_carte_a2ce94'),
-  OptionMarkKind.gold => 'Or',
+  OptionMarkKind.gold => tt('s_or_3a2d5f'),
   OptionMarkKind.powerstone => 'Pierre',
-  OptionMarkKind.rad => 'Radiation',
-  OptionMarkKind.speed => 'Vitesse',
-  OptionMarkKind.ring => 'Anneau',
-  OptionMarkKind.signature => 'Sort',
+  OptionMarkKind.rad => tt('s_radiation_bff9b6'),
+  OptionMarkKind.speed => tt('s_vitesse_7e7527'),
+  OptionMarkKind.ring => tt('s_anneau_1185ba'),
+  OptionMarkKind.signature => tt('s_sort_6b46ae'),
   OptionMarkKind.letter => null,
   OptionMarkKind.abandon => tt('s_abandon_9aa31f'),
 };
@@ -467,12 +467,12 @@ class DayNightControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mark = disc ?? (wide ? 34.0 : 30.0);
-    const idle = Color(0xFF9AA1AB);
+    final idle = Color(0xFF9AA1AB);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         LitMark(
-          key: const ValueKey('sky-sun'),
+          key: ValueKey('sky-sun'),
           kind: OptionMarkKind.sun,
           lit: state == DayState.day,
           label: tt('s_jour_45760b'),
@@ -485,7 +485,7 @@ class DayNightControl extends StatelessWidget {
         ),
         SizedBox(width: showCaption ? 10 : 8),
         LitMark(
-          key: const ValueKey('sky-moon'),
+          key: ValueKey('sky-moon'),
           kind: OptionMarkKind.moon,
           lit: state == DayState.night,
           label: tt('s_nuit_7750f9'),

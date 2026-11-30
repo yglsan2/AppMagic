@@ -119,13 +119,13 @@ class _SettingsSheetState extends State<SettingsSheet> {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
       children: [
         Text(
           context.t('settings_title'),
-          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         ListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('language_title')),
@@ -138,7 +138,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
             },
           ),
         ),
-        const Divider(),
+        Divider(),
         ListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_cmd_life_title')),
@@ -178,7 +178,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                 _update(_settings.copyWith(resetStormOnTurn: value)),
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_all_sounds')),
@@ -214,19 +214,19 @@ class _SettingsSheetState extends State<SettingsSheet> {
             ),
           ),
         ),
-        const SizedBox(height: 8),
-        const Text(
-          'Animations',
+        SizedBox(height: 8),
+        Text(
+          tt('settings_animations'),
           style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: 4),
         for (final choice in CastTone.values)
           ListTile(
             contentPadding: EdgeInsets.zero,
             selected: _cast == choice,
             title: Text(
               _cast == choice
-                  ? '${castToneLabel(choice)}  · actuel'
+                  ? tt('d_actuel_e6d41a', {'v0': castToneLabel(choice)})
                   : castToneLabel(choice),
             ),
             subtitle: Text(castToneHint(choice)),
@@ -236,16 +236,16 @@ class _SettingsSheetState extends State<SettingsSheet> {
             },
           ),
         if (_settings.finaleStyle == FinaleStyle.lotus) ...[
-          const SizedBox(height: 8),
-          const Text(
-            '{nom}, {vainqueur}, {perte} et {cause} se remplissent tout seuls.',
+          SizedBox(height: 8),
+          Text(
+            tt('d_et_se_remplissent_tout_seuls_171def'),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           _epitaphField(
             controller: _lifeLine,
             label: tt('s_phrase_de_vie_630190'),
             onChanged: (value) => _update(
-              _settings.copyWith(epitaphLife: value, saltLines: const []),
+              _settings.copyWith(epitaphLife: value, saltLines: []),
             ),
           ),
           _epitaphField(
@@ -318,9 +318,8 @@ class _SettingsSheetState extends State<SettingsSheet> {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(tt('s_journal_de_cartes_scryfall_94afd3')),
-          subtitle: const Text(
-            'Enregistrer une carte / terrain, suggestions d’effets, '
-            'confirmation avant d’appliquer les PV',
+          subtitle: Text(
+            tt('s_enregistrer_une_carte_terrain_suggestion_31719e'),
           ),
           value: _settings.cardJournalAssist,
           onChanged: (value) =>
@@ -336,21 +335,21 @@ class _SettingsSheetState extends State<SettingsSheet> {
           onChanged: (value) =>
               _update(_settings.copyWith(handicapsEnabled: value)),
         ),
-        const SizedBox(height: 8),
-        const Text('Affichage', style: TextStyle(fontWeight: FontWeight.w800)),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
+        Text(tt('settings_display'), style: TextStyle(fontWeight: FontWeight.w800)),
+        SizedBox(height: 8),
         SegmentedButton<ViewMode>(
-          segments: const [
-            ButtonSegment(value: ViewMode.auto, label: Text('Auto')),
-            ButtonSegment(value: ViewMode.table, label: Text('Table')),
-            ButtonSegment(value: ViewMode.list, label: Text('Liste')),
-            ButtonSegment(value: ViewMode.focus, label: Text('Gros plan')),
+          segments: [
+            ButtonSegment(value: ViewMode.auto, label: Text(tt('settings_view_auto'))),
+            ButtonSegment(value: ViewMode.table, label: Text(tt('settings_view_table'))),
+            ButtonSegment(value: ViewMode.list, label: Text(tt('settings_view_list'))),
+            ButtonSegment(value: ViewMode.focus, label: Text(tt('settings_view_focus'))),
           ],
           selected: {_settings.viewMode},
           onSelectionChanged: (selection) =>
               _update(_settings.copyWith(viewMode: selection.first)),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(tt('s_noms_sous_les_logos_f784f5')),
@@ -361,7 +360,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
           onChanged: (value) =>
               _update(_settings.copyWith(optionNames: value)),
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: 6),
         Text(
           tt('s_gros_plan_un_joueur_en_grand_le_bandeau_chan_0538ed'),
           style: TextStyle(
@@ -369,7 +368,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
             color: Colors.white.withValues(alpha: 0.5),
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         _help(
           tt('s_seuil_de_commandant_9a6584'),
           tt('s_vingt_et_un_points_de_degats_de_combat_du_me_f56d88'),
@@ -392,7 +391,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
               _update(_settings.copyWith(poisonThreshold: value)),
         ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(context.t('settings_tournament')),
@@ -430,7 +429,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
           onSelectionChanged: (selection) =>
               _update(_settings.copyWith(timerMode: selection.first)),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         if (_settings.timerMode == TimerMode.alert) ...[
           Text(
             tt('s_barre_sous_le_menu_alerte_quand_le_tour_depa_440686'),
@@ -439,12 +438,12 @@ class _SettingsSheetState extends State<SettingsSheet> {
               color: Colors.white.withValues(alpha: 0.55),
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final seconds in const [0, 60, 90, 120, 180, 300])
+              for (final seconds in [0, 60, 90, 120, 180, 300])
                 ChoiceChip(
                   label: Text(seconds == 0 ? tt('s_sans_alerte_01b4d6'): '${seconds}s'),
                   selected: _settings.turnAlertSeconds == seconds,
@@ -484,14 +483,14 @@ class _SettingsSheetState extends State<SettingsSheet> {
                 ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(tt('s_secondes_rendues_a_chaque_fin_de_tour_bced1f')),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final seconds in const [0, 10, 15, 30])
+              for (final seconds in [0, 10, 15, 30])
                 ChoiceChip(
                   label: Text(seconds == 0 ? tt('s_aucune_99ffba'): '+$seconds s'),
                   selected: _settings.chessBonusSeconds == seconds,

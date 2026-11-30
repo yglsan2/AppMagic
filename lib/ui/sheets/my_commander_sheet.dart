@@ -75,7 +75,7 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
             tt('s_chacun_garde_ses_21_points_ils_ne_s_addition_61b8e1'),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Row(
             children: [
               Expanded(child: _countButton(1, tt('s_un_80a9a9'))),
@@ -83,18 +83,18 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
               Expanded(child: _countButton(2, 'Deux')),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           TextField(
             controller: _first,
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(
-              labelText: _count == 1 ? 'Nom' : 'Cdt 1',
+              labelText: _count == 1 ? tt('setup_name_label') : tt('s_cdt_1_0b64f2'),
               hintText: _count == 1 ? 'Vide : Cdt ${player.name}' : tt('s_vide_cdt_1_df69bb'),
               isDense: true,
             ),
           ),
           if (_count == 2) ...[
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             TextField(
               controller: _second,
               textCapitalization: TextCapitalization.words,
@@ -110,7 +110,7 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Annuler'),
+          child: Text(tt('bar_undo')),
         ),
         FilledButton(
           onPressed: _save,

@@ -64,12 +64,12 @@ enum _BoardLayout { auto, phone, stack, split, round, line }
 enum _DisplayExtra { phone, table, names }
 
 String _layoutName(_BoardLayout layout, int players) => switch (layout) {
-  _BoardLayout.phone => players >= 5 ? 'En cercle' : tt('s_facon_telephone_81fb40'),
+  _BoardLayout.phone => players >= 5 ? tt('s_en_cercle_456678') : tt('s_facon_telephone_81fb40'),
   _BoardLayout.stack => tt('s_comptes_empiles_bd1d77'),
   _BoardLayout.split => tt('s_4_ecrans_80c1f3'),
   _BoardLayout.round => tt('s_table_ronde_5def99'),
   _BoardLayout.line => tt('s_liste_droite_4f37b5'),
-  _BoardLayout.auto => 'Automatique',
+  _BoardLayout.auto => tt('s_automatique_aced9d'),
 };
 
 /// Grand écran branché : table ronde ou liste droite pour trois joueurs.
@@ -100,7 +100,7 @@ class _CombatCrownAsk extends StatelessWidget {
       color: const Color(0xFF2A2418),
       borderRadius: BorderRadius.circular(16),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        padding: EdgeInsets.fromLTRB(12, 10, 12, 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,7 +111,7 @@ class _CombatCrownAsk extends StatelessWidget {
                   : tt('d_attacker_monarch', {'attacker': attacker.name, 'monarch': monarch.name}),
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -129,7 +129,7 @@ class _CombatCrownAsk extends StatelessWidget {
                     ),
                 TextButton(
                   onPressed: () => controller.answerCombat(null),
-                  child: const Text('Pas du combat'),
+                  child: Text(tt('combat_not_combat')),
                 ),
               ],
             ),
@@ -235,7 +235,7 @@ class _TableScreenState extends State<TableScreen>
 
   void _setLayout(_BoardLayout layout) {
     _toastTimer?.cancel();
-    _toastTimer = Timer(const Duration(milliseconds: 2600), () {
+    _toastTimer = Timer(Duration(milliseconds: 2600), () {
       if (mounted) setState(() => _toast = null);
     });
     setState(() {
@@ -251,7 +251,7 @@ class _TableScreenState extends State<TableScreen>
           tt('s_table_ronde_les_trois_places_a_egale_distanc_37a2e2'),
         _BoardLayout.line =>
           tt('s_liste_droite_les_trois_places_dans_le_meme_s_38a676'),
-        _BoardLayout.auto => 'Disposition automatique.',
+        _BoardLayout.auto => tt('s_disposition_automatique_a57a89'),
       };
     });
   }
@@ -294,7 +294,7 @@ class _TableScreenState extends State<TableScreen>
       _seenFlash = widget.controller.flashId;
       final name = widget.controller.playerById(crown.gainedId).name;
       _toastTimer?.cancel();
-      _toastTimer = Timer(const Duration(seconds: 5), () {
+      _toastTimer = Timer(Duration(seconds: 5), () {
         if (mounted) setState(() => _toast = null);
       });
       setState(() {
@@ -483,9 +483,9 @@ class _TableScreenState extends State<TableScreen>
   Future<void> _leave() async {
     final ok = await confirmAction(
       context,
-      title: 'Retour au salon',
+      title: tt('leave_salon_title'),
       message: tt('leave_salon_message'),
-      confirmLabel: 'Quitter la table',
+      confirmLabel: tt('leave_salon_confirm'),
     );
     if (!ok || !mounted) return;
     widget.onLeave();
@@ -531,7 +531,7 @@ class _TableScreenState extends State<TableScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Fermer'),
+            child: Text(tt('common_close')),
           ),
         ],
       ),
@@ -1073,10 +1073,10 @@ class _TableScreenState extends State<TableScreen>
                       color: const Color(0xFF1C2430),
                       borderRadius: BorderRadius.circular(16),
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxHeight: 220),
+                        constraints: BoxConstraints(maxHeight: 220),
                         child: ListView(
                           shrinkWrap: true,
-                          padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
+                          padding: EdgeInsets.fromLTRB(14, 10, 14, 4),
                           children: [
                             Text(
                               tt('coach_your_turn'),
@@ -1390,7 +1390,7 @@ class _Bar extends StatelessWidget {
                       value: choice,
                       child: Text(
                         choice == current
-                            ? '${castToneLabel(choice)}  · actuel'
+                            ? tt('d_actuel_e6d41a', {'v0': castToneLabel(choice)})
                             : castToneLabel(choice),
                       ),
                     ),
@@ -1443,7 +1443,7 @@ class _Bar extends StatelessWidget {
                     value: layout,
                     child: Text(
                       layout == currentLayout
-                          ? '${_layoutName(layout, controller.game.players.length)}  · actuel'
+                          ? tt('d_actuel_e6d41a', {'v0': _layoutName(layout, controller.game.players.length)})
                           : _layoutName(layout, controller.game.players.length),
                     ),
                   ),
@@ -1451,7 +1451,7 @@ class _Bar extends StatelessWidget {
               child: SizedBox(
                 width: slot,
                 height: 48,
-                child: const Icon(Icons.touch_app, size: 22),
+                child: Icon(Icons.touch_app, size: 22),
               ),
             ),
             ),
@@ -1459,7 +1459,7 @@ class _Bar extends StatelessWidget {
             slot: slot,
             icon: beginnerTips ? Icons.help : Icons.help_outline,
             tooltip: beginnerTips
-                ? tt('menu_tips_off'): 'Activer les bulles d’aide',
+                ? tt('menu_tips_off'): tt('menu_tips_on'),
             onPressed: () => onMenu(_Menu.tips),
             emphasize: beginnerTips,
           ),
@@ -1482,22 +1482,22 @@ class _Bar extends StatelessWidget {
             padding: EdgeInsets.zero,
             onSelected: onMenu,
             itemBuilder: (context) => [
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _Menu.players,
-                child: Text('Joueurs / places'),
+                child: Text(tt('menu_players')),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _Menu.first,
-                child: Text('Tirage : qui commence'),
+                child: Text(tt('menu_first_draw')),
               ),
               if (showCardJournal)
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: _Menu.cardJournal,
-                  child: Text('Noter une carte'),
+                  child: Text(tt('menu_card_journal')),
                 ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _Menu.dayNight,
-                child: Text('Jour / nuit'),
+                child: Text(tt('menu_day_night')),
               ),
               PopupMenuItem(
                 value: _Menu.tips,
@@ -1535,7 +1535,7 @@ class _Bar extends StatelessWidget {
                   },
                   child: Text(
                     layout == currentLayout
-                        ? '${_layoutName(layout, controller.game.players.length)}  · actuel'
+                        ? tt('d_actuel_e6d41a', {'v0': _layoutName(layout, controller.game.players.length)})
                         : _layoutName(layout, controller.game.players.length),
                   ),
                 ),
@@ -1625,13 +1625,13 @@ class _MiniSky extends StatelessWidget {
       DayState.unset => Icons.brightness_medium_rounded,
     };
     final color = switch (state) {
-      DayState.day => const Color(0xFFFFC56B),
-      DayState.night => const Color(0xFFB7C9EE),
+      DayState.day => Color(0xFFFFC56B),
+      DayState.night => Color(0xFFB7C9EE),
       DayState.unset => Colors.white54,
     };
     return Semantics(
       button: true,
-      label: 'Jour / nuit',
+      label: tt('menu_day_night'),
       child: InkWell(
         onTap: () => _toggleSky(
           controller,
@@ -1702,7 +1702,7 @@ class _LiveClocksState extends State<_LiveClocks> {
   @override
   void initState() {
     super.initState();
-    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+    _tick = Timer.periodic(Duration(seconds: 1), (_) {
       if (!mounted) return;
       final over = widget.controller.turnOverAlert;
       if (over && !_alerted) {
@@ -2016,7 +2016,7 @@ class _VictoryBannerState extends State<_VictoryBanner>
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     visualDensity: VisualDensity.compact,
-                    minimumSize: const Size(0, 36),
+                    minimumSize: Size(0, 36),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: widget.onRecap,
@@ -2031,7 +2031,7 @@ class _VictoryBannerState extends State<_VictoryBanner>
                 child: FilledButton(
                   style: FilledButton.styleFrom(
                     visualDensity: VisualDensity.compact,
-                    minimumSize: const Size(0, 36),
+                    minimumSize: Size(0, 36),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: widget.onRematch,
@@ -2046,7 +2046,7 @@ class _VictoryBannerState extends State<_VictoryBanner>
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
                     visualDensity: VisualDensity.compact,
-                    minimumSize: const Size(0, 36),
+                    minimumSize: Size(0, 36),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: widget.onZero,
@@ -2445,7 +2445,7 @@ class _SchemePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final game = controller.game;
     final villain = game.archenemyId == null
-        ? 'Archennemi'
+        ? tt('s_archennemi_0b6491')
         : game.playerById(game.archenemyId!).name;
     return Material(
       color: const Color(0xFF2A1A22),
@@ -2602,7 +2602,7 @@ class _ListTable extends StatelessWidget {
                     radius: 10,
                     child: Text(
                       '${index + 1}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10,
                         color: Colors.black,
                         fontWeight: FontWeight.w900,
@@ -2610,7 +2610,7 @@ class _ListTable extends StatelessWidget {
                     ),
                   ),
                   label: Text(
-                    '${player.name} · ${player.life}${isTurn ? ' · tour' : ''}',
+                    '${player.name} · ${player.life}${isTurn ? tt('s_tour_ea24cc') : ''}',
                     style: TextStyle(
                       fontWeight: selected ? FontWeight.w900 : FontWeight.w600,
                     ),
@@ -3292,10 +3292,10 @@ class _NeedPhonesGate extends StatelessWidget {
                 ),
               ),
               if (onOpenLink != null) ...[
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
                 FilledButton.icon(
                   onPressed: onOpenLink,
-                  icon: const Icon(Icons.phonelink),
+                  icon: Icon(Icons.phonelink),
                   label: Text(tt('bar_link_phones')),
                 ),
               ],

@@ -25,7 +25,7 @@ Future<void> showExportTransferSheet(
     builder: (context) {
       return SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+          padding: EdgeInsets.fromLTRB(20, 8, 20, 24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -33,7 +33,7 @@ Future<void> showExportTransferSheet(
                 tt('s_transferer_la_partie_2534a2'),
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Text(
                 fits
                     ? tt('s_scannez_ce_qr_sur_l_autre_telephone_outils_p_156e4a'): tt('s_partie_trop_riche_pour_un_qr_fiable_copiez_l_a87d84'),
@@ -54,7 +54,7 @@ Future<void> showExportTransferSheet(
                     backgroundColor: Colors.white,
                   ),
                 ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               FilledButton.icon(
                 onPressed: () async {
                   try {
@@ -72,12 +72,12 @@ Future<void> showExportTransferSheet(
                     );
                   }
                 },
-                icon: const Icon(Icons.copy),
+                icon: Icon(Icons.copy),
                 label: Text(tt('s_copier_le_code_4822d5')),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('Fermer'),
+                child: Text(tt('common_close')),
               ),
             ],
           ),
@@ -159,12 +159,12 @@ class _ImportSheetState extends State<_ImportSheet> {
             tt('s_importer_une_partie_bf20c9'),
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           Text(
             tt('s_collez_le_code_genere_sur_l_autre_telephone_b6bbb1'),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           TextField(
             controller: _controller,
             maxLines: 4,
@@ -177,17 +177,17 @@ class _ImportSheetState extends State<_ImportSheet> {
             const SizedBox(height: 8),
             Text(_error!, style: const TextStyle(color: Color(0xFFFF8FA3))),
           ],
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: _paste,
-                  icon: const Icon(Icons.paste),
+                  icon: Icon(Icons.paste),
                   label: Text(tt('s_coller_210809')),
                 ),
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: 10),
               Expanded(
                 child: FilledButton(
                   onPressed: _submit,

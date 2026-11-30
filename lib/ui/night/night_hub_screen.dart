@@ -55,7 +55,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
       builder: (context) {
         return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            padding: EdgeInsets.fromLTRB(20, 12, 20, 24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -63,7 +63,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                   tt('s_partager_la_soiree_e8a597'),
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   tt('d_night_code', {'code': night.code}),
                   textAlign: TextAlign.center,
@@ -83,7 +83,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                       backgroundColor: Colors.white,
                     ),
                   ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 FilledButton.icon(
                   onPressed: () async {
                     final payload = code ?? text;
@@ -93,7 +93,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                       SnackBar(content: Text(context.t('copy_code_recap'))),
                     );
                   },
-                  icon: const Icon(Icons.copy),
+                  icon: Icon(Icons.copy),
                   label: Text(context.t('copy_code_mtgn1')),
                 ),
                 TextButton(
@@ -159,12 +159,12 @@ class _NightHubScreenState extends State<NightHubScreen> {
                 children: [
                   Text(
                     pod.label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  SizedBox(height: 6),
                   Text(
                     tt('d_seats_up_to', {'max': '$maxTablePlayers'}),
                     style: TextStyle(
@@ -248,7 +248,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
       colors.add(fromRoster?.color ?? fromProfile?.color ?? colors.length);
       commanderNames.add(
         fromProfile == null || fromProfile.commanders.isEmpty
-            ? ['Commandant']
+            ? [tt('setup_default_commander')]
             : fromProfile.commanders,
       );
     }
@@ -293,7 +293,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
             tooltip: context.t('night_stats_export'),
             visualDensity: VisualDensity.compact,
             onPressed: () => showNightStatsSheet(context, night),
-            icon: const Icon(Icons.bar_chart),
+            icon: Icon(Icons.bar_chart),
           ),
           IconButton(
             tooltip: context.t('night_share'),
@@ -372,7 +372,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                     letterSpacing: 1.1,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(
                   night.isOpen
                       ? tt('d_night_open', {'games': '${night.games.length}', 's': night.games.length > 1 ? 's' : ''})
@@ -387,7 +387,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
           const SizedBox(height: 18),
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Classement',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
@@ -406,7 +406,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
               color: Colors.white.withValues(alpha: 0.45),
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           if (board.isEmpty)
             Text(
               tt('s_aucune_partie_encore_lancez_une_table_ci_des_0239d1'),
@@ -431,14 +431,14 @@ class _NightHubScreenState extends State<NightHubScreen> {
                 ),
                 title: Text(
                   board[i].name,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                  style: TextStyle(fontWeight: FontWeight.w700),
                 ),
                 subtitle: Text(
                   '${board[i].wins}V · ${board[i].games} parties · '
                   '${(board[i].winRate * 100).round()} %',
                 ),
                 trailing: Text(
-                  '${board[i].points} pts',
+                  tt('d_pts', {'v0': board[i].points}),
                   style: const TextStyle(
                     fontWeight: FontWeight.w900,
                     fontSize: 16,
@@ -457,7 +457,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
               if (night.pods.length < 6 && night.isOpen)
                 TextButton.icon(
                   onPressed: () => widget.onChanged((n) => n.addPod()),
-                  icon: const Icon(Icons.add),
+                  icon: Icon(Icons.add),
                   label: Text(context.t('night_table')),
                 ),
             ],
@@ -487,14 +487,14 @@ class _NightHubScreenState extends State<NightHubScreen> {
                           IconButton(
                             tooltip: context.t('night_players'),
                             onPressed: () => _configurePod(pod),
-                            icon: const Icon(Icons.group_outlined),
+                            icon: Icon(Icons.group_outlined),
                           ),
                         if (night.isOpen && night.pods.length > 1)
                           IconButton(
                             tooltip: context.t('night_remove'),
                             onPressed: () =>
                                 widget.onChanged((n) => n.removePod(pod.id)),
-                            icon: const Icon(Icons.close),
+                            icon: Icon(Icons.close),
                           ),
                       ],
                     ),
@@ -507,14 +507,13 @@ class _NightHubScreenState extends State<NightHubScreen> {
                     ),
                     if (pod.gamesPlayed > 0)
                       Text(
-                        '${pod.gamesPlayed} partie'
-                        '${pod.gamesPlayed > 1 ? 's' : ''} ce soir',
+                        tt('d_partie_s_ce_soir_0db17a', {'v0': pod.gamesPlayed}),
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.white.withValues(alpha: 0.45),
                         ),
                       ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     if (night.isOpen)
                       FilledButton.tonal(
                         onPressed: () => _launchPod(pod),
@@ -528,7 +527,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                 ),
               ),
             ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Row(
             children: [
               Expanded(
@@ -540,7 +539,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
               if (night.isOpen)
                 TextButton.icon(
                   onPressed: _addPlayer,
-                  icon: const Icon(Icons.person_add_alt_1),
+                  icon: Icon(Icons.person_add_alt_1),
                   label: Text(context.t('night_player')),
                 ),
             ],
@@ -572,16 +571,16 @@ class _NightHubScreenState extends State<NightHubScreen> {
             ],
           ),
           if (_nightSeats(night).isNotEmpty) ...[
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
             StructureNotes(seats: _nightSeats(night)),
           ],
           if (night.games.isNotEmpty) ...[
-            const SizedBox(height: 20),
+            SizedBox(height: 20),
             Text(
               tt('s_parties_de_la_soiree_0e00a0'),
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             for (final game in night.games.take(15))
               ListTile(
                 contentPadding: EdgeInsets.zero,
@@ -623,7 +622,7 @@ class _PodBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, color) = switch (status) {
-      PodStatus.idle => ('Libre', Colors.white54),
+      PodStatus.idle => (tt('s_libre_4e47fc'), Colors.white54),
       PodStatus.playing => ('En cours', accent),
       PodStatus.paused => (tt('s_en_pause_e1a1b2'), accentGold),
     };

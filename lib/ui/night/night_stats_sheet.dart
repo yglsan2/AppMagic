@@ -34,7 +34,7 @@ class NightStatsSheet extends StatelessWidget {
     final board = night.standings();
     final duels = night.headToHeads();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -49,13 +49,12 @@ class NightStatsSheet extends StatelessWidget {
               IconButton(
                 tooltip: context.t('close_tooltip'),
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.close),
+                icon: Icon(Icons.close),
               ),
             ],
           ),
           Text(
-            '${night.title} · ${night.code} · ${night.games.length} partie'
-            '${night.games.length > 1 ? 's' : ''}',
+            tt('d_partie_s_7e50b3', {'v0': night.title, 'v1': night.code, 'v2': night.games.length}),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
           ),
           const SizedBox(height: 10),
@@ -69,7 +68,7 @@ class NightStatsSheet extends StatelessWidget {
                   night.buildCsv(),
                   tt('s_csv_copie_collez_dans_excel_sheets_bd0844'),
                 ),
-                icon: const Icon(Icons.table_chart_outlined, size: 18),
+                icon: Icon(Icons.table_chart_outlined, size: 18),
                 label: Text(context.t('copy_csv')),
               ),
               OutlinedButton.icon(
@@ -78,7 +77,7 @@ class NightStatsSheet extends StatelessWidget {
                   night.buildRecap(),
                   tt('s_recap_texte_copie_b69ac2'),
                 ),
-                icon: const Icon(Icons.copy_all, size: 18),
+                icon: Icon(Icons.copy_all, size: 18),
                 label: Text(context.t('copy_text')),
               ),
             ],
@@ -87,11 +86,11 @@ class NightStatsSheet extends StatelessWidget {
           Expanded(
             child: ListView(
               children: [
-                const Text(
+                Text(
                   'Classement',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(
                   tt('s_3_pts_victoire_2_equipe_1_presence_b4b61d'),
                   style: TextStyle(
@@ -99,7 +98,7 @@ class NightStatsSheet extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.45),
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 if (board.isEmpty)
                   Text(
                     tt('s_aucune_partie_archivee_pour_l_instant_0aebba'),
@@ -125,7 +124,7 @@ class NightStatsSheet extends StatelessWidget {
                       ),
                       title: Text(
                         board[i].name,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                        style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                       subtitle: Text(
                         tt('d_board_line', {
@@ -143,7 +142,7 @@ class NightStatsSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            '${board[i].points} pts',
+                            tt('d_pts', {'v0': board[i].points}),
                             style: const TextStyle(
                               fontWeight: FontWeight.w900,
                               fontSize: 16,
@@ -161,7 +160,7 @@ class NightStatsSheet extends StatelessWidget {
                       ),
                     ),
                 if (duels.isNotEmpty) ...[
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Text(
                     tt('s_face_a_face_a69bef'),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
@@ -173,29 +172,29 @@ class NightStatsSheet extends StatelessWidget {
                       title: Text('${d.a}  vs  ${d.b}'),
                       trailing: Text(
                         '${d.aWins} – ${d.bWins}',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: TextStyle(fontWeight: FontWeight.w800),
                       ),
                     ),
                 ],
                 if (night.games.isNotEmpty) ...[
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Text(
                     tt('s_parties_c6f1eb'),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   for (final game in night.games.take(24))
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(
                         game.winner == null
-                            ? tt('s_sans_vainqueur_clair_5eb50d'): 'Victoire · ${game.winner}',
+                            ? tt('s_sans_vainqueur_clair_5eb50d'): tt('d_victoire_6e60c4', {'v0': game.winner}),
                       ),
                       subtitle: Text(
                         [
                           game.format,
                           if (game.podId != null)
-                            night.podById(game.podId!)?.label ?? 'Table',
+                            night.podById(game.podId!)?.label ?? tt('settings_view_table'),
                           '${(game.durationSec / 60).ceil()} min',
                           if (game.commanders.isNotEmpty)
                             game.commanders.take(2).join(' · '),

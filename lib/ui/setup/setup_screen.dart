@@ -154,7 +154,7 @@ class _SetupScreenState extends State<SetupScreen> {
           name: tt('d2_joueur_index_1_febcea', {'v0': index + 1}),
           color: index,
           commanders: _damage || _tax
-              ? [_DraftCmd(id: newId('dcmd'), name: 'Commandant')]
+              ? [_DraftCmd(id: newId('dcmd'), name: tt('setup_default_commander'))]
               : [],
         ),
       );
@@ -178,7 +178,7 @@ class _SetupScreenState extends State<SetupScreen> {
     if (!_damage && !_tax) return;
     for (final player in _drafts) {
       if (player.commanders.isEmpty) {
-        player.commanders.add(_DraftCmd(id: newId('dcmd'), name: 'Commandant'));
+        player.commanders.add(_DraftCmd(id: newId('dcmd'), name: tt('setup_default_commander')));
       }
     }
   }
@@ -401,13 +401,13 @@ class _SetupScreenState extends State<SetupScreen> {
                   icon: const Icon(Icons.play_arrow),
                   label: Text(widget.resumeLabel!),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
               ],
               Theme(
                 data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
                 child: ExpansionTile(
                   tilePadding: EdgeInsets.zero,
-                  childrenPadding: const EdgeInsets.only(bottom: 8),
+                  childrenPadding: EdgeInsets.only(bottom: 8),
                   title: Text(
                     tt('setup_tools_night_title'),
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
@@ -428,7 +428,7 @@ class _SetupScreenState extends State<SetupScreen> {
                         children: [
                           FilledButton.tonalIcon(
                             onPressed: widget.onOpenNight,
-                            icon: const Icon(Icons.nightlife),
+                            icon: Icon(Icons.nightlife),
                             label: Text(
                               widget.nightLabel ?? tt('setup_night_multi_tables'),
                             ),
@@ -442,20 +442,20 @@ class _SetupScreenState extends State<SetupScreen> {
                               final ok = await widget.onImportSession(session);
                               if (!ok && context.mounted) {
                                 messenger.showSnackBar(
-                                  const SnackBar(
+                                  SnackBar(
                                     content: Text(
-                                      'Import impossible : partie invalide ou corrompue.',
+                                      tt('setup_import_failed'),
                                     ),
                                   ),
                                 );
                               }
                             },
-                            icon: const Icon(Icons.qr_code_2),
+                            icon: Icon(Icons.qr_code_2),
                             label: Text(context.t('setup_import')),
                           ),
                           OutlinedButton.icon(
                             onPressed: widget.onOpenStats,
-                            icon: const Icon(Icons.emoji_events_outlined),
+                            icon: Icon(Icons.emoji_events_outlined),
                             label: Text(context.t('setup_history')),
                           ),
                           TextButton(
@@ -472,19 +472,19 @@ class _SetupScreenState extends State<SetupScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               HelpTip(
                 enabled: widget.settings.beginnerTips,
                 title: context.t('setup_formats'),
                 message:
                     tt('setup_formats_tip_message'),
                 showIcon: true,
-                child: const Text(
-                  'Format',
+                child: Text(
+                  tt('setup_format_heading'),
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -502,7 +502,7 @@ class _SetupScreenState extends State<SetupScreen> {
                     ),
                 ],
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               HelpTip(
                 enabled: widget.settings.beginnerTips,
                 title: context.t(formatL10nLabel(_format)),
@@ -523,7 +523,7 @@ class _SetupScreenState extends State<SetupScreen> {
                   title: context.t('setup_commander_2p_title'),
                   body: context.t('setup_commander_2p_body'),
                 ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 key: _playerSetupKey,
                 formatInfo(_format).fixedPlayerCount
@@ -571,15 +571,15 @@ class _SetupScreenState extends State<SetupScreen> {
                 },
               ),
               if (phoneNeedFor(_count) == TablePhoneNeed.oneOrTwo) ...[
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
                 Text(
                   context.t('setup_table_phones_title'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 Text(
                   context.t('setup_table_phones_hint_68'),
                   style: TextStyle(
@@ -587,7 +587,7 @@ class _SetupScreenState extends State<SetupScreen> {
                     height: 1.3,
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Row(
                   children: [
                     Expanded(
@@ -598,7 +598,7 @@ class _SetupScreenState extends State<SetupScreen> {
                         onTap: () => setState(() => _phonePanels = 1),
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: _PhoneModePick(
                         selected: _phonePanels == 2,
@@ -621,18 +621,18 @@ class _SetupScreenState extends State<SetupScreen> {
                     ),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                    padding: EdgeInsets.fromLTRB(12, 10, 12, 10),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           context.t('setup_table_three_phones'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 16,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: 4),
                         Text(
                           context.t('setup_table_three_phones_sub'),
                           style: TextStyle(
@@ -645,7 +645,7 @@ class _SetupScreenState extends State<SetupScreen> {
                   ),
                 ),
               ],
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               for (final player in used) ...[
                 Row(
                   children: [
@@ -669,7 +669,7 @@ class _SetupScreenState extends State<SetupScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    SizedBox(width: 10),
                     Expanded(
                       child: TextField(
                         controller: _field(player.id, player.name),
@@ -689,7 +689,7 @@ class _SetupScreenState extends State<SetupScreen> {
                             '${effectiveStartingLife(baseLife: _life, handicapsEnabled: true, lifeDelta: player.handicapLifeDelta)} PV',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.w800,
                               color: accentGold,
                             ),
@@ -725,12 +725,12 @@ class _SetupScreenState extends State<SetupScreen> {
                           ];
                           if (player.commanders.isEmpty && (_damage || _tax)) {
                             player.commanders.add(
-                              _DraftCmd(id: newId('dcmd'), name: 'Commandant'),
+                              _DraftCmd(id: newId('dcmd'), name: tt('setup_default_commander')),
                             );
                           }
                         });
                       },
-                      icon: const Icon(Icons.person_search, size: 20),
+                      icon: Icon(Icons.person_search, size: 20),
                     ),
                     IconButton(
                       tooltip: context.t('setup_save_profile_tooltip'),
@@ -828,8 +828,8 @@ class _SetupScreenState extends State<SetupScreen> {
                                   textCapitalization: TextCapitalization.words,
                                   decoration: InputDecoration(
                                     labelText: player.commanders.length == 1
-                                        ? 'Commandant'
-                                        : 'Commandant ${i + 1}',
+                                        ? tt('setup_default_commander')
+                                        : tt('d_commandant_1741ad', {'v0': i + 1}),
                                     isDense: true,
                                   ),
                                   onEditingComplete: () =>
@@ -872,11 +872,11 @@ class _SetupScreenState extends State<SetupScreen> {
                                 player.commanders.add(
                                   _DraftCmd(
                                     id: newId('dcmd'),
-                                    name: 'Commandant',
+                                    name: tt('setup_default_commander'),
                                   ),
                                 );
                               }),
-                              icon: const Icon(Icons.add, size: 18),
+                              icon: Icon(Icons.add, size: 18),
                               label: Text(context.t('setup_partner_commander')),
                             ),
                           ),
@@ -890,7 +890,7 @@ class _SetupScreenState extends State<SetupScreen> {
                 data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
                 child: ExpansionTile(
                   tilePadding: EdgeInsets.zero,
-                  childrenPadding: const EdgeInsets.only(bottom: 8),
+                  childrenPadding: EdgeInsets.only(bottom: 8),
                   initiallyExpanded: _format == MatchFormat.custom,
                   title: Text(
                     tt('setup_balance_decks_title'),
@@ -987,8 +987,8 @@ class _SetupScreenState extends State<SetupScreen> {
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(context.t('setup_bounty')),
-                  subtitle: const Text(
-                    'Cartes Prime de Hors-la-loi de Croisetonnerre, du niveau 1 au 12.',
+                  subtitle: Text(
+                    tt('setup_bounty_subtitle'),
                   ),
                   value: _bounty,
                   onChanged: (value) => setState(() => _bounty = value),
@@ -1061,7 +1061,7 @@ class _SetupScreenState extends State<SetupScreen> {
                         onPressed: _poison < 30
                             ? () => setState(() => _poison++)
                             : null,
-                        icon: const Icon(Icons.add),
+                        icon: Icon(Icons.add),
                       ),
                     ],
                   ),
@@ -1088,7 +1088,7 @@ class _SetupScreenState extends State<SetupScreen> {
                   ),
                 ],
               ],
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Semantics(
                 button: true,
                 label: context.t('setup_start_game'),
@@ -1096,19 +1096,19 @@ class _SetupScreenState extends State<SetupScreen> {
                   onPressed: _start,
                   child: Text(
                     _format == MatchFormat.treachery
-                        ? tt('setup_start_treachery'): 'Lancer · tirage du premier',
+                        ? tt('setup_start_treachery'): tt('setup_start_draw_first'),
                   ),
                 ),
               ),
               if (widget.onJoinTable != null) ...[
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 OutlinedButton.icon(
                   onPressed: widget.onJoinTable,
-                  icon: const Icon(Icons.wifi_tethering),
+                  icon: Icon(Icons.wifi_tethering),
                   label: Text(context.t('setup_join_table')),
                 ),
               ],
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 tt('setup_footer_hint'),
                 textAlign: TextAlign.center,

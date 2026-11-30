@@ -119,7 +119,7 @@ class _AmountSheetState extends State<AmountSheet> {
               ),
               const SizedBox(height: 12),
               Text(
-                _typed.isEmpty ? 'Montant' : _typed,
+                _typed.isEmpty ? tt('s_montant_4dd4ce') : _typed,
                 style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
@@ -186,7 +186,7 @@ class _AmountSheetState extends State<AmountSheet> {
                               widget.onDelta(amount);
                             },
                       child: Text(
-                        amount == null ? tt('s_ajouter_18d925'): 'Ajouter $amount',
+                        amount == null ? tt('s_ajouter_18d925'): tt('d_ajouter_bc97b7', {'v0': amount}),
                       ),
                     ),
                   ),

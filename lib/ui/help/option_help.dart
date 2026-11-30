@@ -3,29 +3,29 @@ import 'package:mtg_table/l10n/tt.dart';
 
 /// Textes des bulles d’aide. Affichés seulement si l’aide débutant est allumée.
 class OptionTip {
-  const OptionTip(this.title, this.message);
+  OptionTip(this.title, this.message);
 
   final String title;
   final String message;
 }
 
 OptionTip tipPoison(int threshold) => OptionTip(
-  'Poison',
+  tt('label_poison'),
   tt('d_poison_tip', {'threshold': '$threshold'}),
 );
 
 OptionTip get tipMonarch => OptionTip(
-  'Monarque',
+  tt('label_monarch'),
   tt('s_la_couronne_c_est_le_monarque_personne_ne_l_cb23ea'),
 );
 
 OptionTip get tipTax => OptionTip(
-  'Taxe de commandant',
+  tt('setup_commander_tax'),
   tt('s_la_bourse_marquee_d_un_dollar_avec_le_triden_9da579'),
 );
 
 OptionTip get tipInitiative => OptionTip(
-  'Initiative',
+  tt('label_initiative'),
   tt('s_le_donjon_perce_d_une_fleche_vers_le_bas_c_e_c2d34d'),
 );
 
@@ -60,39 +60,37 @@ OptionTip get tipMana => OptionTip(
 );
 
 OptionTip get tipRing => OptionTip(
-  'L’Anneau vous tente',
-  'L’anneau est d’abord un filigrane, en quatre quarts. '
-      'Chaque tentation en colorie un. Quand les quatre sont pleins, '
-      'le dernier palier est atteint. + avance, − corrige.',
+  tt('s_l_anneau_vous_tente_8cd091'),
+  tt('s_l_anneau_est_d_abord_un_filigrane_en_qua_43ec9f'),
 );
 
 OptionTip get tipRad => OptionTip(
-  'Radiation',
+  tt('s_radiation_bff9b6'),
   tt('s_le_trefle_c_est_la_radiation_au_debut_de_vot_700ebf'),
 );
 
 OptionTip get tipSpeed => OptionTip(
-  'Vitesse',
+  tt('s_vitesse_7e7527'),
   tt('s_de_0_a_4_elle_monte_de_1_une_seule_fois_par_53201e'),
 );
 
 OptionTip get tipSignature => OptionTip(
-  'Sort signature',
+  tt('s_sort_signature_b13c73'),
   tt('s_format_briseur_de_serment_le_sort_choisi_ave_80788b'),
 );
 
 OptionTip get tipCustom => OptionTip(
-  'Suivi libre',
+  tt('s_suivi_libre_f8ea01'),
   tt('s_pour_un_marqueur_sans_case_prevue_les_jetons_31b21c'),
 );
 
 OptionTip get tipEndTurn => OptionTip(
-  'Fin de tour',
+  tt('end_turn'),
   tt('s_passe_la_main_au_joueur_suivant_si_vous_etes_58eb30'),
 );
 
 OptionTip get tipGear => OptionTip(
-  'Options',
+  tt('options_tooltip'),
   tt('s_chaque_option_est_un_symbole_il_reste_sombre_ed1d79'),
 );
 
@@ -113,28 +111,28 @@ OptionTip tipForStat(Stat stat, Player player) => switch (stat) {
   Stat.signature => OptionTip(player.signatureName, tipSignature.message),
 };
 
-OptionTip get tipClue => OptionTip('Indice', tt('s_jeton_indice_on_le_sacrifie_en_general_pour_bad6f6'));
-OptionTip get tipFood => OptionTip('Nourriture', tt('s_jeton_nourriture_on_le_sacrifie_en_general_p_a78f67'));
-OptionTip get tipBlood => OptionTip('Sang', tt('s_jeton_sang_on_le_sacrifie_en_general_pour_pi_078259'));
-OptionTip get tipTrail => OptionTip(tt('s_carte_a2ce94'), 'Jeton Carte, celui de l’exploration. On le sacrifie pour chercher un terrain.');
-OptionTip get tipGold => OptionTip('Or', tt('s_jeton_or_il_se_sacrifie_pour_un_mana_de_n_im_4e8e74'));
+OptionTip get tipClue => OptionTip(tt('s_indice_c1beb4'), tt('s_jeton_indice_on_le_sacrifie_en_general_pour_bad6f6'));
+OptionTip get tipFood => OptionTip(tt('s_nourriture_21b8ee'), tt('s_jeton_nourriture_on_le_sacrifie_en_general_p_a78f67'));
+OptionTip get tipBlood => OptionTip(tt('s_sang_f1d0f1'), tt('s_jeton_sang_on_le_sacrifie_en_general_pour_pi_078259'));
+OptionTip get tipTrail => OptionTip(tt('s_carte_a2ce94'), tt('s_jeton_carte_celui_de_l_exploration_on_le_f54b4b'));
+OptionTip get tipGold => OptionTip(tt('s_or_3a2d5f'), tt('s_jeton_or_il_se_sacrifie_pour_un_mana_de_n_im_4e8e74'));
 OptionTip get tipPowerstone => OptionTip(
   tt('s_pierre_de_puissance_a7c9eb'),
   tt('s_jeton_pierre_de_puissance_il_se_tape_pour_un_031e96'),
 );
 
 OptionTip get tipDayNight => OptionTip(
-  'Jour et nuit',
+  tt('tip_day_night_title'),
   tt('s_le_soleil_allume_c_est_le_jour_la_lune_allum_4b948f'),
 );
 
 OptionTip get tipPlane => OptionTip(
-  'Course planaire',
+  tt('s_course_planaire_dc323d'),
   tt('s_le_de_a_quatre_faces_vides_une_planeswalk_et_3988d9'),
 );
 
 OptionTip get tipScheme => OptionTip(
-  'Archennemi',
+  tt('s_archennemi_0b6491'),
   tt('s_un_joueur_est_l_archennemi_et_joue_des_strat_757ae5'),
 );
 
@@ -144,7 +142,7 @@ OptionTip get tipBounty => OptionTip(
 );
 
 OptionTip get tipUndo => OptionTip(
-  'Annuler',
+  tt('bar_undo'),
   tt('s_revient_d_un_cran_points_de_vie_commandant_p_17a479'),
 );
 
@@ -154,7 +152,7 @@ OptionTip get tipRedo => OptionTip(
 );
 
 OptionTip get tipHistory => OptionTip(
-  'Historique',
+  tt('bar_history'),
   tt('s_la_liste_de_ce_qui_a_ete_compte_dans_cette_p_526f49'),
 );
 
@@ -164,7 +162,7 @@ OptionTip get tipDice => OptionTip(
 );
 
 OptionTip get tipSalon => OptionTip(
-  'Salon',
+  tt('bar_salon'),
   tt('s_quitte_la_table_et_revient_a_l_ecran_de_depa_ee9a15'),
 );
 
@@ -174,12 +172,12 @@ OptionTip get tipShare => OptionTip(
 );
 
 OptionTip get tipMenu => OptionTip(
-  'Menu',
+  tt('bar_menu'),
   tt('s_joueurs_tirage_du_premier_soleil_et_lune_rec_d5a8ce'),
 );
 
 OptionTip get tipLayout => OptionTip(
-  'Disposition',
+  tt('s_disposition_d914d2'),
   tt('s_le_soleil_et_la_lune_sont_au_centre_entre_le_93b3b6'),
 );
 

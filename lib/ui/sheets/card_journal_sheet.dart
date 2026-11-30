@@ -248,19 +248,18 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
     final card = _card;
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+        padding: EdgeInsets.fromLTRB(16, 8, 16, 28),
         children: [
           Text(
             tt('s_journal_carte_jouee_e92dcd'),
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: 4),
           Text(
-            'Recherche Scryfall → suggestions d’effets → confirmation. '
-            'Les interactions complexes restent manuelles. Annuler recalcule les PV.',
+            tt('s_recherche_scryfall_suggestions_d_effets__f1d3ba'),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.65)),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           TextField(
             controller: _query,
             textInputAction: TextInputAction.search,
@@ -342,7 +341,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text(
               card.effectText.isEmpty
                   ? tt('s_pas_de_texte_d_oracle_de3b7a'): card.effectText,
@@ -372,7 +371,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
                   ),
               ],
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             Text(
               tt('s_effet_propose_6b508e'),
               style: TextStyle(fontWeight: FontWeight.w800),
@@ -412,10 +411,10 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
                 (_picked!.needsAmount ||
                     (_picked!.amount == 0 &&
                         _picked!.kind != EffectKind.noteOnly))) ...[
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Row(
                 children: [
-                  const Expanded(child: Text('Montant (X)')),
+                  Expanded(child: Text(tt('journal_amount_x'))),
                   IconButton(
                     onPressed: _amount > 1
                         ? () => setState(() => _amount--)
@@ -464,7 +463,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
             if (game.trackCommanderDamage &&
                 _picked != null &&
                 _picked!.kind == EffectKind.life) ...[
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(tt('journal_as_commander')),
@@ -492,7 +491,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
                   ],
                 ),
             ],
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             TextField(
               decoration: InputDecoration(
                 labelText: tt('s_note_facultatif_44ec2b'),
@@ -500,25 +499,25 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
               ),
               onChanged: (value) => _note = value,
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             FilledButton.icon(
               onPressed: () => _apply(),
-              icon: const Icon(Icons.check),
+              icon: Icon(Icons.check),
               label: Text(
                 _picked == null || _picked!.kind == EffectKind.noteOnly
                     ? tt('s_ajouter_au_journal_f38195'): tt('s_confirmer_et_appliquer_les_pv_d8dcab'),
               ),
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
+                minimumSize: Size.fromHeight(52),
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             OutlinedButton(
               onPressed: () => _apply(lifeOnly: true),
-              child: const Text('Journal seulement (sans toucher aux PV)'),
+              child: Text(tt('journal_only')),
             ),
           ],
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Text(
             tt('s_donnees_de_cartes_scryfall_cache_local_sur_c_ee827d'),
             textAlign: TextAlign.center,

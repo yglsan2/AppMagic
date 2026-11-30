@@ -63,7 +63,7 @@ class PlayerSheet extends StatelessWidget {
         return Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+              padding: EdgeInsets.fromLTRB(8, 4, 8, 0),
               child: Row(
                 children: [
                   IconButton(
@@ -74,7 +74,7 @@ class PlayerSheet extends StatelessWidget {
                   Expanded(
                     child: Text(
                       player.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                       ),
@@ -82,7 +82,7 @@ class PlayerSheet extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Fermer'),
+                    child: Text(tt('common_close')),
                   ),
                 ],
               ),
@@ -105,7 +105,7 @@ class PlayerSheet extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           tt('s_couleur_nom_commandants_ed6e4e'),
@@ -152,7 +152,7 @@ class PlayerSheet extends StatelessWidget {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
@@ -230,7 +230,7 @@ class PlayerSheet extends StatelessWidget {
                             tooltip: tt('s_retirer_le_dernier_3f7177'),
                             onPressed: () =>
                                 controller.removeLastCommander(playerId),
-                            icon: const Icon(Icons.person_remove),
+                            icon: Icon(Icons.person_remove),
                           ),
                         if (player.commanders.length < 4)
                           IconButton.filled(
@@ -245,7 +245,7 @@ class PlayerSheet extends StatelessWidget {
                               if (name == null) return;
                               controller.addCommander(playerId, name);
                             },
-                            icon: const Icon(Icons.person_add),
+                            icon: Icon(Icons.person_add),
                           ),
                       ],
                     ),
@@ -258,12 +258,12 @@ class PlayerSheet extends StatelessWidget {
                     const SizedBox(height: 8),
                     for (final commander in player.commanders)
                       Card(
-                        color: const Color(0xFF12151C),
-                        margin: const EdgeInsets.only(bottom: 8),
+                        color: Color(0xFF12151C),
+                        margin: EdgeInsets.only(bottom: 8),
                         child: ListTile(
                           title: Text(
                             commander.name,
-                            style: const TextStyle(fontWeight: FontWeight.w700),
+                            style: TextStyle(fontWeight: FontWeight.w700),
                           ),
                           subtitle: Text(
                             tt('d2_taxe_commander_tax_commander_casts_lance_509369', {'v0': commander.tax, 'v1': commander.casts}),
@@ -273,7 +273,7 @@ class PlayerSheet extends StatelessWidget {
                                   tooltip: 'Retirer',
                                   onPressed: () =>
                                       controller.removeCommander(commander.id),
-                                  icon: const Icon(Icons.delete_outline),
+                                  icon: Icon(Icons.delete_outline),
                                 )
                               : null,
                           onTap: () async {
@@ -289,7 +289,7 @@ class PlayerSheet extends StatelessWidget {
                       ),
                   ],
                   if (!game.sharedLife) ...[
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(tt('s_handicaps_de_deck_table_7469db')),
@@ -335,7 +335,7 @@ class PlayerSheet extends StatelessWidget {
                   if (game.archenemy)
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Archennemi (Archenemy)'),
+                      title: Text(tt('setup_archenemy')),
                       value: game.archenemyId == player.id,
                       onChanged: (value) {
                         controller.setArchenemy(value ? playerId : null);
@@ -343,7 +343,7 @@ class PlayerSheet extends StatelessWidget {
                     ),
                   if (game.format == MatchFormat.treachery &&
                       player.treacheryRole != TreacheryRole.none) ...[
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Text(
                       player.treacheryRevealed
                           ? tt('d_role_revealed', {'role': treacheryRoleLabel(player.treacheryRole)})
@@ -374,7 +374,7 @@ class PlayerSheet extends StatelessWidget {
                                     TextButton(
                                       onPressed: () =>
                                           Navigator.pop(context),
-                                      child: const Text('OK'),
+                                      child: Text('OK'),
                                     ),
                                   ],
                                 ),
@@ -401,16 +401,16 @@ class PlayerSheet extends StatelessWidget {
                     ),
                   ],
                   if (game.format == MatchFormat.oathbreaker) ...[
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Sort signature'),
+                      title: Text(tt('s_sort_signature_b13c73')),
                       subtitle: Text(player.signatureName),
-                      trailing: const Icon(Icons.edit_outlined),
+                      trailing: Icon(Icons.edit_outlined),
                       onTap: () async {
                         final name = await askName(
                           context,
-                          title: 'Sort signature',
+                          title: tt('s_sort_signature_b13c73'),
                           initial: player.signatureName,
                           hint: 'Ex. Lightning Bolt',
                         );
@@ -457,10 +457,10 @@ class PlayerSheet extends StatelessWidget {
                       ],
                     ),
                   ],
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   OutlinedButton.icon(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.check),
+                    icon: Icon(Icons.check),
                     label: Text(tt('s_retour_a_la_table_995f25')),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(48),

@@ -57,31 +57,31 @@ class _HistorySheetState extends State<HistorySheet> {
         final game = controller.game;
         final journal = _filteredJournal(controller.journal);
         return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
           children: [
             Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Historique & journal',
+                    tt('menu_history_journal'),
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                   ),
                 ),
                 IconButton(
                   tooltip: tt('s_exporter_d353b8'),
                   onPressed: _copyExport,
-                  icon: const Icon(Icons.copy_all),
+                  icon: Icon(Icons.copy_all),
                 ),
                 if (!game.tournament)
                   TextButton.icon(
                   onPressed: () =>
                       showCardJournalSheet(context, controller),
-                  icon: const Icon(Icons.style_outlined, size: 18),
+                  icon: Icon(Icons.style_outlined, size: 18),
                   label: Text(tt('s_carte_a2ce94')),
                 ),
               ],
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Text(
               tt('s_les_pv_se_recalculent_via_annuler_touchez_un_7dd7fe'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
@@ -94,8 +94,8 @@ class _HistorySheetState extends State<HistorySheet> {
                 for (final entry in [
                   (_HistoryFilter.all, tt('s_tout_4525a5')),
                   (_HistoryFilter.life, tt('s_pv_a56515')),
-                  (_HistoryFilter.cards, 'Cartes'),
-                  (_HistoryFilter.notes, 'Notes'),
+                  (_HistoryFilter.cards, tt('setup_cards')),
+                  (_HistoryFilter.notes, tt('s_notes_f4c6f8')),
                 ])
                   FilterChip(
                     label: Text(entry.$2),
@@ -134,35 +134,35 @@ class _HistorySheetState extends State<HistorySheet> {
                 (_filter == _HistoryFilter.all ||
                     _filter == _HistoryFilter.cards ||
                     _filter == _HistoryFilter.notes)) ...[
-              const Divider(),
+              Divider(),
               Text(
                 tt('s_journal_de_cartes_d1c4ef'),
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               for (final event in journal) _JournalTile(event: event),
             ],
             if (_filter == _HistoryFilter.all ||
                 _filter == _HistoryFilter.life) ...[
-              const Divider(),
-              const Text(
-                'Actions',
+              Divider(),
+              Text(
+                tt('s_actions_06df33'),
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               if (controller.historyLength == 0)
                 Text(tt('s_aucune_action_pour_le_moment_c97e06')),
               for (var index = controller.historyLength - 1; index >= 0; index--)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(controller.historyLabel(index)),
-                  trailing: const Icon(Icons.undo),
+                  trailing: Icon(Icons.undo),
                   onTap: () {
                     controller.undoSteps(controller.historyLength - index);
                   },
                 ),
             ],
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             Text(
               tt('s_cartes_scryfall_images_wizards_of_the_coast_5a1cd2'),
               textAlign: TextAlign.center,
@@ -204,10 +204,10 @@ class _JournalTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final kindLabel = switch (event.kind) {
-      JournalKind.landPlayed => 'Terrain',
+      JournalKind.landPlayed => tt('s_terrain_4ccfea'),
       JournalKind.cardPlayed => tt('s_carte_a2ce94'),
-      JournalKind.assistedEffect => 'Effet',
-      JournalKind.manualNote => 'Note',
+      JournalKind.assistedEffect => tt('s_effet_2e5392'),
+      JournalKind.manualNote => tt('s_note_3b0649'),
     };
     final time = _formatClock(event.createdAt);
     return ListTile(
@@ -220,15 +220,13 @@ class _JournalTile extends StatelessWidget {
                 width: 40,
                 height: 40,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => const Icon(Icons.style_outlined),
+                errorBuilder: (_, _, _) => Icon(Icons.style_outlined),
               ),
             )
-          : const Icon(Icons.notes),
+          : Icon(Icons.notes),
       title: Text(event.label),
       subtitle: Text(
-        '$time · $kindLabel · manche ${event.roundNumber} · tour '
-        '${event.turnCount}'
-        '${event.note == null ? '' : ' · ${event.note}'}',
+        tt('d_manche_tour_dbc5ea', {'time': time, 'kind': kindLabel, 'round': event.roundNumber, 'turn': event.turnCount, 'note': event.note == null ? '' : ' · ${event.note}'}),
       ),
     );
   }

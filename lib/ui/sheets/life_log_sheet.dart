@@ -98,7 +98,7 @@ class _LifeLogSheetState extends State<LifeLogSheet>
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Fermer',
+                    tooltip: tt('common_close'),
                     onPressed: () => Navigator.pop(context),
                     icon: const Icon(Icons.close),
                   ),
@@ -109,7 +109,7 @@ class _LifeLogSheetState extends State<LifeLogSheet>
               controller: _tabs,
               tabs: [
                 Tab(text: tt('s_points_de_vie_f51898')),
-                Tab(text: 'Commandant'),
+                Tab(text: tt('setup_default_commander')),
               ],
             ),
             SingleChildScrollView(
@@ -182,8 +182,7 @@ class _LifeEntries extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Text(
-            '${entries.length} changement${entries.length > 1 ? 's' : ''} '
-            '(récent → ancien · taps rapides fusionnés)',
+            tt('d_changement_s_r_cent_ancien_taps_rapides__04d306', {'v0': entries.length}),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.55),
               fontSize: 12,
@@ -218,8 +217,7 @@ class _LifeEntries extends StatelessWidget {
                 initial: owner == null ? '?' : playerInitial(owner.name),
                 title: entry.summary,
                 subtitle:
-                    'Manche ${entry.roundNumber} · tour ${entry.turnCount}'
-                    '${entry.reason == null ? '' : ' · ${entry.reason}'}',
+                    tt('d_manche_tour_fc15ce', {'v0': entry.roundNumber, 'v1': entry.turnCount, 'reason': entry.reason == null ? '' : ' · ${entry.reason}'}),
                 trailing: entry.deltaLabel,
                 trailingColor: tint,
               );
@@ -261,8 +259,7 @@ class _CmdEntries extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Text(
-            '${entries.length} changement${entries.length > 1 ? 's' : ''} '
-            '(récent → ancien · taps rapides fusionnés)',
+            tt('d_changement_s_r_cent_ancien_taps_rapides__04d306', {'v0': entries.length}),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.55),
               fontSize: 12,

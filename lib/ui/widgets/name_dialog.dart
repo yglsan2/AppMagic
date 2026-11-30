@@ -57,7 +57,7 @@ class _NameDialogState extends State<_NameDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text('Annuler'),
+          child: Text(tt('bar_undo')),
         ),
         FilledButton(onPressed: _submit, child: Text('OK')),
       ],
@@ -80,7 +80,7 @@ Future<bool> confirmAction(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Annuler'),
+          child: Text(tt('bar_undo')),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(true),

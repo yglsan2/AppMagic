@@ -86,31 +86,31 @@ class _RestartSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        padding: EdgeInsets.fromLTRB(20, 8, 20, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              initial == RestartKind.rematch ? 'Revanche' : tt('restart_zero'),
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+              initial == RestartKind.rematch ? tt('banner_rematch') : tt('restart_zero'),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             Text(
               tt('restart_keep_names'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             FilledButton.icon(
               onPressed: () => _run(context, RestartKind.rematch),
-              icon: const Icon(Icons.sports_esports_outlined),
-              label: const Text('Revanche'),
+              icon: Icon(Icons.sports_esports_outlined),
+              label: Text(tt('banner_rematch')),
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                backgroundColor: const Color(0xFF2F6B4F),
+                minimumSize: Size.fromHeight(52),
+                backgroundColor: Color(0xFF2F6B4F),
               ),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             Text(
               tt('s_manche_suivante_sans_tirage_automatique_vous_4d38af'),
               style: TextStyle(
@@ -118,16 +118,16 @@ class _RestartSheet extends StatelessWidget {
                 color: Colors.white.withValues(alpha: 0.55),
               ),
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             OutlinedButton.icon(
               onPressed: () => _run(context, RestartKind.zero),
-              icon: const Icon(Icons.restart_alt),
+              icon: Icon(Icons.restart_alt),
               label: Text(tt('restart_zero')),
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
+                minimumSize: Size.fromHeight(52),
               ),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             Text(
               tt('s_tout_remettre_comme_au_debut_manche_1_96bbec'),
               style: TextStyle(
@@ -135,10 +135,10 @@ class _RestartSheet extends StatelessWidget {
                 color: Colors.white.withValues(alpha: 0.55),
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Annuler'),
+              child: Text(tt('bar_undo')),
             ),
           ],
         ),
@@ -161,44 +161,44 @@ class _WhoStartsSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
+            Text(
               'Qui commence ?',
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             Text(
               tt('restart_who_starts_hint'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             FilledButton(
               onPressed: () => Navigator.pop(context, _StartChoice.keep),
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
+                minimumSize: Size.fromHeight(48),
               ),
-              child: const Text('Garder l’ordre actuel'),
+              child: Text(tt('restart_keep_order')),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             FilledButton.tonal(
               onPressed: () => Navigator.pop(context, _StartChoice.pick),
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
+                minimumSize: Size.fromHeight(48),
               ),
-              child: const Text('Choisir un joueur'),
+              child: Text(tt('restart_pick_player')),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             OutlinedButton.icon(
               onPressed: () => Navigator.pop(context, _StartChoice.draw),
-              icon: const Icon(Icons.casino_outlined),
-              label: const Text('Tirage au sort'),
+              icon: Icon(Icons.casino_outlined),
+              label: Text(tt('restart_draw')),
               style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
+                minimumSize: Size.fromHeight(48),
               ),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             TextButton.icon(
               onPressed: () => Navigator.pop(context, _StartChoice.shuffle),
-              icon: const Icon(Icons.shuffle),
+              icon: Icon(Icons.shuffle),
               label: Text(tt('s_melanger_les_places_puis_tirer_d36eb3')),
             ),
           ],
@@ -219,12 +219,12 @@ class _PickStarterSheet extends StatelessWidget {
     return SafeArea(
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+        padding: EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(8, 4, 8, 12),
             child: Text(
-              'Premier joueur',
+              tt('restart_first_player'),
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
             ),
           ),

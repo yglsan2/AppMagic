@@ -491,7 +491,7 @@ class PlayerPanel extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      'Victoire',
+                                      tt('victory'),
                                       textAlign: TextAlign.center,
                                       style: defeatHeadlineStyle(
                                         FinaleScope.styleOf(context),
@@ -706,7 +706,7 @@ class _TopBar extends StatelessWidget {
                 title: tipGear.title,
                 message: tipGear.message,
                 child: _CmdIconButton(
-                  tooltip: showTips ? '' : 'Options',
+                  tooltip: showTips ? '' : tt('options_tooltip'),
                   background: Colors.white.withValues(alpha: 0.08),
                   foreground: Colors.white,
                   icon: Icons.settings,
@@ -754,14 +754,14 @@ class _CastButton extends StatelessWidget {
     return HelpTip(
       enabled: showTips,
       longPress: false,
-      title: 'Animations',
+      title: tt('settings_animations'),
       message:
           tt('s_ce_que_ce_joueur_montre_quand_on_le_touche_s_bac682'),
       child: InkWell(
         onTap: () => _choose(context),
         child: showTips
             ? icon
-            : SeatNote(message: 'Animations de ${player.name}', child: icon),
+            : SeatNote(message: tt('d_animations_de_421160', {'v0': player.name}), child: icon),
       ),
     );
   }
@@ -769,7 +769,7 @@ class _CastButton extends StatelessWidget {
     final tone = await showSeatDialog<CastTone>(
       context,
       builder: (context) => AlertDialog(
-        title: Text('Animations de ${player.name}'),
+        title: Text(tt('d_animations_de_421160', {'v0': player.name})),
         content: SizedBox(
           width: 420,
           child: SingleChildScrollView(
@@ -781,7 +781,7 @@ class _CastButton extends StatelessWidget {
                 leading: _castLeading(choice),
                 title: Text(
                   player.cast == choice
-                      ? '${castToneLabel(choice)}  · actuel'
+                      ? tt('d_actuel_e6d41a', {'v0': castToneLabel(choice)})
                       : castToneLabel(choice),
                 ),
                 subtitle: Text(castToneHint(choice)),
@@ -1052,7 +1052,7 @@ class _SeatOptions extends StatelessWidget {
         toggle(
           tip: tipMonarch,
           kind: OptionMarkKind.crown,
-          label: 'Monarque',
+          label: tt('label_monarch'),
           active: game.monarchId == player.id,
           onTap: () {
             controller.toggleMonarch(player.id);
@@ -1063,7 +1063,7 @@ class _SeatOptions extends StatelessWidget {
         toggle(
           tip: tipInitiative,
           kind: OptionMarkKind.initiative,
-          label: 'Initiative',
+          label: tt('label_initiative'),
           active: game.initiativeId == player.id,
           onTap: () {
             controller.toggleInitiative(player.id);
@@ -1154,7 +1154,7 @@ class _SeatOptions extends StatelessWidget {
         counter(
           tip: tipRing,
           kind: OptionMarkKind.ring,
-          label: 'Anneau ${player.ring}',
+          label: tt('d_anneau_f41cb4', {'v0': player.ring}),
           value: player.ring,
           level: player.ring,
           onMinus: () {
@@ -1261,12 +1261,12 @@ class _SeatOptions extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Annuler'),
+            child: Text(tt('bar_undo')),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: TextButton.styleFrom(
-              foregroundColor: const Color(0xFFC62828),
+              foregroundColor: Color(0xFFC62828),
             ),
             child: Text(tt('s_abandonner_cb5a9c')),
           ),
@@ -1280,18 +1280,18 @@ class _SeatOptions extends StatelessWidget {
   }
 }
 String _statShort(Stat stat, Player player) => switch (stat) {
-  Stat.poison => 'Poison',
+  Stat.poison => tt('label_poison'),
   Stat.energy => tt('s_energie_c4debb'),
   Stat.experience => 'XP',
   Stat.rad => 'Rad',
-  Stat.speed => 'Vitesse',
+  Stat.speed => tt('s_vitesse_7e7527'),
   Stat.treasure => tt('s_tresors_eec8ee'),
   Stat.storm => tt('s_tempete_83afa8'),
-  Stat.clue => 'Indice',
-  Stat.food => 'Nourriture',
-  Stat.blood => 'Sang',
+  Stat.clue => tt('s_indice_c1beb4'),
+  Stat.food => tt('s_nourriture_21b8ee'),
+  Stat.blood => tt('s_sang_f1d0f1'),
   Stat.trail => tt('s_carte_a2ce94'),
-  Stat.gold => 'Or',
+  Stat.gold => tt('s_or_3a2d5f'),
   Stat.powerstone => 'Pierre',
   Stat.signature => player.signatureName,
 };
@@ -1446,8 +1446,8 @@ class _LifePad extends StatelessWidget {
                       flex: 2,
                       child: _big(
                         big: '−',
-                        fill: const Color(0xFF5C2432).withValues(alpha: 0.92),
-                        textColor: const Color(0xFFFFE4E8),
+                        fill: Color(0xFF5C2432).withValues(alpha: 0.92),
+                        textColor: Color(0xFFFFE4E8),
                         step: -1,
                         semantics: opponent
                             ? tt('d_remove_point', {'name': target.name})
@@ -1669,7 +1669,7 @@ class _CountHistory extends StatelessWidget {
             change.lifeFrom != null &&
                 change.lifeTo != null &&
                 change.lifeFrom != change.lifeTo
-            ? ' · vie ${change.lifeFrom} → ${change.lifeTo}'
+            ? tt('d_vie_0dfa6b', {'v0': change.lifeFrom, 'v1': change.lifeTo})
             : '';
         final who = change.commanderLabel.replaceFirst(RegExp(r'^Cdt '), '');
         stamped.add((
@@ -1851,7 +1851,7 @@ class _CommanderStrip extends StatelessWidget {
       return _placeEndTurn(
         turn: endTurn,
         counters: Padding(
-          padding: const EdgeInsets.only(top: 6),
+          padding: EdgeInsets.only(top: 6),
           child: Text(
             tt('s_touchez_le_nom_du_joueur_pour_ajouter_un_com_da0bbf'),
             style: TextStyle(
@@ -1876,7 +1876,7 @@ class _CommanderStrip extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(bottom: 4, left: 2),
+          padding: EdgeInsets.only(bottom: 4, left: 2),
           child: Text(
             outgoing
                 ? tt('s_commandant_enleve_1_vie_rend_295479'): tt('s_commandant_recu_enleve_rend_3c60f1'),
@@ -2059,7 +2059,7 @@ class _CmdChipState extends State<_CmdChip> {
                                 : color,
                           ),
                         ),
-                        const SizedBox(height: 14),
+                        SizedBox(height: 14),
                         // − enlève 1 point (vie comprise). + rend le point.
                         _CmdSideButton(
                           key: ValueKey('chip-minus-$defenderId-$commanderId'),
@@ -2105,7 +2105,7 @@ class _CmdChipState extends State<_CmdChip> {
                                 style: lifeStyle(64, numberColor),
                               ),
                               Text(
-                                'reste / $threshold  ·  toucher pour un montant',
+                                tt('d_reste_toucher_pour_un_montant_b52605', {'v0': threshold}),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontWeight: FontWeight.w700,
@@ -2115,19 +2115,19 @@ class _CmdChipState extends State<_CmdChip> {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12),
                         _CmdSideButton(
                           key: ValueKey('chip-plus-$defenderId-$commanderId'),
                           icon: Icons.add_rounded,
                           label: tt('s_rendre_1_b84377'),
                           tooltip: tt('s_rend_1_point_de_commandant_et_1_vie_4529ce'),
-                          foreground: const Color(0xFFE8FFF2),
-                          background: const Color(0xFF1F8A58),
+                          foreground: Color(0xFFE8FFF2),
+                          background: Color(0xFF1F8A58),
                           wide: true,
                           height: 72,
                           onTick: () => _hit(-1),
                         ),
-                        const SizedBox(height: 10),
+                        SizedBox(height: 10),
                         Text(
                           tt('s_maintenez_pour_enchainer_dehors_fermer_ee3fdf'),
                           textAlign: TextAlign.center,
@@ -2183,8 +2183,8 @@ class _CmdChipState extends State<_CmdChip> {
                           ),
                           text: '−',
                           fontSize: 22,
-                          fill: const Color(0xFF6A2A38),
-                          textColor: const Color(0xFFFFE4E8),
+                          fill: Color(0xFF6A2A38),
+                          textColor: Color(0xFFFFE4E8),
                           border: edge,
                           onTick: () => _hit(1),
                           semantics: tt('s_enlever_un_point_de_commandant_4b7cc1'),
@@ -2195,8 +2195,8 @@ class _CmdChipState extends State<_CmdChip> {
                         child: _sideBtn(
                           text: '−5',
                           fontSize: 13,
-                          fill: const Color(0xFF421824),
-                          textColor: const Color(0xFFFFE4E8),
+                          fill: Color(0xFF421824),
+                          textColor: Color(0xFFFFE4E8),
                           border: edge,
                           onTick: () => _hit(5),
                           semantics: tt('s_enlever_cinq_points_de_commandant_ce54f4'),
@@ -2322,7 +2322,7 @@ class _CmdChipState extends State<_CmdChip> {
                           text: '+',
                           fontSize: 22,
                           fill: _gainStep,
-                          textColor: const Color(0xFFE8FFF2),
+                          textColor: Color(0xFFE8FFF2),
                           border: edge,
                           onTick: () => _hit(-1),
                           semantics: tt('s_rendre_un_point_de_commandant_cfcb6f'),
@@ -2334,7 +2334,7 @@ class _CmdChipState extends State<_CmdChip> {
                           text: '+5',
                           fontSize: 13,
                           fill: _gainJump,
-                          textColor: const Color(0xFFE8FFF2),
+                          textColor: Color(0xFFE8FFF2),
                           border: edge,
                           onTick: () => _hit(-5),
                           semantics: tt('s_rendre_cinq_points_de_commandant_796feb'),
@@ -2495,7 +2495,7 @@ class _OwnLifeRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tint = playerColor(player.color);
     return Padding(
-      padding: const EdgeInsets.only(top: 2, bottom: 2),
+      padding: EdgeInsets.only(top: 2, bottom: 2),
       child: SizedBox(
         height: 64,
         child: Row(
@@ -2759,9 +2759,9 @@ class _ReceivedCommanders extends StatelessWidget {
         );
       }
     }
-    if (chips.isEmpty) return const SizedBox.shrink();
+    if (chips.isEmpty) return SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 2, bottom: 2),
+      padding: EdgeInsets.only(top: 2, bottom: 2),
       child: SizedBox(
         height: 32,
         child: Row(
@@ -2979,7 +2979,7 @@ class _ReceivedPickState extends State<_ReceivedPick> {
     final picked = await showSeatDialog<String>(
       context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Commandant'),
+        title: Text(tt('setup_default_commander')),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -3023,7 +3023,7 @@ class _ReceivedPickState extends State<_ReceivedPick> {
       note: waiting
           ? context.t('cmd_pick')
           : several
-          ? '${commanderChipLabel(hit.owner, hit.commander)} · reste $remaining'
+          ? tt('d_reste_c1a415', {'v0': commanderChipLabel(hit.owner, hit.commander), 'v1': remaining})
           : null,
       onChoose: () => _choose(context),
       onDelta: (delta) {
@@ -3090,7 +3090,7 @@ class _CmdTick extends StatelessWidget {
     final number = hint ?? (taken == null ? '—' : '$taken');
     final detail = hint != null || remaining == null
         ? null
-        : 'reste $remaining';
+        : tt('d_reste_55a1e8', {'v0': remaining});
     final warn = remaining != null && remaining! <= 6 && hint == null;
     final lethal = remaining != null && remaining! <= 0 && hint == null;
     final line = note ?? (detail == null ? number : '$number · $detail');
@@ -3702,7 +3702,7 @@ class _BandHeader extends StatelessWidget {
                 title: tipGear.title,
                 message: tipGear.message,
                 child: SeatNote(
-                  message: showTips ? '' : 'Options',
+                  message: showTips ? '' : tt('options_tooltip'),
                   child: RepeatTap(
                     repeat: false,
                     onTick: () => showCountersSheet(
@@ -3844,7 +3844,7 @@ class _TurnConsoleState extends State<_TurnConsole> {
                       selected: allOn,
                       onTap: () => _allOpponents(opponents),
                     ),
-                    const SizedBox(width: 6),
+                    SizedBox(width: 6),
                     _ModePill(
                       label: tt('s_tous_3dd16e'),
                       selected: _zone,
@@ -4123,15 +4123,15 @@ class _EndTurnButton extends StatelessWidget {
         backgroundColor: const Color(0xFFFFC14D),
         foregroundColor: const Color(0xFF1C1406),
         minimumSize: const Size(108, 36),
-        maximumSize: const Size(168, 40),
+        maximumSize: Size(168, 40),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         elevation: 4,
       ),
       onPressed: onPressed,
-      child: const Text(
-        'Fin de tour',
+      child: Text(
+        tt('end_turn'),
         maxLines: 1,
         style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
       ),
@@ -4654,7 +4654,7 @@ class _DefeatOverlayState extends State<_DefeatOverlay>
         child: FilledButton.tonal(
           style: FilledButton.styleFrom(
             visualDensity: VisualDensity.compact,
-            minimumSize: const Size(0, 36),
+            minimumSize: Size(0, 36),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           onPressed: _revive,
@@ -4678,8 +4678,8 @@ class _RevengeAsk extends StatelessWidget {
   final VoidCallback onNo;
   @override
   Widget build(BuildContext context) {
-    const question = Text(
-      'Une revanche ?',
+    final question = Text(
+      tt('rematch_ask'),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.center,
@@ -4692,9 +4692,9 @@ class _RevengeAsk extends StatelessWidget {
     final yes = TextButton(
       style: TextButton.styleFrom(
         visualDensity: VisualDensity.compact,
-        minimumSize: const Size(40, 32),
+        minimumSize: Size(40, 32),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        foregroundColor: const Color(0xFFE7C98A),
+        foregroundColor: Color(0xFFE7C98A),
       ),
       onPressed: () {
         onYes();
@@ -4704,7 +4704,7 @@ class _RevengeAsk extends StatelessWidget {
     final no = TextButton(
       style: TextButton.styleFrom(
         visualDensity: VisualDensity.compact,
-        minimumSize: const Size(40, 32),
+        minimumSize: Size(40, 32),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
       onPressed: onNo,
@@ -4726,7 +4726,7 @@ class _RevengeAsk extends StatelessWidget {
         child: banner
             ? Row(
                 children: [
-                  const Expanded(child: question),
+                  Expanded(child: question),
                   yes,
                   no,
                 ],

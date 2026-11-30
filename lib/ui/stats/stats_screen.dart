@@ -32,7 +32,7 @@ class StatsScreen extends StatelessWidget {
                 ),
               );
             },
-            icon: const Icon(Icons.bar_chart),
+            icon: Icon(Icons.bar_chart),
           ),
           if (ledger.games.isNotEmpty)
             IconButton(
@@ -48,7 +48,7 @@ class StatsScreen extends StatelessWidget {
                   ),
                 );
               },
-              icon: const Icon(Icons.table_chart_outlined),
+              icon: Icon(Icons.table_chart_outlined),
             ),
           if (ledger.games.isNotEmpty)
             TextButton(
@@ -63,7 +63,7 @@ class StatsScreen extends StatelessWidget {
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context, false),
-                        child: const Text('Annuler'),
+                        child: Text(tt('bar_undo')),
                       ),
                       FilledButton(
                         onPressed: () => Navigator.pop(context, true),
@@ -91,24 +91,23 @@ class StatsScreen extends StatelessWidget {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
-                const Text(
+                Text(
                   'Victoires',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                 ),
                 if (ledger.averageDurationSec() != null) ...[
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4),
                   Text(
                     tt('d_avg_duration', {'duration': _formatDur(ledger.averageDurationSec()!)}),
                   ),
                 ],
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 for (final record in records) ...[
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(record.name),
                     subtitle: Text(
-                      '${record.wins} victoire${record.wins > 1 ? 's' : ''} '
-                      '· ${record.games} partie${record.games > 1 ? 's' : ''}',
+                      tt('d_victoire_s_partie_s_aabe83', {'v0': record.wins, 'v1': record.games}),
                     ),
                     trailing: Text(
                       '${(record.winRate * 100).round()} %',
@@ -141,16 +140,16 @@ class StatsScreen extends StatelessWidget {
                       contentPadding: EdgeInsets.zero,
                       title: Text(commander.commander),
                       subtitle: Text(
-                        '${commander.wins}/${commander.games} avec ${commander.owner}',
+                        tt('d_avec_12c98a', {'v0': commander.wins, 'v1': commander.games, 'v2': commander.owner}),
                       ),
                       trailing: Text(
                         '${(commander.winRate * 100).round()} %',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: TextStyle(fontWeight: FontWeight.w800),
                       ),
                     ),
                 ],
                 if (duels.isNotEmpty) ...[
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Text(
                     tt('s_face_a_face_a69bef'),
                     style: TextStyle(
@@ -165,19 +164,19 @@ class StatsScreen extends StatelessWidget {
                       title: Text('${duel.a}  vs  ${duel.b}'),
                       trailing: Text(
                         '${duel.aWins} – ${duel.bWins}',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
+                        style: TextStyle(fontWeight: FontWeight.w800),
                       ),
                     ),
                 ],
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 Text(
                   tt('s_dernieres_parties_7d2cb3'),
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 for (final game in ledger.games.take(20))
                   Card(
-                    color: const Color(0xFF12151C),
+                    color: Color(0xFF12151C),
                     child: ListTile(
                       title: Text(
                         game.winner == null

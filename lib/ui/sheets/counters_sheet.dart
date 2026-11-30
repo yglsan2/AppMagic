@@ -65,9 +65,9 @@ class CountersSheet extends StatelessWidget {
           children: [
             Text(
               player.name,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             if (controller.game.trackCommanderTax)
               for (final commander in player.commanders)
                 _StatRow(
@@ -101,8 +101,8 @@ class CountersSheet extends StatelessWidget {
                     lit: controller.game.monarchId == playerId,
                     size: 32,
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(child: bubble(tipMonarch, const Text('Monarque'))),
+                  SizedBox(width: 10),
+                  Expanded(child: bubble(tipMonarch, Text(tt('label_monarch')))),
                 ],
               ),
               subtitle: Text(
@@ -120,9 +120,9 @@ class CountersSheet extends StatelessWidget {
                     lit: controller.game.initiativeId == playerId,
                     size: 32,
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   Expanded(
-                    child: bubble(tipInitiative, const Text('Initiative')),
+                    child: bubble(tipInitiative, Text(tt('label_initiative'))),
                   ),
                 ],
               ),
@@ -147,9 +147,9 @@ class CountersSheet extends StatelessWidget {
                   Stat.energy => tt('s_marqueurs_energie_gagnes_et_depenses_a_la_ma_9d4390'),
                   Stat.experience =>
                     tt('s_marqueurs_experience_souvent_a_la_mort_d_une_73f180'),
-                  Stat.clue => 'Jeton Indice.',
-                  Stat.food => 'Jeton Nourriture.',
-                  Stat.blood => 'Jeton Sang.',
+                  Stat.clue => tt('s_jeton_indice_3506d0'),
+                  Stat.food => tt('s_jeton_nourriture_2de45e'),
+                  Stat.blood => tt('s_jeton_sang_80f0a3'),
                   Stat.trail => tt('s_jeton_carte_pour_l_exploration_0bd97e'),
                   Stat.gold => tt('s_jeton_or_un_mana_de_n_importe_quelle_couleur_a152d3'),
                   Stat.powerstone =>
@@ -161,7 +161,7 @@ class CountersSheet extends StatelessWidget {
                 value: player.readStat(stat),
                 onDelta: (delta) => controller.bumpStat(playerId, stat, delta),
               ),
-            const Divider(),
+            Divider(),
             bubble(
               tipMana,
               Text(
@@ -169,7 +169,7 @@ class CountersSheet extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Text(
               tt('s_mana_flottant_vide_en_fin_de_tour_si_le_regl_84eb03'),
             ),
@@ -187,17 +187,17 @@ class CountersSheet extends StatelessWidget {
                   ),
               ],
             ),
-            const Divider(),
+            Divider(),
             Text(
               tt('s_plus_rares_577385'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Text(
               tt('s_toujours_dans_les_regles_simplement_moins_vu_1b1061'),
             ),
             _StatRow(
-              label: 'Anneau',
+              label: tt('s_anneau_1185ba'),
               note: tt('s_nombre_de_tentations_le_dernier_palier_est_a_1ad6f6'),
               tip: tips ? tipRing : null,
               mark: OptionMarkKind.ring,
@@ -215,7 +215,7 @@ class CountersSheet extends StatelessWidget {
                     lit: player.blessing,
                     size: 32,
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   Expanded(
                     child: bubble(
                       tipBlessing,
@@ -255,7 +255,7 @@ class CountersSheet extends StatelessWidget {
                 onEdit: () async {
                   final name = await askName(
                     context,
-                    title: 'Sort signature',
+                    title: tt('s_sort_signature_b13c73'),
                     initial: player.signatureName,
                   );
                   if (name == null) return;
@@ -290,12 +290,12 @@ class CountersSheet extends StatelessWidget {
                   final name = await askName(
                     context,
                     title: tt('s_nouveau_suivi_5261e2'),
-                    hint: 'Ex. indices, nourriture, sang…',
+                    hint: tt('s_ex_indices_nourriture_sang_2e4105'),
                   );
                   if (name == null) return;
                   controller.addCustom(playerId, name);
                 },
-                icon: const Icon(Icons.add),
+                icon: Icon(Icons.add),
                 label: Text(tt('s_ajouter_un_suivi_ebe20a')),
               ),
             ),

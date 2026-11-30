@@ -14,15 +14,15 @@ Future<PlayerProfile?> showPickProfileSheet(
       return SizedBox(
         height: MediaQuery.sizeOf(context).height * 0.55,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'Charger un profil',
+              Text(
+                tt('profile_pick_title'),
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               if (profiles.isEmpty)
                 Expanded(
                   child: Center(
@@ -52,7 +52,7 @@ Future<PlayerProfile?> showPickProfileSheet(
                         title: Text(profile.name),
                         subtitle: Text(
                           profile.commanders.isEmpty
-                              ? 'Sans commandant'
+                              ? tt('profile_no_commander')
                               : profile.commanders.join(' · '),
                         ),
                         onTap: () => Navigator.pop(context, profile),
@@ -75,14 +75,14 @@ Future<bool> confirmSaveProfile(
   final result = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Sauver le profil ?'),
+      title: Text(tt('profile_save_confirm_title')),
       content: Text(
-        'Enregistre « $name » (couleur, commandants, art) pour le recharger plus tard.',
+        tt('d_enregistre_couleur_commandants_art_pour__92b3ec', {'v0': name}),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Annuler'),
+          child: Text(tt('bar_undo')),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),

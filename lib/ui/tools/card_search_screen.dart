@@ -24,7 +24,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
   int _type = 0;
   int _mv = 3;
 
-  static const _types = ['creature', 'instant', 'sorcery'];
+  static final _types = ['creature', 'instant', 'sorcery'];
   static List<String> get _typeLabels => [tt('s_creature_14f0c2'), tt('s_ephemere_3c34c0'), 'Rituel'];
 
   @override
@@ -133,10 +133,10 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Outils'),
+          title: Text(tt('tools_title')),
           bottom: TabBar(
             tabs: [
-              Tab(text: 'Cartes'),
+              Tab(text: tt('setup_cards')),
               Tab(text: tt('s_hasard_6c953e')),
               Tab(text: tt('s_memo_e36fa1')),
             ],
@@ -147,7 +147,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
             Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(12),
+                  padding: EdgeInsets.all(12),
                   child: TextField(
                     controller: _query,
                     textInputAction: TextInputAction.search,
@@ -179,7 +179,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
               ],
             ),
             ListView(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(16),
               children: [
                 Text(
                   tt('s_une_carte_au_hasard_facon_momir_ou_jhoira_ch_b803c2'),
@@ -196,7 +196,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
                       ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 Row(
                   children: [
                     Text(tt('s_cout_de_mana_c7aa46')),
@@ -229,7 +229,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
               padding: EdgeInsets.all(16),
               children: [
                 _Memo(
-                  title: 'Commander',
+                  title: tt('setup_default_commander'),
                   body:
                       tt('s_chacun_commence_a_40_points_de_vie_un_joueur_593bb1'),
                 ),
@@ -239,7 +239,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
                       tt('s_partenaire_partenaire_de_amis_pour_la_vie_un_918a2b'),
                 ),
                 _Memo(
-                  title: 'Duel Commander',
+                  title: tt('format_duel_label'),
                   body:
                       tt('s_20_points_de_vie_avec_la_taxe_de_commandant_792782'),
                 ),
@@ -259,7 +259,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
                       tt('s_la_partie_passe_en_nuit_si_le_joueur_dont_c_b8f484'),
                 ),
                 _Memo(
-                  title: 'Fin de tour',
+                  title: tt('end_turn'),
                   body:
                       tt('s_quand_vous_passez_au_joueur_suivant_le_mana_6cebaf'),
                 ),
@@ -357,7 +357,7 @@ class _CardHit {
           legalBits.add(format);
         }
         if (state == 'restricted') {
-          legalBits.add('$format (restreint)');
+          legalBits.add(tt('d_restreint_7db4c7', {'v0': format}));
         }
       }
     }
@@ -405,7 +405,7 @@ class _CardTile extends StatelessWidget {
       children: [
         if (hit.image != null)
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: EdgeInsets.all(12),
             child: SafeNetworkImage(
               url: hit.image,
               height: 280,
@@ -413,7 +413,7 @@ class _CardTile extends StatelessWidget {
             ),
           ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
