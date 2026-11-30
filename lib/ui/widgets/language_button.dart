@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_table/l10n/app_lang.dart';
+import 'package:mtg_table/l10n/languages.dart';
 import 'package:mtg_table/l10n/l10n.dart';
 import 'package:mtg_table/ui/widgets/lang_flag.dart';
 
@@ -27,23 +28,23 @@ class LanguageButton extends StatelessWidget {
       onSelected: onChanged,
       offset: const Offset(0, 40),
       itemBuilder: (context) => [
-        for (final item in AppLang.supported)
+        for (final item in kLanguages)
           PopupMenuItem<AppLang>(
-            value: item,
+            value: item.lang,
             child: Row(
               children: [
-                LangFlag(lang: item, width: 30, height: 20),
+                LangFlag(lang: item.lang, width: 30, height: 20),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     item.nativeName,
                     style: TextStyle(
                       fontWeight:
-                          item == lang ? FontWeight.w800 : FontWeight.w500,
+                          item.lang == lang ? FontWeight.w800 : FontWeight.w500,
                     ),
                   ),
                 ),
-                if (item == lang)
+                if (item.lang == lang)
                   Icon(
                     Icons.check,
                     size: 18,

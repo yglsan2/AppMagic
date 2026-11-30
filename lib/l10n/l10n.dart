@@ -1,8 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:mtg_table/l10n/app_lang.dart';
-import 'package:mtg_table/l10n/catalog_en.dart';
-import 'package:mtg_table/l10n/catalog_fr.dart';
-import 'package:mtg_table/l10n/catalog_lv.dart';
+import 'package:mtg_table/l10n/catalogs.dart';
 import 'package:mtg_table/l10n/tt.dart';
 
 /// Accès aux chaînes : `L10n.of(context).t('key')` ou `context.t('key')`.
@@ -18,15 +16,9 @@ class L10n {
 
   static AppLang langOf(BuildContext context) => of(context).lang;
 
-  Map<String, String> get _map => switch (lang) {
-    AppLang.fr => catalogFr,
-    AppLang.en => catalogEn,
-    AppLang.lv => catalogLv,
-  };
-
   /// Traduit [key]. Les `{name}` du [vars] remplacent les espaces réservés.
   String t(String key, [Map<String, Object?>? vars]) {
-    var text = _map[key] ?? catalogFr[key] ?? key;
+    var text = catalogFor(lang.code)[key] ?? catalogFor('fr')[key] ?? key;
     if (vars != null) {
       for (final entry in vars.entries) {
         text = text.replaceAll('{${entry.key}}', entry.value.toString());

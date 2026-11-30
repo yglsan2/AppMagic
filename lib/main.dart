@@ -5,7 +5,7 @@ import 'package:mtg_table/app_state.dart';
 import 'package:mtg_table/data/app_log.dart';
 import 'package:mtg_table/data/repository.dart';
 import 'package:mtg_table/domain/models.dart';
-import 'package:mtg_table/l10n/app_lang.dart';
+import 'package:mtg_table/l10n/languages.dart';
 import 'package:mtg_table/l10n/tt.dart';
 import 'package:mtg_table/l10n/l10n.dart';
 import 'package:mtg_table/theme/app_theme.dart';
@@ -122,7 +122,7 @@ class _TableMtgAppState extends State<TableMtgApp> {
       theme: buildTheme(),
       locale: lang.locale,
       supportedLocales: [
-        for (final item in AppLang.supported) item.locale,
+        for (final item in kLanguages) item.locale,
       ],
       localizationsDelegates: [
         GlobalMaterialLocalizations.delegate,

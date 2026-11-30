@@ -29,6 +29,10 @@ class LangFlag extends StatelessWidget {
   }
 }
 
+bool _hasFlag(AppLang lang) => switch (lang) {
+  AppLang.fr || AppLang.en || AppLang.lv => true,
+};
+
 class _FlagPainter extends CustomPainter {
   const _FlagPainter(this.lang);
 
@@ -43,6 +47,11 @@ class _FlagPainter extends CustomPainter {
         _gb(canvas, size);
       case AppLang.lv:
         _lv(canvas, size);
+    }
+    // Toute nouvelle langue sans drapeau dessiné : fallback générique
+    // (fond sombre + code en clair), à remplacer par un vrai drapeau ensuite.
+    if (!_hasFlag(lang)) {
+      _generic(canvas, size, lang.code.toUpperCase());
     }
     // Liseré discret pour se détacher du fond sombre.
     final border = Paint()
@@ -102,6 +111,26 @@ class _FlagPainter extends CustomPainter {
     canvas.drawRect(Rect.fromCenter(center: Offset(w / 2, h / 2), width: w, height: h * 0.34), whiteCross);
     canvas.drawRect(Rect.fromCenter(center: Offset(w / 2, h / 2), width: w * 0.12, height: h), redCross);
     canvas.drawRect(Rect.fromCenter(center: Offset(w / 2, h / 2), width: w, height: h * 0.18), redCross);
+  }
+
+  void _generic(Canvas canvas, Size size, String code) {
+    final bg = Paint()..color = const Color(0xFF2A3140);
+    canvas.drawRect(Offset.zero & size, bg);
+    final tp = TextPainter(
+      text: TextSpan(
+        text: code.length > 2 ? code.substring(0, 2) : code,
+        style: TextStyle(
+          color: const Color(0xFFE8ECF4),
+          fontSize: size.height * 0.45,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(
+      canvas,
+      Offset((size.width - tp.width) / 2, (size.height - tp.height) / 2),
+    );
   }
 
   @override
