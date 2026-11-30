@@ -2871,7 +2871,10 @@ class _BandCmdStrip extends StatelessWidget {
                     owner: incoming.first.owner,
                     commander: incoming.first.commander,
                     defender: seat,
-                    label: context.t('cmd_abbrev'),
+                    label: incoming.first.owner.commanders.length > 1
+                        ? commanderChipLabel(
+                            incoming.first.owner, incoming.first.commander)
+                        : context.t('cmd_abbrev'),
                     expand: true,
                     onChoose: () => showCommanderPicker(
                           context,
@@ -2908,7 +2911,9 @@ class _BandCmdStrip extends StatelessWidget {
                       owner: hit.owner,
                       commander: hit.commander,
                       defender: seat,
-                      label: context.t('cmd_abbrev'),
+                      label: hit.owner.commanders.length > 1
+                          ? commanderChipLabel(hit.owner, hit.commander)
+                          : context.t('cmd_abbrev'),
                       onChoose: () => showCommanderPicker(
                             context,
                             controller: controller,

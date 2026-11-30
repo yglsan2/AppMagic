@@ -714,10 +714,10 @@ void main() {
       of: find.text('Ana'),
       matching: find.byType(PlayerPanel),
     ).first;
-    await tester.tap(find.descendant(of: anaPanel, matching: find.text('Cdt')).first);
+    await tester.tap(find.byKey(ValueKey('cmd-tick-${ana.id}-${kraum.id}')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('Cdt Bo · Kraum'));
+    await tester.tap(find.text('Cdt Bo · Kraum').last);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(find.byKey(ValueKey('chip-minus-${ana.id}-${kraum.id}')));
@@ -1125,11 +1125,14 @@ void main() {
     final boPanel = find
         .ancestor(of: find.text('Bo'), matching: find.byType(PlayerPanel))
         .first;
-    await tester.tap(find.descendant(of: boPanel, matching: find.text('Cdt')).first);
+    final bo = three.game.players.firstWhere((p) => p.name == 'Bo');
+    final atraxaId = ana.commanders[0].id;
+    await tester.tap(find.byKey(ValueKey('cmd-tick-${bo.id}-$atraxaId')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Cdt Ana · Atraxa'), findsOneWidget);
-    expect(find.text('Cdt Ana · 2'), findsOneWidget);
+    // Le picker liste les deux commandants d'Ana (Atraxa + Cdt 2).
+    expect(find.text('Cdt Ana · Atraxa'), findsWidgets);
+    expect(find.text('Cdt Ana · 2'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
