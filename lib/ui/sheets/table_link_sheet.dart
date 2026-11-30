@@ -310,7 +310,7 @@ class _TableLinkSheet extends StatelessWidget {
             if (link.linked && link.seats.isNotEmpty) ...[
               SizedBox(height: 8),
               Text(
-                tt('d_seats_taken', {'names': link.seats.values.map((id) => displayPlayerName(game.playerById(id).name)).join(', ')}),
+                tt('d_seats_taken', {'names': link.seats.values.map((id) => game.playerByIdOrNull(id)).whereType<Player>().map((p) => displayPlayerName(p.name)).join(', ')}),
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
               ),
             ],

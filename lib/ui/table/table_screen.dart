@@ -86,10 +86,11 @@ class _CombatCrownAsk extends StatelessWidget {
   Widget build(BuildContext context) {
     final ask = controller.combatAsk;
     if (ask == null) return const SizedBox.shrink();
-    final monarch = controller.playerById(ask.monarchId);
+    final monarch = controller.playerByIdOrNull(ask.monarchId);
+    if (monarch == null) return const SizedBox.shrink();
     final attacker = ask.attackerId == null
         ? null
-        : controller.playerById(ask.attackerId!);
+        : controller.playerByIdOrNull(ask.attackerId!);
     final opponents = [
       for (final player in controller.game.players)
         if (player.id != monarch.id && !controller.game.isDefeated(player))
@@ -2446,7 +2447,9 @@ class _SchemePanel extends StatelessWidget {
     final game = controller.game;
     final villain = game.archenemyId == null
         ? tt('s_archennemi_0b6491')
-        : displayPlayerName(game.playerById(game.archenemyId!).name);
+        : game.playerByIdOrNull(game.archenemyId!) == null
+            ? tt('s_archennemi_0b6491')
+            : displayPlayerName(game.playerByIdOrNull(game.archenemyId!)!.name);
     return Material(
       color: const Color(0xFF2A1A22),
       borderRadius: BorderRadius.circular(12),

@@ -1075,6 +1075,14 @@ class Game {
     return players.firstWhere((player) => player.id == id);
   }
 
+  /// Lookup tolérant : null si le joueur n'est plus à la table (id réseau périmé).
+  Player? playerByIdOrNull(String id) {
+    for (final player in players) {
+      if (player.id == id) return player;
+    }
+    return null;
+  }
+
   int indexOf(String id) => players.indexWhere((player) => player.id == id);
 
   int commanderRemaining(Player player, String commanderId) {

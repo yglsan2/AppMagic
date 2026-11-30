@@ -359,6 +359,9 @@ class GameController extends ChangeNotifier {
 
   Player playerById(String id) => game.playerById(id);
 
+  /// Lookup tolérant (réseau / sièges) : null au lieu d'une StateError.
+  Player? playerByIdOrNull(String id) => game.playerByIdOrNull(id);
+
   FoundCommander? findCommander(String id) {
     for (final player in game.players) {
       for (final commander in player.commanders) {
@@ -817,6 +820,8 @@ class GameController extends ChangeNotifier {
     journal.insert(0, event);
     if (journal.length > 120) journal.removeLast();
     for (final entry in lifeBefore.entries) {
+      // Joueur parti entre-temps : on ignore cette entrée (sinon StateError).
+      if (game.indexOf(entry.key) < 0) continue;
       final player = playerById(entry.key);
       if (player.life != entry.value) {
         _recordLife(
