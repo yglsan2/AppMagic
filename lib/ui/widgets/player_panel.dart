@@ -233,7 +233,7 @@ class PlayerPanel extends StatelessWidget {
         final winEpitaph = victorious
             ? FinaleScope.epitaphVictory(
                 context,
-                name: player.name,
+                name: displayPlayerName(player.name),
                 winner: game.winnerLabel() ?? displayPlayerName(player.name),
               )
             : null;
@@ -385,7 +385,7 @@ class PlayerPanel extends StatelessWidget {
                   Positioned.fill(
                     child: _DefeatOverlay(
                       playerId: player.id,
-                      playerName: player.name,
+                      playerName: displayPlayerName(player.name),
                       inks: player.inks,
                       seatColor: player.color,
                       life: player.life,
@@ -600,7 +600,7 @@ class _TopBar extends StatelessWidget {
                 radius: 12,
                 backgroundColor: active ? color : color.withValues(alpha: 0.45),
                 child: Text(
-                  playerInitial(player.name),
+                  playerTag(player.name),
                   style: TextStyle(
                     color: Colors.black.withValues(alpha: active ? 1 : 0.7),
                     fontSize: 11,
@@ -3533,7 +3533,7 @@ class _BandHeader extends StatelessWidget {
               radius: compact ? 10 : 12,
               backgroundColor: active ? color : color.withValues(alpha: 0.45),
               child: Text(
-                playerInitial(player.name),
+                playerTag(player.name),
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: compact ? 11 : 12,
@@ -4048,7 +4048,7 @@ class _OneLife extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               Text(
-                player.name,
+                displayPlayerName(player.name),
                 style: const TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 12,

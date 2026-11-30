@@ -78,6 +78,19 @@ String displayPlayerName(String name) {
   return tt('d_player_n', {'n': m.group(1)!});
 }
 
+final RegExp _embeddedNamePattern = RegExp(
+  r'\b(?:joueur|player|spēlētājs)\s*(\d+)\b',
+  caseSensitive: false,
+);
+
+/// Re-traduit dans un texte composé les noms par défaut embarqués
+/// (« Joueur 2 » -> « Player 2 ») : journaux, flashs, logs enregistrés.
+String translateEmbeddedNames(String text) {
+  return text.replaceAllMapped(_embeddedNamePattern, (m) {
+    return tt('d_player_n', {'n': m.group(1)!});
+  });
+}
+
 
 /// Mode de chronométrage.
 enum TimerMode {

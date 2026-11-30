@@ -1326,4 +1326,9 @@ const Map<String, String> catalogLv = {
   's_chaque_joueur_a_un_planeswalker_comme_co_eb0250': 'Katram spēlētājam ir planeswalker komandieris un paraksta burvestība. 20 dzīvības. Nodoklis uzkrājas, kad to izspēlē no komandas zonas. Īsākas spēles nekā klasiskais Commander.',
   'd_cdt_n': 'Kmd {n}',
   'd_rejoindre_fusionner': 'Pievienoties / apvienot',
+  's_recap_fin': 'Beigas · {names}',
+  'd_recap_derniers_coups': 'Pēdējie gājieni:',
+  'd_recap_commandants': 'Komandieri · {v0}',
+  'd_recap_plan': 'Plāns · {v0}',
+  'd_recap_de_tour': '{v0} gājiena laikā',
 };

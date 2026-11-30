@@ -21,7 +21,7 @@ String buildGameRecap({
     buf.writeln(tt('d2_vainqueur_winner_c57a38', {'winner': winner}));
   } else {
     final names = standing.map((p) => displayPlayerName(p.name)).join(', ');
-    buf.writeln('Fin · ${names.isEmpty ? '—' : names}');
+    buf.writeln(tt('s_recap_fin', {'names': names.isEmpty ? '—' : names}));
   }
   buf.writeln('');
   buf.writeln(tt('s_table_099661'));
@@ -35,12 +35,12 @@ String buildGameRecap({
     final reasonBit = lethal == null ? '' : ' · $lethal';
     final timeBit = player.timeSpentMs <= 0
         ? ''
-        : ' · ${_formatDuration(Duration(milliseconds: player.timeSpentMs))} de tour';
+        : tt('d_recap_de_tour', {'v0': _formatDuration(Duration(milliseconds: player.timeSpentMs))});
     buf.writeln('• ${displayPlayerName(player.name)}$cmdBit · $status$poisonBit$reasonBit$timeBit');
   }
   if (game.planechase) {
     buf.writeln('');
-    buf.writeln('Plan · ${game.currentPlane}');
+    buf.writeln(tt('d_recap_plan', {'v0': game.currentPlane}));
   }
   if (game.archenemy) {
     buf.writeln(tt('d2_stratageme_game_currentscheme_445f31', {'v0': game.currentScheme}));
@@ -50,7 +50,7 @@ String buildGameRecap({
   }
   if (lifeFeed.isNotEmpty) {
     buf.writeln('');
-    buf.writeln('Derniers coups :');
+    buf.writeln(tt('d_recap_derniers_coups'));
     for (final line in lifeFeed.take(8)) {
       buf.writeln('· $line');
     }
@@ -68,11 +68,11 @@ String buildArchivedRecap(ArchivedGame game) {
     tt('d2_duree_formatduration_duration_seconds_ga_42ff26', {'v0': _formatDuration(Duration(seconds: game.durationSec))}),
   );
   if (game.winner != null) {
-    buf.writeln(tt('d2_vainqueur_game_winner_8b286f', {'v0': game.winner}));
+    buf.writeln(tt('d2_vainqueur_game_winner_8b286f', {'v0': displayPlayerName(game.winner!)}));
   }
-  buf.writeln(tt('d_recap_players', {'v0': game.players.join(', ')}));
+  buf.writeln(tt('d_recap_players', {'v0': game.players.map(displayPlayerName).join(', ')}));
   if (game.commanders.isNotEmpty) {
-    buf.writeln('Commandants · ${game.commanders.join(' · ')}');
+    buf.writeln(tt('d_recap_commandants', {'v0': game.commanders.join(' · ')}));
   }
   return buf.toString();
 }

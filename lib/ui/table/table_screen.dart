@@ -310,7 +310,7 @@ class _TableScreenState extends State<TableScreen>
     final id = widget.controller.flashId;
     if (id != _seenFlash) {
       _seenFlash = id;
-      _showToast(widget.controller.flashText, const Duration(seconds: 2));
+      _showToast(translateEmbeddedNames(widget.controller.flashText), const Duration(seconds: 2));
       return;
     }
     _coachPrivate(mine);

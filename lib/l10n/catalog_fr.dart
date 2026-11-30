@@ -1326,4 +1326,9 @@ const Map<String, String> catalogFr = {
   's_chaque_joueur_a_un_planeswalker_comme_co_eb0250': 'Chaque joueur a un planeswalker comme commandant, et un sort signature. 20 points de vie. La taxe s’ajoute quand on le lance depuis la zone de commandement. Partie plus courte que le Commander.',
   'd_cdt_n': 'Cdt {n}',
   'd_rejoindre_fusionner': 'Rejoindre / fusionner',
+  's_recap_fin': 'Fin · {names}',
+  'd_recap_derniers_coups': 'Derniers coups :',
+  'd_recap_commandants': 'Commandants · {v0}',
+  'd_recap_plan': 'Plan · {v0}',
+  'd_recap_de_tour': '{v0} de tour',
 };

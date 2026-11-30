@@ -9,6 +9,7 @@ import 'package:mtg_table/domain/recap.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/sheets/card_journal_sheet.dart';
 import 'package:mtg_table/l10n/tt.dart';
+import 'package:mtg_table/domain/models.dart';
 
 Future<void> showHistorySheet(BuildContext context, GameController controller) {
   return showModalBottomSheet<void>(
@@ -224,7 +225,7 @@ class _JournalTile extends StatelessWidget {
               ),
             )
           : Icon(Icons.notes),
-      title: Text(event.label),
+      title: Text(translateEmbeddedNames(event.label)),
       subtitle: Text(
         tt('d_manche_tour_dbc5ea', {'time': time, 'kind': kindLabel, 'round': event.roundNumber, 'turn': event.turnCount, 'note': event.note == null ? '' : ' · ${event.note}'}),
       ),

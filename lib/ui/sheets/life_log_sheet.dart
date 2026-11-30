@@ -214,10 +214,10 @@ class _LifeEntries extends StatelessWidget {
                 avatarColor: owner == null
                     ? Colors.white24
                     : playerColor(owner.color),
-                initial: owner == null ? '?' : playerInitial(owner.name),
-                title: entry.summary,
+                initial: owner == null ? '?' : playerTag(owner.name),
+                title: translateEmbeddedNames(entry.summary),
                 subtitle:
-                    tt('d_manche_tour_fc15ce', {'v0': entry.roundNumber, 'v1': entry.turnCount, 'reason': entry.reason == null ? '' : ' · ${entry.reason}'}),
+                    tt('d_manche_tour_fc15ce', {'v0': entry.roundNumber, 'v1': entry.turnCount, 'reason': entry.reason == null ? '' : ' · ${translateEmbeddedNames(entry.reason!)}'}),
                 trailing: entry.deltaLabel,
                 trailingColor: tint,
               );
@@ -296,8 +296,8 @@ class _CmdEntries extends StatelessWidget {
                 avatarColor: owner == null
                     ? Colors.white24
                     : playerColor(owner.color),
-                initial: owner == null ? '?' : playerInitial(owner.name),
-                title: entry.summary,
+                initial: owner == null ? '?' : playerTag(owner.name),
+                title: translateEmbeddedNames(entry.summary),
                 subtitle:
                     tt('d2_manche_entry_roundnumber_tour_entry_turn_42c056', {'v0': entry.roundNumber, 'v1': entry.turnCount, 'v2': entry.toTaken, 'remain': remain, 'lifeBit': lifeBit}),
                 trailing: entry.deltaLabel,

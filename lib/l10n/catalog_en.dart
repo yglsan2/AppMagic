@@ -1326,4 +1326,9 @@ const Map<String, String> catalogEn = {
   's_chaque_joueur_a_un_planeswalker_comme_co_eb0250': 'Each player has a planeswalker commander and a signature spell. 20 life. The tax adds up when cast from the command zone. Shorter games than classic Commander.',
   'd_cdt_n': 'Cdr {n}',
   'd_rejoindre_fusionner': 'Join / merge',
+  's_recap_fin': 'End · {names}',
+  'd_recap_derniers_coups': 'Last moves:',
+  'd_recap_commandants': 'Commanders · {v0}',
+  'd_recap_plan': 'Plane · {v0}',
+  'd_recap_de_tour': '{v0} of turn time',
 };

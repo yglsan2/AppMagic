@@ -73,7 +73,7 @@ class PlayerSheet extends StatelessWidget {
                   ),
                   Expanded(
                     child: Text(
-                      player.name,
+                      displayPlayerName(player.name),
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -97,7 +97,7 @@ class PlayerSheet extends StatelessWidget {
                         radius: 22,
                         backgroundColor: color,
                         child: Text(
-                          playerInitial(player.name),
+                          playerTag(player.name),
                           style: TextStyle(
                             color: Colors.black,
                             fontWeight: FontWeight.w900,
@@ -119,7 +119,7 @@ class PlayerSheet extends StatelessWidget {
                           final name = await askName(
                             context,
                             title: tt('s_nom_du_joueur_169a0c'),
-                            initial: player.name,
+                            initial: displayPlayerName(player.name),
                           );
                           if (name == null) return;
                           controller.renamePlayer(playerId, name);

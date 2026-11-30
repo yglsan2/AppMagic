@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:mtg_table/domain/night_session.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/l10n/tt.dart';
+import 'package:mtg_table/domain/models.dart';
 
 Future<void> showNightStatsSheet(BuildContext context, NightSession night) {
   return showModalBottomSheet<void>(
@@ -123,7 +124,7 @@ class NightStatsSheet extends StatelessWidget {
                         ),
                       ),
                       title: Text(
-                        board[i].name,
+                        displayPlayerName(board[i].name),
                         style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                       subtitle: Text(

@@ -104,4 +104,15 @@ void main() {
     ttLang = AppLang.fr;
   });
 
+  test('translateEmbeddedNames re-traduit les noms embarqués dans un texte', () {
+    ttLang = AppLang.en;
+    expect(translateEmbeddedNames('Joueur 2 est à terre'), 'Player 2 est à terre');
+    expect(translateEmbeddedNames('Joueur1 + Player 3 reviennent'), 'Player 1 + Player 3 reviennent');
+    ttLang = AppLang.lv;
+    expect(translateEmbeddedNames('Joueur 4 sāk'), 'Spēlētājs 4 sāk');
+    // texte sans nom par défaut : inchangé
+    expect(translateEmbeddedNames('Alice gagne 5 PV'), 'Alice gagne 5 PV');
+    ttLang = AppLang.fr;
+  });
+
 }
