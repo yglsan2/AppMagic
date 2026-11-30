@@ -67,6 +67,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     try {
       settings = await repo.loadSettings();
+      ttLang = settings.lang;
       group = await repo.loadGroup();
       ledger = await repo.loadLedger();
       profiles = await repo.loadProfiles();
@@ -323,6 +324,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
 
   void updateSettings(AppSettings next) {
     settings = next;
+    ttLang = next.lang;
     match?.applyRules(next);
     notifyListeners();
     _syncWake();

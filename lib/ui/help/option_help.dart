@@ -14,84 +14,84 @@ OptionTip tipPoison(int threshold) => OptionTip(
   tt('d_poison_tip', {'threshold': '$threshold'}),
 );
 
-final tipMonarch = OptionTip(
+OptionTip get tipMonarch => OptionTip(
   'Monarque',
   tt('s_la_couronne_c_est_le_monarque_personne_ne_l_cb23ea'),
 );
 
-final tipTax = OptionTip(
+OptionTip get tipTax => OptionTip(
   'Taxe de commandant',
   tt('s_la_bourse_marquee_d_un_dollar_avec_le_triden_9da579'),
 );
 
-final tipInitiative = OptionTip(
+OptionTip get tipInitiative => OptionTip(
   'Initiative',
   tt('s_le_donjon_perce_d_une_fleche_vers_le_bas_c_e_c2d34d'),
 );
 
-final tipBlessing = OptionTip(
+OptionTip get tipBlessing => OptionTip(
   tt('label_citys_blessing'),
   tt('s_la_cite_avec_la_fleche_qui_monte_c_est_la_be_2cf422'),
 );
 
-final tipTreasure = OptionTip(
+OptionTip get tipTreasure => OptionTip(
   tt('s_tresors_eec8ee'),
   tt('s_le_coffre_c_est_le_jeton_tresor_on_en_sacrif_f63921'),
 );
 
-final tipEnergy = OptionTip(
+OptionTip get tipEnergy => OptionTip(
   tt('s_energie_c4debb'),
   tt('s_marqueurs_energie_on_les_gagne_et_on_les_dep_2233cc'),
 );
 
-final tipExperience = OptionTip(
+OptionTip get tipExperience => OptionTip(
   tt('s_experience_f21843'),
   tt('s_marqueurs_experience_ils_restent_sur_vous_so_ddb243'),
 );
 
-final tipStorm = OptionTip(
+OptionTip get tipStorm => OptionTip(
   tt('s_tempete_83afa8'),
   tt('s_la_tempete_copie_le_sort_pour_chaque_sort_de_48bf87'),
 );
 
-final tipMana = OptionTip(
+OptionTip get tipMana => OptionTip(
   tt('s_mana_flottant_64a054'),
   tt('s_mana_encore_en_reserve_w_blanc_u_bleu_b_noir_91732b'),
 );
 
-final tipRing = OptionTip(
+OptionTip get tipRing => OptionTip(
   'L’Anneau vous tente',
   'L’anneau est d’abord un filigrane, en quatre quarts. '
       'Chaque tentation en colorie un. Quand les quatre sont pleins, '
       'le dernier palier est atteint. + avance, − corrige.',
 );
 
-final tipRad = OptionTip(
+OptionTip get tipRad => OptionTip(
   'Radiation',
   tt('s_le_trefle_c_est_la_radiation_au_debut_de_vot_700ebf'),
 );
 
-final tipSpeed = OptionTip(
+OptionTip get tipSpeed => OptionTip(
   'Vitesse',
   tt('s_de_0_a_4_elle_monte_de_1_une_seule_fois_par_53201e'),
 );
 
-final tipSignature = OptionTip(
+OptionTip get tipSignature => OptionTip(
   'Sort signature',
   tt('s_format_briseur_de_serment_le_sort_choisi_ave_80788b'),
 );
 
-final tipCustom = OptionTip(
+OptionTip get tipCustom => OptionTip(
   'Suivi libre',
   tt('s_pour_un_marqueur_sans_case_prevue_les_jetons_31b21c'),
 );
 
-final tipEndTurn = OptionTip(
+OptionTip get tipEndTurn => OptionTip(
   'Fin de tour',
   tt('s_passe_la_main_au_joueur_suivant_si_vous_etes_58eb30'),
 );
 
-final tipGear = OptionTip(
+OptionTip get tipGear => OptionTip(
   'Options',
   tt('s_chaque_option_est_un_symbole_il_reste_sombre_ed1d79'),
 );
@@ -113,77 +113,77 @@ OptionTip tipForStat(Stat stat, Player player) => switch (stat) {
   Stat.signature => OptionTip(player.signatureName, tipSignature.message),
 };
 
-final tipClue = OptionTip('Indice', tt('s_jeton_indice_on_le_sacrifie_en_general_pour_bad6f6'));
-final tipFood = OptionTip('Nourriture', tt('s_jeton_nourriture_on_le_sacrifie_en_general_p_a78f67'));
-final tipBlood = OptionTip('Sang', tt('s_jeton_sang_on_le_sacrifie_en_general_pour_pi_078259'));
-final tipTrail = OptionTip(tt('s_carte_a2ce94'), 'Jeton Carte, celui de l’exploration. On le sacrifie pour chercher un terrain.');
-final tipGold = OptionTip('Or', tt('s_jeton_or_il_se_sacrifie_pour_un_mana_de_n_im_4e8e74'));
-final tipPowerstone = OptionTip(
+OptionTip get tipClue => OptionTip('Indice', tt('s_jeton_indice_on_le_sacrifie_en_general_pour_bad6f6'));
+OptionTip get tipFood => OptionTip('Nourriture', tt('s_jeton_nourriture_on_le_sacrifie_en_general_p_a78f67'));
+OptionTip get tipBlood => OptionTip('Sang', tt('s_jeton_sang_on_le_sacrifie_en_general_pour_pi_078259'));
+OptionTip get tipTrail => OptionTip(tt('s_carte_a2ce94'), 'Jeton Carte, celui de l’exploration. On le sacrifie pour chercher un terrain.');
+OptionTip get tipGold => OptionTip('Or', tt('s_jeton_or_il_se_sacrifie_pour_un_mana_de_n_im_4e8e74'));
+OptionTip get tipPowerstone => OptionTip(
   tt('s_pierre_de_puissance_a7c9eb'),
   tt('s_jeton_pierre_de_puissance_il_se_tape_pour_un_031e96'),
 );
 
-final tipDayNight = OptionTip(
+OptionTip get tipDayNight => OptionTip(
   'Jour et nuit',
   tt('s_le_soleil_allume_c_est_le_jour_la_lune_allum_4b948f'),
 );
 
-final tipPlane = OptionTip(
+OptionTip get tipPlane => OptionTip(
   'Course planaire',
   tt('s_le_de_a_quatre_faces_vides_une_planeswalk_et_3988d9'),
 );
 
-final tipScheme = OptionTip(
+OptionTip get tipScheme => OptionTip(
   'Archennemi',
   tt('s_un_joueur_est_l_archennemi_et_joue_des_strat_757ae5'),
 );
 
-final tipBounty = OptionTip(
+OptionTip get tipBounty => OptionTip(
   tt('s_chasse_a_la_prime_d90a39'),
   tt('s_chaque_joueur_a_son_contrat_reclamer_passe_a_6adf8b'),
 );
 
-final tipUndo = OptionTip(
+OptionTip get tipUndo => OptionTip(
   'Annuler',
   tt('s_revient_d_un_cran_points_de_vie_commandant_p_17a479'),
 );
 
-final tipRedo = OptionTip(
+OptionTip get tipRedo => OptionTip(
   tt('bar_redo'),
   tt('s_refait_l_action_que_vous_venez_d_annuler_fc47e5'),
 );
 
-final tipHistory = OptionTip(
+OptionTip get tipHistory => OptionTip(
   'Historique',
   tt('s_la_liste_de_ce_qui_a_ete_compte_dans_cette_p_526f49'),
 );
 
-final tipDice = OptionTip(
+OptionTip get tipDice => OptionTip(
   tt('bar_dice'),
   tt('s_des_classiques_de_planaire_course_planaire_e_9df946'),
 );
 
-final tipSalon = OptionTip(
+OptionTip get tipSalon => OptionTip(
   'Salon',
   tt('s_quitte_la_table_et_revient_a_l_ecran_de_depa_ee9a15'),
 );
 
-final tipShare = OptionTip(
+OptionTip get tipShare => OptionTip(
   tt('s_partage_entre_telephones_7ea84a'),
   tt('s_les_deux_mains_qui_se_serrent_c_est_le_parta_d96ef7'),
 );
 
-final tipMenu = OptionTip(
+OptionTip get tipMenu => OptionTip(
   'Menu',
   tt('s_joueurs_tirage_du_premier_soleil_et_lune_rec_d5a8ce'),
 );
 
-final tipLayout = OptionTip(
+OptionTip get tipLayout => OptionTip(
   'Disposition',
   tt('s_le_soleil_et_la_lune_sont_au_centre_entre_le_93b3b6'),
 );
 
-final tipAbandon = OptionTip(
+OptionTip get tipAbandon => OptionTip(
   tt('s_abandonner_cb5a9c'),
   tt('s_le_drapeau_blanc_fait_abandonner_ce_joueur_i_582fff'),
 );

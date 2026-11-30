@@ -25,7 +25,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
   int _mv = 3;
 
   static const _types = ['creature', 'instant', 'sorcery'];
-  static final _typeLabels = [tt('s_creature_14f0c2'), tt('s_ephemere_3c34c0'), 'Rituel'];
+  static List<String> get _typeLabels => [tt('s_creature_14f0c2'), tt('s_ephemere_3c34c0'), 'Rituel'];
 
   @override
   void dispose() {

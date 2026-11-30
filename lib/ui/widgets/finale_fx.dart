@@ -1103,7 +1103,7 @@ class CitedVerse {
   final String author;
 }
 
-final _victories = <CitedVerse>[
+List<CitedVerse> get _victories => <CitedVerse>[
   CitedVerse(
     tt('s_a_vaincre_sans_peril_on_triomphe_sans_gloire_7a6e04'),
     'Pierre Corneille',
@@ -1131,7 +1131,7 @@ final _victories = <CitedVerse>[
   CitedVerse('Veni, vidi, vici.', tt('s_jules_cesar_c020ae')),
 ];
 
-final _defeats = <CitedVerse>[
+List<CitedVerse> get _defeats => <CitedVerse>[
   CitedVerse(
     tt('s_seul_le_silence_est_grand_tout_le_reste_est_fb4c4a'),
     tt('s_alfred_de_vigny_35be45'),

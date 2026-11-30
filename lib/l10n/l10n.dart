@@ -59,8 +59,15 @@ class L10nProvider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ttLang = lang;
-    return _L10nScope(l10n: L10n(lang), child: child);
+    // ListenableBuilder : au changement de langue, tout l'arbre est
+    // reconstruit, donc les tt() hors BuildContext repartent aussi.
+    return ListenableBuilder(
+      listenable: langNotifier,
+      builder: (context, _) {
+        ttLang = lang;
+        return _L10nScope(l10n: L10n(lang), child: child);
+      },
+    );
   }
 }
 
