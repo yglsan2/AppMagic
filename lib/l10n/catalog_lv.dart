@@ -1331,4 +1331,10 @@ const Map<String, String> catalogLv = {
   'd_recap_commandants': 'Komandieri · {v0}',
   'd_recap_plan': 'Plāns · {v0}',
   'd_recap_de_tour': '{v0} gājiena laikā',
+  's_stats_victoires': 'Uzvaras',
+  's_stats_commandants': 'Komandieri',
+  'd_stats_winner_wins': '{winner} uzvar',
+  's_stats_planechase_tag': 'Plānu skrējiens',
+  'd_stats_vs': '{a} pret {b}',
+  'd_cdt_name': 'Kmd {name}',
 };

@@ -1331,4 +1331,10 @@ const Map<String, String> catalogEn = {
   'd_recap_commandants': 'Commanders · {v0}',
   'd_recap_plan': 'Plane · {v0}',
   'd_recap_de_tour': '{v0} of turn time',
+  's_stats_victoires': 'Wins',
+  's_stats_commandants': 'Commanders',
+  'd_stats_winner_wins': '{winner} wins',
+  's_stats_planechase_tag': 'Planechase',
+  'd_stats_vs': '{a} vs {b}',
+  'd_cdt_name': 'Cdr {name}',
 };

@@ -175,7 +175,10 @@ class _SetupScreenState extends State<SetupScreen> {
     if (existing != null) {
       // Nom par défaut (« Joueur 1 ») : re-traduit si la langue a changé.
       // Un nom personnalisé n'est jamais écrasé.
-      final translated = displayPlayerName(existing.text);
+      var translated = displayPlayerName(existing.text);
+      if (translated == existing.text) {
+        translated = displayCommanderName(existing.text);
+      }
       if (translated != existing.text) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (_fields[id] == existing &&
@@ -186,7 +189,7 @@ class _SetupScreenState extends State<SetupScreen> {
       }
       return existing;
     }
-    return _fields[id] = TextEditingController(text: displayPlayerName(text));
+    return _fields[id] = TextEditingController(text: displayCommanderName(displayPlayerName(text)));
   }
 
   void _ensureCommanders() {

@@ -93,7 +93,7 @@ class StatsScreen extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
                 Text(
-                  'Victoires',
+                  tt('s_stats_victoires'),
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                 ),
                 if (ledger.averageDurationSec() != null) ...[
@@ -133,15 +133,15 @@ class StatsScreen extends StatelessWidget {
                 if (ledger.commanderRecords().isNotEmpty) ...[
                   SizedBox(height: 8),
                   Text(
-                    'Commandants',
+                    tt('s_stats_commandants'),
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                   ),
                   for (final commander in ledger.commanderRecords().take(8))
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text(commander.commander),
+                      title: Text(displayCommanderName(commander.commander)),
                       subtitle: Text(
-                        tt('d_avec_12c98a', {'v0': commander.wins, 'v1': commander.games, 'v2': commander.owner}),
+                        tt('d_avec_12c98a', {'v0': commander.wins, 'v1': commander.games, 'v2': displayPlayerName(commander.owner)}),
                       ),
                       trailing: Text(
                         '${(commander.winRate * 100).round()} %',
@@ -162,7 +162,7 @@ class StatsScreen extends StatelessWidget {
                   for (final duel in duels)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text('${duel.a}  vs  ${duel.b}'),
+                      title: Text(tt('d_stats_vs', {'a': displayPlayerName(duel.a), 'b': displayPlayerName(duel.b)})),
                       trailing: Text(
                         '${duel.aWins} – ${duel.bWins}',
                         style: TextStyle(fontWeight: FontWeight.w800),
@@ -181,13 +181,13 @@ class StatsScreen extends StatelessWidget {
                     child: ListTile(
                       title: Text(
                         game.winner == null
-                            ? tt('s_sans_vainqueur_clair_5eb50d'): '${game.winner} gagne',
+                            ? tt('s_sans_vainqueur_clair_5eb50d'): tt('d_stats_winner_wins', {'winner': translateEmbeddedNames(game.winner!)}),
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       subtitle: Text(
-                        '${game.players.join(' · ')}\n'
+                        '${translateEmbeddedNames(game.players.join(' · '))}\n'
                         '${_formatDay(game.endedAt)}'
-                        '${game.planechase ? ' · Planechase' : ''}'
+                        '${game.planechase ? ' · ${tt('s_stats_planechase_tag')}' : ''}'
                         '${game.durationSec > 0 ? ' · ${_formatDur(game.durationSec)}' : ''}',
                       ),
                       isThreeLine: true,

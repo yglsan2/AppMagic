@@ -586,7 +586,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                 contentPadding: EdgeInsets.zero,
                 title: Text(game.winner == null ? context.t('night_no_winner') : displayPlayerName(game.winner!)),
                 subtitle: Text(
-                  '${game.format} · ${game.players.map(displayPlayerName).join(', ')}',
+                  '${archivedFormatLabel(game.format)} · ${game.players.map(displayPlayerName).join(', ')}',
                 ),
               ),
           ],

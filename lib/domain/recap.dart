@@ -26,7 +26,7 @@ String buildGameRecap({
   buf.writeln('');
   buf.writeln(tt('s_table_099661'));
   for (final player in game.players) {
-    final cmds = player.commanders.map((c) => c.name).join(' / ');
+    final cmds = player.commanders.map((c) => displayCommanderName(c.name)).join(' / ');
     final defeated = game.isDefeated(player);
     final status = defeated ? tt('s_elimine_cc0878'): '${player.life} PV';
     final cmdBit = cmds.isEmpty ? '' : ' ($cmds)';
@@ -72,7 +72,7 @@ String buildArchivedRecap(ArchivedGame game) {
   }
   buf.writeln(tt('d_recap_players', {'v0': game.players.map(displayPlayerName).join(', ')}));
   if (game.commanders.isNotEmpty) {
-    buf.writeln(tt('d_recap_commandants', {'v0': game.commanders.join(' · ')}));
+    buf.writeln(tt('d_recap_commandants', {'v0': translateEmbeddedNames(game.commanders.join(' · '))}));
   }
   return buf.toString();
 }

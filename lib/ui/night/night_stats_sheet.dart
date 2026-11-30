@@ -189,16 +189,16 @@ class NightStatsSheet extends StatelessWidget {
                       contentPadding: EdgeInsets.zero,
                       title: Text(
                         game.winner == null
-                            ? tt('s_sans_vainqueur_clair_5eb50d'): tt('d_victoire_6e60c4', {'v0': game.winner}),
+                            ? tt('s_sans_vainqueur_clair_5eb50d'): tt('d_victoire_6e60c4', {'v0': translateEmbeddedNames(game.winner!)}),
                       ),
                       subtitle: Text(
                         [
-                          game.format,
+                          archivedFormatLabel(game.format),
                           if (game.podId != null)
                             night.podById(game.podId!)?.label ?? tt('settings_view_table'),
                           '${(game.durationSec / 60).ceil()} min',
                           if (game.commanders.isNotEmpty)
-                            game.commanders.take(2).join(' · '),
+                            translateEmbeddedNames(game.commanders.take(2).join(' · ')),
                         ].join(' · '),
                       ),
                     ),

@@ -84,11 +84,33 @@ final RegExp _embeddedNamePattern = RegExp(
 );
 
 /// Re-traduit dans un texte composé les noms par défaut embarqués
-/// (« Joueur 2 » -> « Player 2 ») : journaux, flashs, logs enregistrés.
+/// (« Joueur 2 » -> « Player 2 », « Cdt 2 » -> « Cdr 2 », « Commandant » -> ...).
 String translateEmbeddedNames(String text) {
-  return text.replaceAllMapped(_embeddedNamePattern, (m) {
+  var out = text.replaceAllMapped(_embeddedNamePattern, (m) {
     return tt('d_player_n', {'n': m.group(1)!});
   });
+  out = out.replaceAllMapped(
+    RegExp(r'\b(?:cdt|cdr|kmd)\s*(\d+)\b', caseSensitive: false),
+    (m) => tt('d_cdt_n', {'n': m.group(1)!}),
+  );
+  out = out.replaceAllMapped(
+    RegExp(r'\b(?:commandant|komandieris)\b', caseSensitive: false),
+    (_) => tt('setup_default_commander'),
+  );
+  return out;
+}
+
+/// Nom de commandant par défaut (« Commandant », « Cdt 2 ») re-traduit.
+/// (« commander » anglais exclu volontairement : trop proche des textes de cartes.)
+String displayCommanderName(String name) {
+  final t = name.trim();
+  final m = RegExp(r'^(?:cdt|cdr|kmd)\s*(\d+)$', caseSensitive: false)
+      .firstMatch(t);
+  if (m != null) return tt('d_cdt_n', {'n': m.group(1)!});
+  if (RegExp(r'^(?:commandant|komandieris)$', caseSensitive: false).hasMatch(t)) {
+    return tt('setup_default_commander');
+  }
+  return name;
 }
 
 
@@ -336,6 +358,15 @@ final formatCatalog = <FormatInfo>[
 
 FormatInfo formatInfo(MatchFormat format) {
   return formatCatalog.firstWhere((info) => info.format == format);
+}
+
+/// Label traduit d'un format archivé (stocké comme nom d'enum : « commander »).
+String archivedFormatLabel(String formatName) {
+  final format = MatchFormat.values.firstWhere(
+    (f) => f.name == formatName,
+    orElse: () => MatchFormat.commander,
+  );
+  return formatInfo(format).label;
 }
 
 /// 10 par défaut. En Géant à deux têtes, ce 10 officiel n’existe pas :
@@ -1318,17 +1349,17 @@ bool isGenericCommanderName(String name) {
 String commanderChipLabel(Player owner, Commander commander) {
   final multiple = owner.commanders.length > 1;
   final generic = isGenericCommanderName(commander.name);
-  final String base;
+  final ownerName = displayPlayerName(owner.name);
   if (!multiple) {
-    base = generic ? 'Cdt ${owner.name}' : 'Cdt ${commander.name}';
-  } else {
-    final index =
-        owner.commanders.indexWhere((item) => item.id == commander.id) + 1;
-    return generic
-        ? 'Cdt ${owner.name} · $index'
-        : 'Cdt ${owner.name} · ${commander.name}';
+    return tt('d_cdt_name', {
+      'name': generic ? ownerName : displayCommanderName(commander.name),
+    });
   }
-  return base;
+  final index =
+      owner.commanders.indexWhere((item) => item.id == commander.id) + 1;
+  return generic
+      ? '${tt('d_cdt_name', {'name': ownerName})} · $index'
+      : '${tt('d_cdt_name', {'name': ownerName})} · ${displayCommanderName(commander.name)}';
 }
 
 /// Nom affiché. En Géant à deux têtes, le camp est devant le nom.

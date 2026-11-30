@@ -64,14 +64,14 @@ class CountersSheet extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
           children: [
             Text(
-              player.name,
+              displayPlayerName(player.name),
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
             SizedBox(height: 8),
             if (controller.game.trackCommanderTax)
               for (final commander in player.commanders)
                 _StatRow(
-                  label: tt('d2_taxe_commander_name_8e2bed', {'v0': commander.name}),
+                  label: tt('d2_taxe_commander_name_8e2bed', {'v0': displayCommanderName(commander.name)}),
                   note: tt('s_taxe_de_commandement_2_a_chaque_lancement_702b23'),
                   tip: tips ? tipTax : null,
                   mark: OptionMarkKind.tax,

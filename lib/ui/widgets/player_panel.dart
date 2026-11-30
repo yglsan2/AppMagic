@@ -1077,7 +1077,7 @@ class _SeatOptions extends StatelessWidget {
               tip: tipTax,
               kind: OptionMarkKind.tax,
               label: player.commanders.length == 1
-                  ? tt('d2_taxe_commander_tax_31e43a', {'v0': commander.tax}): tt('d2_taxe_shortcmd_commander_name_commander_t_bdb13f', {'v0': shortCmd(commander.name), 'v1': commander.tax}),
+                  ? tt('d2_taxe_commander_tax_31e43a', {'v0': commander.tax}): tt('d2_taxe_shortcmd_commander_name_commander_t_bdb13f', {'v0': shortCmd(displayCommanderName(commander.name)), 'v1': commander.tax}),
               value: commander.tax,
               glow: color,
               onMinus: () {
