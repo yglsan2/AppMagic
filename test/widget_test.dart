@@ -710,10 +710,6 @@ void main() {
     final ana = controller.game.players[0];
     final kraum = controller.game.players[1].commanders[0];
     final before = controller.playerById(ana.id).life;
-    final anaPanel = find.ancestor(
-      of: find.text('Ana'),
-      matching: find.byType(PlayerPanel),
-    ).first;
     await tester.tap(find.byKey(ValueKey('cmd-tick-${ana.id}-${kraum.id}')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -1122,9 +1118,6 @@ void main() {
     expect(ana.commanders[0].name, 'Atraxa');
     expect(ana.commanders[1].name, '@cmd:2');
     expect(displayCommanderName(ana.commanders[1].name), 'Cdt 2');
-    final boPanel = find
-        .ancestor(of: find.text('Bo'), matching: find.byType(PlayerPanel))
-        .first;
     final bo = three.game.players.firstWhere((p) => p.name == 'Bo');
     final atraxaId = ana.commanders[0].id;
     await tester.tap(find.byKey(ValueKey('cmd-tick-${bo.id}-$atraxaId')));

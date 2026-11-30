@@ -20,6 +20,13 @@ class ScryfallCard {
     this.priceEur,
     this.priceUsd,
     this.legalFormats = const [],
+    this.rarity,
+    this.setName,
+    this.artist,
+    this.releasedAt,
+    this.keywords = const [],
+    this.collectorNumber,
+    this.rulingsUri,
   });
 
   final String? id;
@@ -39,6 +46,13 @@ class ScryfallCard {
   final String? priceEur;
   final String? priceUsd;
   final List<String> legalFormats;
+  final String? rarity;
+  final String? setName;
+  final String? artist;
+  final String? releasedAt;
+  final List<String> keywords;
+  final String? collectorNumber;
+  final String? rulingsUri;
 
   String get priceLabel {
     final bits = <String>[];
@@ -146,6 +160,16 @@ class ScryfallCard {
       priceEur: eur,
       priceUsd: usd,
       legalFormats: legal,
+      rarity: json['rarity'] as String?,
+      setName: json['set_name'] as String?,
+      artist: json['artist'] as String?,
+      releasedAt: json['released_at'] as String?,
+      keywords: [
+        for (final k in (json['keywords'] as List? ?? []))
+          if (k is String) k,
+      ],
+      collectorNumber: json['collector_number'] as String?,
+      rulingsUri: json['rulings_uri'] as String?,
     );
   }
 

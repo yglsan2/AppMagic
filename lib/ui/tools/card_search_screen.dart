@@ -77,6 +77,15 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
               legal: card.legalLabel.isEmpty
                   ? tt('s_legalite_non_precisee_07c52f'): card.legalLabel,
               price: card.priceLabel,
+              power: card.power,
+              toughness: card.toughness,
+              rarity: card.rarity,
+              setName: card.setName,
+              artist: card.artist,
+              releasedAt: card.releasedAt,
+              keywords: card.keywords,
+              collectorNumber: card.collectorNumber,
+              rulingsUri: card.rulingsUri,
             ),
         ];
         _loading = false;
@@ -306,6 +315,15 @@ class _CardHit {
     required this.image,
     required this.legal,
     required this.price,
+    this.power,
+    this.toughness,
+    this.rarity,
+    this.setName,
+    this.artist,
+    this.releasedAt,
+    this.keywords = const [],
+    this.collectorNumber,
+    this.rulingsUri,
   });
 
   final String name;
@@ -315,6 +333,15 @@ class _CardHit {
   final String? image;
   final String legal;
   final String price;
+  final String? power;
+  final String? toughness;
+  final String? rarity;
+  final String? setName;
+  final String? artist;
+  final String? releasedAt;
+  final List<String> keywords;
+  final String? collectorNumber;
+  final String? rulingsUri;
 
   factory _CardHit.fromJson(Map<String, dynamic> json) {
     final faces = json['card_faces'];
@@ -383,14 +410,61 @@ class _CardHit {
   }
 }
 
-class _CardTile extends StatelessWidget {
+class _CardTile extends StatefulWidget {
   const _CardTile({required this.hit});
 
   final _CardHit hit;
 
   @override
+  State<_CardTile> createState() => _CardTileState();
+}
+
+class _CardTileState extends State<_CardTile> {
+  List<String>? _rulings;
+  bool _rulingsLoading = false;
+
+  Future<void> _loadRulings() async {
+    final uri = widget.hit.rulingsUri;
+    if (uri == null || uri.isEmpty || _rulings != null || _rulingsLoading) return;
+    setState(() => _rulingsLoading = true);
+    try {
+      final rulings = await fetchCardRulings(uri);
+      if (!mounted) return;
+      setState(() {
+        _rulings = rulings;
+        _rulingsLoading = false;
+      });
+    } on Object {
+      if (!mounted) return;
+      setState(() {
+        _rulings = const [];
+        _rulingsLoading = false;
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final hit = widget.hit;
+    final meta = <String>[
+      if (hit.power != null && hit.toughness != null)
+        tt('d_pt_label', {'v0': hit.power!, 'v1': hit.toughness!}),
+      if (hit.rarity != null && hit.rarity!.isNotEmpty)
+        tt('d_rarity', {'v0': hit.rarity!}),
+      if (hit.setName != null && hit.setName!.isNotEmpty)
+        tt('d_set', {'v0': hit.setName!}),
+      if (hit.artist != null && hit.artist!.isNotEmpty)
+        tt('d_artist', {'v0': hit.artist!}),
+      if (hit.releasedAt != null && hit.releasedAt!.isNotEmpty)
+        tt('d_released', {'v0': hit.releasedAt!}),
+      if (hit.collectorNumber != null && hit.collectorNumber!.isNotEmpty)
+        tt('d_collector', {'v0': hit.collectorNumber!}),
+      if (hit.keywords.isNotEmpty) tt('d_keywords', {'v0': hit.keywords.join(', ')}),
+    ];
     return ExpansionTile(
+      onExpansionChanged: (open) {
+        if (open) _loadRulings();
+      },
       title: Text(
         hit.name,
         style: const TextStyle(fontWeight: FontWeight.w800),
@@ -418,13 +492,35 @@ class _CardTile extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               [
+                if (meta.isNotEmpty) '${tt('d_card_details')} :\n${meta.join('\n')}',
                 hit.oracle,
                 if (hit.legal.isNotEmpty) tt('d_legal', {'legal': hit.legal}),
                 if (hit.price.isNotEmpty) 'Prix : ${hit.price}',
-              ].join('\n\n'),
+              ].where((s) => s.trim().isNotEmpty).join('\n\n'),
             ),
           ),
         ),
+        if (hit.rulingsUri != null && hit.rulingsUri!.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tt('d_card_rulings'),
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+                SizedBox(height: 6),
+                if (_rulingsLoading)
+                  Text(tt('s_lecture_304d18')),
+                if (_rulings != null)
+                  if (_rulings!.isEmpty)
+                    Text(tt('s_rulings_none'))
+                  else
+                    for (final r in _rulings!) Text('• $r'),
+              ],
+            ),
+          ),
       ],
     );
   }

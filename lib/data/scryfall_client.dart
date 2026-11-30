@@ -179,6 +179,25 @@ Future<List<ScryfallCard>> _searchOnce(String trimmed, int limit) async {
   ];
 }
 
+/// Rulings officiels d'une carte (uri `rulings_uri` Scryfall) :
+/// liste « date · commentaire », explications de règles détaillées.
+Future<List<String>> fetchCardRulings(String rulingsUri) async {
+  final trimmed = rulingsUri.trim();
+  if (trimmed.isEmpty) return const [];
+  final response = await withFourTriesOrNull(
+    () => scryfallGetOnce(Uri.parse(trimmed)),
+  );
+  if (response == null || response.statusCode != 200) return const [];
+  final body = _decodeMap(response.body);
+  final data = body?['data'];
+  if (data is! List) return const [];
+  return [
+    for (final raw in data)
+      if (raw is Map && raw['oracle'] is String)
+        '${raw['published_at'] ?? ''} · ${raw['oracle']}'.trim(),
+  ];
+}
+
 Future<List<ScryfallCard>> searchScryfallCards(
   String query, {
   int limit = 12,
