@@ -789,8 +789,13 @@ class _ThreatPanelShellState extends State<ThreatPanelShell>
               ],
             ),
         );
+        // La nuit, le joueur actif reste lisible : voile allégé (0.82 au lieu
+        // de 0.45), pour que ses boutons restent bien visibles.
+        final activeLit = night && widget.active && !widget.defeated;
         final dimmed = TweenAnimationBuilder<double>(
-          tween: Tween(end: night ? SkyVeil.warmNight : 1),
+          tween: Tween(
+            end: night ? (activeLit ? 0.82 : SkyVeil.warmNight) : 1,
+          ),
           duration: const Duration(milliseconds: 280),
           curve: Curves.easeOut,
           builder: (context, scale, child) {
@@ -802,8 +807,9 @@ class _ThreatPanelShellState extends State<ThreatPanelShell>
           },
           child: plate,
         );
-        // La nuit, le joueur actif garde un halo lumineux, hors voile sombre.
-        if (night && widget.active && !widget.defeated) {
+        // La nuit, le joueur actif garde un liseré lumineux discret, hors voile
+        // sombre : bord fin + ombre douce, sans recouvrir les boutons.
+        if (activeLit) {
           return Stack(
             children: [
               dimmed,
@@ -812,14 +818,14 @@ class _ThreatPanelShellState extends State<ThreatPanelShell>
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: widget.playerTint.withValues(alpha: 0.9),
-                      width: 2,
+                      color: widget.playerTint.withValues(alpha: 0.75),
+                      width: 1.5,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: widget.playerTint.withValues(alpha: 0.45),
-                        blurRadius: 22,
-                        spreadRadius: 2,
+                        color: widget.playerTint.withValues(alpha: 0.22),
+                        blurRadius: 10,
+                        spreadRadius: 0,
                       ),
                     ],
                   ),
