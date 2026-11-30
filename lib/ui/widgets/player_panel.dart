@@ -2862,7 +2862,39 @@ class _BandCmdStrip extends StatelessWidget {
             ),
           if (!received) const SizedBox(width: 6),
           Expanded(
-            child: ListView(
+            child: received && incoming.length == 1
+                ? _CmdTick(
+                    key: ValueKey(
+                        'cmd-tick-${seat.id}-${incoming.first.commander.id}'),
+                    controller: controller,
+                    haptic: haptic,
+                    owner: incoming.first.owner,
+                    commander: incoming.first.commander,
+                    defender: seat,
+                    label: context.t('cmd_abbrev'),
+                    expand: true,
+                    onChoose: () => showCommanderPicker(
+                          context,
+                          controller: controller,
+                          seat: seat,
+                          incoming: incoming,
+                        ),
+                    taken:
+                        seat.damageTaken[incoming.first.commander.id] ?? 0,
+                    remaining: game.commanderRemaining(
+                      seat,
+                      incoming.first.commander.id,
+                    ),
+                    onDelta: (delta) {
+                      controller.addCommanderDamage(
+                        defenderId: seat.id,
+                        commanderId: incoming.first.commander.id,
+                        delta: delta,
+                      );
+                      buzz(haptic);
+                    },
+                  )
+                : ListView(
               scrollDirection: Axis.horizontal,
               children: [
                 if (received)
@@ -2944,7 +2976,18 @@ class _BandCmdStrip extends StatelessWidget {
         ],
       ),
     );
-    return _placeEndTurn(counters: counters, turn: endTurn);
+    // Compteurs pleine largeur ; le bouton de fin de tour passe en dessous
+    // pour garder de grosses zones tactiles sur téléphone.
+    if (endTurn == null) return counters;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        counters,
+        const SizedBox(height: 4),
+        Align(alignment: Alignment.centerRight, child: endTurn),
+      ],
+    );
   }
 }
 /// Dialogue de choix d'un commandant adverse : libellé + compteur de dégâts.
@@ -2991,6 +3034,7 @@ class _CmdTick extends StatelessWidget {
     this.hint,
     this.label,
     this.onChoose,
+    this.expand = false,
   });
   final GameController controller;
   final bool haptic;
@@ -3003,6 +3047,8 @@ class _CmdTick extends StatelessWidget {
   final String? label;
   final VoidCallback? onChoose;
   final void Function(int delta) onDelta;
+  /// Remplit toute la largeur du bandeau (un seul commandant adverse).
+  final bool expand;
   void _openMemory(BuildContext context) {
     final who = defender;
     if (!controller.rememberCommanderLog || who == null) return;
@@ -3096,13 +3142,15 @@ class _CmdTick extends StatelessWidget {
     final middle = GestureDetector(
       onTap: onChoose ?? () => _openMemory(context),
       onLongPress: () => _openMemory(context),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: 72, maxWidth: 120),
-        child: labelBlock,
-      ),
+      child: expand
+          ? labelBlock
+          : ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 72, maxWidth: 120),
+              child: labelBlock,
+            ),
     );
     Widget row(double usedStep, {bool showJumps = true}) {
-      double w(double fallback) => fallback;
+      double w(double fallback) => expand ? usedStep : fallback;
       return DecoratedBox(
         decoration: BoxDecoration(
           color: lethal ? const Color(0xFF3A1822) : panelInk,
@@ -3112,10 +3160,10 @@ class _CmdTick extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(11),
           child: SizedBox(
-            width: null,
+            width: expand ? double.infinity : null,
             height: 44,
             child: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
               children: [
                 RepeatTap(
                   onTick: () => onDelta(1),
@@ -3163,7 +3211,7 @@ class _CmdTick extends StatelessWidget {
                       ),
                     ),
                   ),
-                middle,
+                expand ? Expanded(child: middle) : middle,
                 if (showJumps)
                   RepeatTap(
                     onTick: () => onDelta(-5),
@@ -3213,7 +3261,18 @@ class _CmdTick extends StatelessWidget {
         ),
       );
     }
-    return row(0);
+    if (!expand) return row(0);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxW = constraints.maxWidth;
+        // Si l'espace est très restreint (< 130px), masquer les boutons ±5
+        // pour éviter tout overflow et garder − / libellé / + confortables.
+        final showJumps = maxW >= 130;
+        final buttonsCount = showJumps ? 4 : 2;
+        final step = ((maxW - 44) / buttonsCount).clamp(20.0, 44.0).toDouble();
+        return row(step, showJumps: showJumps);
+      },
+    );
   }
 }
 class _BandSeat extends StatelessWidget {
