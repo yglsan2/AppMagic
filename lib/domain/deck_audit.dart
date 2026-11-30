@@ -624,8 +624,13 @@ _Reading _counsel({
       );
     }
     for (final line in curve.advice) {
-      if (line.contains('parties enregistrées') ||
-          line.contains('durent longtemps')) {
+      final low = line.toLowerCase();
+      if (low.contains('parties enregistrées') ||
+          low.contains('games recorded') ||
+          low.contains('ierakstītām') ||
+          low.contains('durent longtemps') ||
+          low.contains('run long') ||
+          low.contains('ir garas')) {
         sentences.add(line);
       }
     }
