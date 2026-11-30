@@ -234,7 +234,7 @@ class _PickStarterSheet extends StatelessWidget {
               leading: CircleAvatar(
                 backgroundColor: playerColor(players[i].color),
                 child: Text(
-                  playerInitial(players[i].name),
+                  playerTag(players[i].name),
                   style: const TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.w900,

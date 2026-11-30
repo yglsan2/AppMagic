@@ -430,7 +430,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                   ),
                 ),
                 title: Text(
-                  board[i].name,
+                  displayPlayerName(board[i].name),
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),
                 subtitle: Text(

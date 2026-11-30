@@ -768,7 +768,7 @@ class _OpponentCard extends StatelessWidget {
     final game = controller.game;
     final active = game.players[game.activeIndex].id == player.id;
     final marks = [
-      player.name,
+      displayPlayerName(player.name),
       if (active) tt('s_tour_55c40a'),
       if (player.poison > 0) tt('d_poison_8502ab', {'v0': player.poison}),
       if (game.monarchId == player.id) tt('s_monarque_f7fd4c'),

@@ -669,7 +669,7 @@ class GameController extends ChangeNotifier {
       _notify();
       return;
     }
-    final name = playerById(attackerId).name;
+    final name = displayPlayerName(playerById(attackerId).name);
     final lostName = playerById(defender).name;
     final label = wasCrown ? tt('d2_name_prend_la_couronne_82fa43', {'name': name}): tt('d2_name_prend_l_initiative_f1c61e', {'name': name});
     _commit(label, () {
@@ -1286,7 +1286,7 @@ class GameController extends ChangeNotifier {
     if (trimmed == found.commander.name && artUrl == found.commander.artUrl) {
       return;
     }
-    _commit('${found.owner.name} renomme ${found.commander.name}', () {
+    _commit(tt('d_owner_renomme_cmd', {'owner': displayPlayerName(found.owner.name), 'cmd': displayCommanderName(found.commander.name)}), () {
       found.commander.name = trimmed;
       if (artUrl != null) found.commander.artUrl = artUrl;
     });
@@ -1341,7 +1341,7 @@ class GameController extends ChangeNotifier {
   void removeCommander(String commanderId) {
     final found = findCommander(commanderId);
     if (found == null) return;
-    _commit('${found.owner.name} retire ${found.commander.name}', () {
+    _commit(tt('d_owner_retire_cmd', {'owner': displayPlayerName(found.owner.name), 'cmd': displayCommanderName(found.commander.name)}), () {
       found.owner.commanders.removeWhere(
         (commander) => commander.id == commanderId,
       );
@@ -1359,7 +1359,7 @@ class GameController extends ChangeNotifier {
     final applied = next - found.commander.casts;
     if (applied == 0) return;
     _commit(
-      tt('d2_found_owner_name_taxe_found_commander_na_bf29cf', {'v0': found.owner.name, 'v1': found.commander.name, 'v2': found.commander.tax, 'v3': next * 2}),
+      tt('d2_found_owner_name_taxe_found_commander_na_bf29cf', {'v0': displayPlayerName(found.owner.name), 'v1': displayCommanderName(found.commander.name), 'v2': found.commander.tax, 'v3': next * 2}),
       () => found.commander.casts = next,
     );
   }

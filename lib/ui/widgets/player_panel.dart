@@ -2019,7 +2019,7 @@ class _CmdChipState extends State<_CmdChip> {
                               radius: 18,
                               backgroundColor: color,
                               child: Text(
-                                playerInitial(owner.name),
+                                playerTag(owner.name),
                                 style: const TextStyle(
                                   color: Colors.black,
                                   fontWeight: FontWeight.w900,
@@ -2737,7 +2737,7 @@ class _ReceivedCommanders extends StatelessWidget {
                   radius: 9,
                   backgroundColor: color,
                   child: Text(
-                    playerInitial(owner.name),
+                    playerTag(owner.name),
                     style: const TextStyle(
                       color: Colors.black,
                       fontSize: 10,
@@ -3110,7 +3110,7 @@ class _CmdTick extends StatelessWidget {
                       radius: 7,
                       backgroundColor: color,
                       child: Text(
-                        playerInitial(owner.name),
+                        playerTag(owner.name),
                         style: const TextStyle(
                           color: Colors.black,
                           fontSize: 8,

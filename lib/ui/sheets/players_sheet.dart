@@ -64,7 +64,7 @@ class PlayersSheet extends StatelessWidget {
                 leading: CircleAvatar(
                   backgroundColor: playerColor(player.color),
                   child: Text(
-                    playerInitial(player.name),
+                    playerTag(player.name),
                     style: const TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.w800,

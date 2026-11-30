@@ -110,7 +110,7 @@ class _HistorySheetState extends State<HistorySheet> {
               const SizedBox(height: 12),
               for (final player in game.players) ...[
                 Text(
-                  player.name,
+                  displayPlayerName(player.name),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 4),

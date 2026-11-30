@@ -1337,4 +1337,6 @@ const Map<String, String> catalogLv = {
   's_stats_planechase_tag': 'Plānu skrējiens',
   'd_stats_vs': '{a} pret {b}',
   'd_cdt_name': 'Kmd {name}',
+  'd_owner_renomme_cmd': '{owner} pārdēvē {cmd}',
+  'd_owner_retire_cmd': '{owner} noņem {cmd}',
 };

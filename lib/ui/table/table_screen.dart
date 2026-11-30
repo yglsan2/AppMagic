@@ -292,7 +292,7 @@ class _TableScreenState extends State<TableScreen>
     } else if (widget.settings.beginnerTips && fresh && crown.id != _seenCrown) {
       _seenCrown = crown.id;
       _seenFlash = widget.controller.flashId;
-      final name = widget.controller.playerById(crown.gainedId).name;
+      final name = displayPlayerName(widget.controller.playerById(crown.gainedId).name);
       _toastTimer?.cancel();
       _toastTimer = Timer(Duration(seconds: 5), () {
         if (mounted) setState(() => _toast = null);
@@ -2446,7 +2446,7 @@ class _SchemePanel extends StatelessWidget {
     final game = controller.game;
     final villain = game.archenemyId == null
         ? tt('s_archennemi_0b6491')
-        : game.playerById(game.archenemyId!).name;
+        : displayPlayerName(game.playerById(game.archenemyId!).name);
     return Material(
       color: const Color(0xFF2A1A22),
       borderRadius: BorderRadius.circular(12),

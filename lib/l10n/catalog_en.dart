@@ -1337,4 +1337,6 @@ const Map<String, String> catalogEn = {
   's_stats_planechase_tag': 'Planechase',
   'd_stats_vs': '{a} vs {b}',
   'd_cdt_name': 'Cdr {name}',
+  'd_owner_renomme_cmd': '{owner} renames {cmd}',
+  'd_owner_retire_cmd': '{owner} removes {cmd}',
 };
