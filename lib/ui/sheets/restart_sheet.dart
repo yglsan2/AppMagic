@@ -3,6 +3,7 @@ import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/setup/first_player_draw.dart';
 import 'package:mtg_table/l10n/tt.dart';
+import 'package:mtg_table/domain/models.dart';
 
 enum RestartKind { zero, rematch }
 
@@ -240,7 +241,7 @@ class _PickStarterSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              title: Text(players[i].name),
+              title: Text(displayPlayerName(players[i].name)),
               onTap: () => Navigator.pop(context, i),
             ),
         ],

@@ -170,7 +170,7 @@ class _TableLinkSheet extends StatelessWidget {
               for (final peer in link.nearby)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(peer.name),
+                  title: Text(displayPlayerName(peer.name)),
                   trailing: FilledButton(
                     onPressed: () async {
                       final ok = await link.joinDirect(peer.address);
@@ -310,7 +310,7 @@ class _TableLinkSheet extends StatelessWidget {
             if (link.linked && link.seats.isNotEmpty) ...[
               SizedBox(height: 8),
               Text(
-                tt('d_seats_taken', {'names': link.seats.values.map((id) => game.playerById(id).name).join(', ')}),
+                tt('d_seats_taken', {'names': link.seats.values.map((id) => displayPlayerName(game.playerById(id).name)).join(', ')}),
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
               ),
             ],
@@ -321,14 +321,14 @@ class _TableLinkSheet extends StatelessWidget {
                 leading: CircleAvatar(
                   backgroundColor: playerColor(player.color),
                   child: Text(
-                    playerInitial(player.name),
+                    playerTag(player.name),
                     style: const TextStyle(
                       color: Colors.black,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
-                title: Text(player.name),
+                title: Text(displayPlayerName(player.name)),
                 subtitle: Text(_seatPlace(link, player.id, player.life)),
                 trailing: link.linked && !link.center
                     ? TextButton(
@@ -425,7 +425,7 @@ Future<Map<String, dynamic>?> promptJoinTable(
                   children: [
                     for (final peer in link.nearby)
                       ListTile(
-                        title: Text(peer.name),
+                        title: Text(displayPlayerName(peer.name)),
                         onTap: () => Navigator.pop(context, peer),
                       ),
                   ],
@@ -549,14 +549,14 @@ class LinkedSeatPicker extends StatelessWidget {
             leading: CircleAvatar(
               backgroundColor: playerColor(player.color),
               child: Text(
-                playerInitial(player.name),
+                playerTag(player.name),
                 style: TextStyle(
                   color: Colors.black,
                   fontWeight: FontWeight.w800,
                 ),
               ),
             ),
-            title: Text(player.name),
+            title: Text(displayPlayerName(player.name)),
             subtitle: Text('${player.life} PV'),
             trailing: FilledButton(
               onPressed: () => link.claim(player.id),
@@ -799,7 +799,7 @@ class _OpponentCard extends StatelessWidget {
                 children: [
                   Semantics(
                     button: true,
-                    label: tt('d_compteurs_de_76e6c6', {'v0': player.name}),
+                    label: tt('d_compteurs_de_76e6c6', {'v0': displayPlayerName(player.name)}),
                     excludeSemantics: true,
                     child: Row(
                     children: [
@@ -807,7 +807,7 @@ class _OpponentCard extends StatelessWidget {
                         radius: 11,
                         backgroundColor: playerColor(player.color),
                         child: Text(
-                          playerInitial(player.name),
+                          playerTag(player.name),
                           style: const TextStyle(
                             color: Colors.black,
                             fontSize: 11,
@@ -833,7 +833,7 @@ class _OpponentCard extends StatelessWidget {
                   Row(
                     children: [
                       _LifeStep(
-                        tooltip: tt('d_remove_pv', {'name': player.name}),
+                        tooltip: tt('d_remove_pv', {'name': displayPlayerName(player.name)}),
                         icon: Icons.remove,
                         onPressed: () => controller.addLife(
                           player.id,
@@ -853,7 +853,7 @@ class _OpponentCard extends StatelessWidget {
                         ),
                       ),
                       _LifeStep(
-                        tooltip: tt('d_add_pv', {'name': player.name}),
+                        tooltip: tt('d_add_pv', {'name': displayPlayerName(player.name)}),
                         icon: Icons.add,
                         onPressed: () => controller.addLife(player.id, 1),
                       ),

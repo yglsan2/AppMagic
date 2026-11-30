@@ -181,7 +181,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                           CheckboxListTile(
                             contentPadding: EdgeInsets.zero,
                             value: selected.contains(player.name),
-                            title: Text(player.name),
+                            title: Text(displayPlayerName(player.name)),
                             onChanged: (v) {
                               setModal(() {
                                 if (v == true) {
@@ -554,7 +554,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                     backgroundColor: playerColor(player.color),
                     radius: 10,
                   ),
-                  label: Text(player.name),
+                  label: Text(displayPlayerName(player.name)),
                   onDeleted: night.isOpen
                       ? () => widget.onChanged(
                           (n) => n.removePlayer(player.id),
@@ -584,9 +584,9 @@ class _NightHubScreenState extends State<NightHubScreen> {
             for (final game in night.games.take(15))
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(game.winner ?? context.t('night_no_winner')),
+                title: Text(game.winner == null ? context.t('night_no_winner') : displayPlayerName(game.winner!)),
                 subtitle: Text(
-                  '${game.format} · ${game.players.join(', ')}',
+                  '${game.format} · ${game.players.map(displayPlayerName).join(', ')}',
                 ),
               ),
           ],

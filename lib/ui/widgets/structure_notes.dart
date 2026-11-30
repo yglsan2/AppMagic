@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/play_structure.dart';
 import 'package:mtg_table/l10n/tt.dart';
+import 'package:mtg_table/domain/models.dart';
 
 class StructureNotes extends StatelessWidget {
   const StructureNotes({super.key, required this.seats});
@@ -25,7 +26,7 @@ class StructureNotes extends StatelessWidget {
         for (final seat in noted) ...[
           SizedBox(height: 8),
           Text(
-            tt('d_seat_structure', {'name': seat.name, 'lands': '${seat.lands}', 'ramp': '${seat.ramp}', 'draw': '${seat.draw}', 'creatures': '${seat.creatures}', 'threats': '${seat.threats}'}),
+            tt('d_seat_structure', {'name': displayPlayerName(seat.name), 'lands': '${seat.lands}', 'ramp': '${seat.ramp}', 'draw': '${seat.draw}', 'creatures': '${seat.creatures}', 'threats': '${seat.threats}'}),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           for (final note in seat.notes)

@@ -37,7 +37,7 @@ Future<void> endPlayerTurn(
       builder: (context) => AlertDialog(
         title: Text(context.t('monarch_end_step_title')),
         content: Text(
-          tt('d_monarch_step', {'name': active.name}),
+          tt('d_monarch_step', {'name': displayPlayerName(active.name)}),
         ),
         actions: [
           TextButton(
@@ -234,7 +234,7 @@ class PlayerPanel extends StatelessWidget {
             ? FinaleScope.epitaphVictory(
                 context,
                 name: player.name,
-                winner: game.winnerLabel() ?? player.name,
+                winner: game.winnerLabel() ?? displayPlayerName(player.name),
               )
             : null;
         final winQuote = victorious && winEpitaph == null
@@ -761,7 +761,7 @@ class _CastButton extends StatelessWidget {
         onTap: () => _choose(context),
         child: showTips
             ? icon
-            : SeatNote(message: tt('d_animations_de_421160', {'v0': player.name}), child: icon),
+            : SeatNote(message: tt('d_animations_de_421160', {'v0': displayPlayerName(player.name)}), child: icon),
       ),
     );
   }
@@ -769,7 +769,7 @@ class _CastButton extends StatelessWidget {
     final tone = await showSeatDialog<CastTone>(
       context,
       builder: (context) => AlertDialog(
-        title: Text(tt('d_animations_de_421160', {'v0': player.name})),
+        title: Text(tt('d_animations_de_421160', {'v0': displayPlayerName(player.name)})),
         content: SizedBox(
           width: 420,
           child: SingleChildScrollView(
@@ -1256,7 +1256,7 @@ class _SeatOptions extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         title: Text(tt('s_abandonner_cace60')),
         content: Text(
-          tt('d_concede', {'name': player.name}),
+          tt('d_concede', {'name': displayPlayerName(player.name)}),
         ),
         actions: [
           TextButton(
@@ -1423,7 +1423,7 @@ class _LifePad extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final opponent = target.id != seatPlayer.id;
-        final caption = opponent ? tt('d2_vie_de_target_name_138e4d', {'v0': target.name}): 'Mes PV';
+        final caption = opponent ? tt('d2_vie_de_target_name_138e4d', {'v0': displayPlayerName(target.name)}): 'Mes PV';
         final room = constraints.maxHeight;
         final histLines = room >= 220
             ? 3
@@ -1450,7 +1450,7 @@ class _LifePad extends StatelessWidget {
                         textColor: Color(0xFFFFE4E8),
                         step: -1,
                         semantics: opponent
-                            ? tt('d_remove_point', {'name': target.name})
+                            ? tt('d_remove_point', {'name': displayPlayerName(target.name)})
                             : tt('s_retirer_un_point_de_ma_vie_789bea'),
                       ),
                     ),
@@ -1499,7 +1499,7 @@ class _LifePad extends StatelessWidget {
                       ),
                       onTap: () => showAmountSheet(
                         context,
-                        title: tt('d2_pv_de_target_name_f3ba8d', {'v0': target.name}),
+                        title: tt('d2_pv_de_target_name_f3ba8d', {'v0': displayPlayerName(target.name)}),
                         subtitle: target.id == seatPlayer.id
                             ? tt('my_life_help'): tt('s_vie_de_l_adversaire_enleve_rend_0c2199'),
                         listenable: controller,
@@ -3855,7 +3855,7 @@ class _TurnConsoleState extends State<_TurnConsole> {
                       Padding(
                         padding: const EdgeInsets.only(right: 6),
                         child: _TargetPill(
-                          label: player.name,
+                          label: displayPlayerName(player.name),
                           initial: playerTag(player.name),
                           color: playerColor(player.color),
                           selected: _zone || selected.contains(player.id),
@@ -4065,7 +4065,7 @@ class _OneLife extends StatelessWidget {
             lifeKey: ValueKey('life-pad-$seatId-${player.id}'),
             onTap: () => showAmountSheet(
               context,
-              title: player.name,
+              title: displayPlayerName(player.name),
               subtitle: player.id == seatId
                   ? tt('s_tes_points_enleve_rend_92e774'): tt('s_points_de_ce_joueur_enleve_rend_ae1c25'),
               listenable: controller,

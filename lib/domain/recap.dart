@@ -20,7 +20,7 @@ String buildGameRecap({
   if (winner != null) {
     buf.writeln(tt('d2_vainqueur_winner_c57a38', {'winner': winner}));
   } else {
-    final names = standing.map((p) => p.name).join(', ');
+    final names = standing.map((p) => displayPlayerName(p.name)).join(', ');
     buf.writeln('Fin · ${names.isEmpty ? '—' : names}');
   }
   buf.writeln('');
@@ -36,7 +36,7 @@ String buildGameRecap({
     final timeBit = player.timeSpentMs <= 0
         ? ''
         : ' · ${_formatDuration(Duration(milliseconds: player.timeSpentMs))} de tour';
-    buf.writeln('• ${player.name}$cmdBit · $status$poisonBit$reasonBit$timeBit');
+    buf.writeln('• ${displayPlayerName(player.name)}$cmdBit · $status$poisonBit$reasonBit$timeBit');
   }
   if (game.planechase) {
     buf.writeln('');

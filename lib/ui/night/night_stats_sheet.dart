@@ -87,7 +87,7 @@ class NightStatsSheet extends StatelessWidget {
             child: ListView(
               children: [
                 Text(
-                  'Classement',
+                  tt('s_classement_8bf7f9'),
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
                 SizedBox(height: 4),

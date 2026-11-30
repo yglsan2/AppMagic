@@ -71,7 +71,7 @@ class PlayersSheet extends StatelessWidget {
                     ),
                   ),
                 ),
-                title: Text(player.name),
+                title: Text(displayPlayerName(player.name)),
                 subtitle: Text('${player.life} PV'),
                 trailing: IconButton(
                   tooltip: 'Retirer',

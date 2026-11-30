@@ -74,7 +74,7 @@ String playerInitial(String name) {
 /// « Joueur 3 » → « 3 », sinon la première lettre. Évite que tout le monde soit « J ».
 String playerTag(String name) {
   final match = RegExp(
-    r'^joueur\s+(\d+)$',
+    r'^(?:joueur|player|spēlētājs)\s*(\d+)$',
     caseSensitive: false,
   ).firstMatch(name.trim());
   if (match != null) return match.group(1)!;

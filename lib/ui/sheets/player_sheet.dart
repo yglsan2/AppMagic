@@ -301,7 +301,7 @@ class PlayerSheet extends StatelessWidget {
                     ),
                     if (game.handicapsEnabled) ...[
                       Text(
-                        'Niveau · ${player.name}',
+                        'Niveau · ${displayPlayerName(player.name)}',
                         style: const TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 16,
@@ -362,7 +362,7 @@ class PlayerSheet extends StatelessWidget {
                               showSeatDialog<void>(
                                 context,
                                 builder: (context) => AlertDialog(
-                                  title: Text(player.name),
+                                  title: Text(displayPlayerName(player.name)),
                                   content: Text(
                                     treacheryRoleLabel(player.treacheryRole),
                                     style: const TextStyle(

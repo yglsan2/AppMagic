@@ -361,7 +361,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
               children: [
                 for (final player in game.players)
                   ChoiceChip(
-                    label: Text(player.name),
+                    label: Text(displayPlayerName(player.name)),
                     selected: _sourceId == player.id,
                     onSelected: (_) => setState(() => _sourceId = player.id),
                     avatar: CircleAvatar(
@@ -447,7 +447,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
                 children: [
                   for (final player in game.players)
                     FilterChip(
-                      label: Text(player.name),
+                      label: Text(displayPlayerName(player.name)),
                       selected: _targets.contains(player.id),
                       onSelected: (on) => setState(() {
                         if (on) {
@@ -483,7 +483,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
                     for (final player in game.players)
                       for (final commander in player.commanders)
                         ChoiceChip(
-                          label: Text('${player.name} · ${commander.name}'),
+                          label: Text('${displayPlayerName(player.name)} · ${commander.name}'),
                           selected: _commanderId == commander.id,
                           onSelected: (_) =>
                               setState(() => _commanderId = commander.id),

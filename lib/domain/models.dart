@@ -72,7 +72,7 @@ String playerNameKey(String name) => name.trim().toLowerCase();
 /// Nom affiché : re-traduit à la volée les noms par défaut stockés dans une
 /// partie ("Joueur 3", "Player 3", "Spēlētājs 3") dans la langue courante.
 String displayPlayerName(String name) {
-  final m = RegExp(r'^(?:joueur|player|spēlētājs)\s+(\d+)$', caseSensitive: false)
+  final m = RegExp(r'^(?:joueur|player|spēlētājs)\s*(\d+)$', caseSensitive: false)
       .firstMatch(name.trim());
   if (m == null) return name;
   return tt('d_player_n', {'n': m.group(1)!});
@@ -1087,7 +1087,7 @@ class Game {
   String? winnerLabel() {
     final winners = winningPlayers();
     if (winners.isEmpty) return null;
-    return winners.map((player) => player.name).join(' & ');
+    return winners.map((player) => displayPlayerName(player.name)).join(' & ');
   }
 
   /// Bandeau quand un camp a gagné (1 joueur ou équipe Two-Headed).
@@ -1095,9 +1095,9 @@ class Game {
     final winners = winningPlayers();
     if (winners.isEmpty) return null;
     if (winners.length > 1) {
-      return tt('victory_team', {'names': winners.map((p) => p.name).join(' & ')});
+      return tt('victory_team', {'names': winners.map((p) => displayPlayerName(p.name)).join(' & ')});
     }
-    return tt('victory_solo', {'name': winners.first.name});
+    return tt('victory_solo', {'name': displayPlayerName(winners.first.name)});
   }
 
   String _commanderLabel(String commanderId) {

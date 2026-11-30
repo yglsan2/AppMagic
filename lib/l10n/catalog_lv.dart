@@ -1324,4 +1324,6 @@ const Map<String, String> catalogLv = {
   'd_poison_c3330f': ' · inde {v0}',
   's_journal_lifestack_dbe541': 'LifeStack žurnāls',
   's_chaque_joueur_a_un_planeswalker_comme_co_eb0250': 'Katram spēlētājam ir planeswalker komandieris un paraksta burvestība. 20 dzīvības. Nodoklis uzkrājas, kad to izspēlē no komandas zonas. Īsākas spēles nekā klasiskais Commander.',
+  'd_cdt_n': 'Kmd {n}',
+  'd_rejoindre_fusionner': 'Pievienoties / apvienot',
 };

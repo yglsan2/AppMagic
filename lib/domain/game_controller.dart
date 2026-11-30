@@ -533,11 +533,11 @@ class GameController extends ChangeNotifier {
   }
 
   String _groupLabel(Player player) {
-    if (!game.sharedLife) return player.name;
+    if (!game.sharedLife) return displayPlayerName(player.name);
     final team = game.indexOf(player.id) ~/ 2;
     final names = [
       for (var i = 0; i < game.players.length; i++)
-        if (i ~/ 2 == team) game.players[i].name,
+        if (i ~/ 2 == team) displayPlayerName(game.players[i].name),
     ];
     return names.join(' & ');
   }
@@ -598,7 +598,7 @@ class GameController extends ChangeNotifier {
       flash(tt('s_plus_d_initiative_691dd0'));
       return;
     }
-    flash(tt('d2_playerbyid_now_name_prend_l_initiative_1ec8ca', {'v0': playerById(now).name}));
+    flash(tt('d2_playerbyid_now_name_prend_l_initiative_1ec8ca', {'v0': displayPlayerName(playerById(now).name)}));
   }
 
   void _noteCrown(String? before, {String? lostName}) {
@@ -610,11 +610,11 @@ class GameController extends ChangeNotifier {
       crownChange = null;
       return;
     }
-    final gained = playerById(now).name;
+    final gained = displayPlayerName(playerById(now).name);
     String? lost = lostName;
     if (lost == null && before != null) {
       final index = game.players.indexWhere((player) => player.id == before);
-      if (index >= 0) lost = game.players[index].name;
+      if (index >= 0) lost = displayPlayerName(game.players[index].name);
     }
     crownAt = DateTime.now();
     crownChange = CrownChange(
@@ -707,7 +707,7 @@ class GameController extends ChangeNotifier {
     _noteCrown(monarchBefore);
     _noteInitiative(initiativeBefore, monarchBefore: monarchBefore);
     if (wasAlive && next <= 0) {
-      flash(tt('d2_player_name_est_a_terre_4dab3f', {'v0': player.name}));
+      flash(tt('d2_player_name_est_a_terre_4dab3f', {'v0': displayPlayerName(player.name)}));
     } else if (next < before &&
         (game.monarchId == player.id || game.initiativeId == player.id)) {
       _offerCombat(defenderId: player.id, dealtBy: dealtBy);
@@ -786,7 +786,7 @@ class GameController extends ChangeNotifier {
     for (final plan in plans) {
       final player = playerById(plan.id);
       if (plan.from > 0 && player.life <= 0) {
-        flash(tt('d2_player_name_est_a_terre_4dab3f', {'v0': player.name}));
+        flash(tt('d2_player_name_est_a_terre_4dab3f', {'v0': displayPlayerName(player.name)}));
       }
     }
     if (monarchDropped && game.monarchId == monarchBefore) {
@@ -923,7 +923,7 @@ class GameController extends ChangeNotifier {
     final monarchBefore = game.monarchId;
     final initiativeBefore = game.initiativeId;
     final label = plans.length == 1
-        ? tt('d2_plans_first_defender_name_plans_first_re_8722f2', {'v0': plans.first.defender.name, 'v1': plans.first.remaining, 'v2': game.commanderThreshold, 'source': source, 'v3': plans.first.lifeBefore, 'v4': plans.first.lifeAfter}): '$source · ${plans.length} adversaires '
+        ? tt('d2_plans_first_defender_name_plans_first_re_8722f2', {'v0': displayPlayerName(plans.first.defender.name), 'v1': plans.first.remaining, 'v2': game.commanderThreshold, 'source': source, 'v3': plans.first.lifeBefore, 'v4': plans.first.lifeAfter}): '$source · ${plans.length} adversaires '
             '${delta > 0 ? '+$delta' : '$delta'}';
     _commit(label, () {
       for (final plan in plans) {
@@ -986,9 +986,9 @@ class GameController extends ChangeNotifier {
         lifeTo: lifeMoved ? defender.life : null,
       );
       if (plan.remaining == 0) {
-        flash('${defender.name} hors jeu · ${plan.source}');
+        flash('${displayPlayerName(defender.name)} hors jeu · ${plan.source}');
       } else if (game.lifeLethal(defender)) {
-        flash(tt('d2_defender_name_est_a_terre_398c97', {'v0': defender.name}));
+        flash(tt('d2_defender_name_est_a_terre_398c97', {'v0': displayPlayerName(defender.name)}));
       }
     }
     final win = game.victoryBanner();
@@ -1078,7 +1078,7 @@ class GameController extends ChangeNotifier {
     }
     final beforeStart = player.startingLifeFor(game);
     _commit(
-      tt('d2_player_name_handicap_nextbracket_label_f_11c52f', {'v0': player.name, 'v1': nextBracket.label, 'v2': formatLifeDelta(nextDelta)}),
+      tt('d2_player_name_handicap_nextbracket_label_f_11c52f', {'v0': displayPlayerName(player.name), 'v1': nextBracket.label, 'v2': formatLifeDelta(nextDelta)}),
       () {
         player.deckBracket = nextBracket;
         player.handicapLifeDelta = nextDelta;
@@ -1124,7 +1124,7 @@ class GameController extends ChangeNotifier {
     final initiativeHeir = initiativeBefore == playerId
         ? _crownHeir(playerId)
         : null;
-    _commitSeat(playerId, tt('d2_player_name_quitte_la_table_68d96f', {'v0': player.name}), () {
+    _commitSeat(playerId, tt('d2_player_name_quitte_la_table_68d96f', {'v0': displayPlayerName(player.name)}), () {
       final commanderIds = [for (final c in player.commanders) c.id];
       game.players.removeAt(index);
       for (final other in game.players) {
@@ -1236,7 +1236,7 @@ class GameController extends ChangeNotifier {
     for (var i = 0; i < count; i++) {
       final raw = names[i].trim();
       resolved.add(
-        raw.isEmpty ? (count == 1 ? tt('setup_default_commander') : 'Cdt ${i + 1}') : raw,
+        raw.isEmpty ? (count == 1 ? tt('setup_default_commander') : tt('d_cdt_n', {'n': '${i + 1}'})) : raw,
       );
     }
     final unchanged = player.commanders.length == count &&
@@ -1245,8 +1245,8 @@ class GameController extends ChangeNotifier {
         );
     if (unchanged) return;
     final label = count == 1
-        ? '${player.name} : ${resolved.first}'
-        : '${player.name} : ${resolved[0]} / ${resolved[1]}';
+        ? '${displayPlayerName(player.name)} : ${resolved.first}'
+        : '${displayPlayerName(player.name)} : ${resolved[0]} / ${resolved[1]}';
     _commit(label, () {
       while (player.commanders.length < count) {
         player.commanders.add(
@@ -1273,7 +1273,7 @@ class GameController extends ChangeNotifier {
         ? tt('d_commandant_1741ad', {'v0': player.commanders.length + 1})
         : name.trim();
     final commander = Commander(id: newId('cmd'), name: label);
-    _commitSeat(playerId, tt('d_commandant_64d1cf', {'v0': player.name, 'v1': label}), () {
+    _commitSeat(playerId, tt('d_commandant_64d1cf', {'v0': displayPlayerName(player.name), 'v1': label}), () {
       player.commanders.add(commander);
     });
   }
@@ -1332,10 +1332,10 @@ class GameController extends ChangeNotifier {
       return;
     }
     _commitSeat(playerId, 
-      tt('d2_player_name_revele_treacheryrolelabel_pl_203283', {'v0': player.name, 'v1': treacheryRoleLabel(player.treacheryRole)}),
+      tt('d2_player_name_revele_treacheryrolelabel_pl_203283', {'v0': displayPlayerName(player.name), 'v1': treacheryRoleLabel(player.treacheryRole)}),
       () => player.treacheryRevealed = true,
     );
-    flash('${player.name} · ${treacheryRoleLabel(player.treacheryRole)}');
+    flash('${displayPlayerName(player.name)} · ${treacheryRoleLabel(player.treacheryRole)}');
   }
 
   void removeCommander(String commanderId) {
@@ -1368,19 +1368,19 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed == player.name) return;
-    _commitSeat(playerId, '${player.name} devient $trimmed', () => player.name = trimmed);
+    _commitSeat(playerId, '${displayPlayerName(player.name)} devient $trimmed', () => player.name = trimmed);
   }
 
   void setColor(String playerId, int color) {
     final player = playerById(playerId);
     if (player.color == color) return;
-    _commitSeat(playerId, tt('d_couleur_de_10caf0', {'v0': player.name}), () => player.color = color);
+    _commitSeat(playerId, tt('d_couleur_de_10caf0', {'v0': displayPlayerName(player.name)}), () => player.color = color);
   }
 
   void setCast(String playerId, CastTone cast) {
     final player = playerById(playerId);
     if (player.cast == cast) return;
-    _commitSeat(playerId, tt('d_animations_de_421160', {'v0': player.name}), () => player.cast = cast);
+    _commitSeat(playerId, tt('d_animations_de_421160', {'v0': displayPlayerName(player.name)}), () => player.cast = cast);
   }
 
   void setCastAll(CastTone cast) {
@@ -1403,7 +1403,7 @@ class GameController extends ChangeNotifier {
         next.every(player.inks.contains)) {
       return;
     }
-    _commitSeat(playerId, 'Couleurs de ${player.name}', () => player.inks = next);
+    _commitSeat(playerId, 'Couleurs de ${displayPlayerName(player.name)}', () => player.inks = next);
   }
 
   void bumpStat(String playerId, Stat stat, int delta) {
@@ -1416,14 +1416,14 @@ class GameController extends ChangeNotifier {
       _ => 99,
     };
     if (stat == Stat.speed && delta > 0 && player.speedGainTurn == game.turnCount) {
-      flash(tt('d2_player_name_a_deja_gagne_en_vitesse_ce_t_634dcd', {'v0': player.name}));
+      flash(tt('d2_player_name_a_deja_gagne_en_vitesse_ce_t_634dcd', {'v0': displayPlayerName(player.name)}));
       return;
     }
     final next = (current + delta).clamp(0, max);
     if (next == current) return;
     final monarchBefore = game.monarchId;
     final initiativeBefore = game.initiativeId;
-    _commitSeat(playerId, '${player.name} · ${statLabel(stat)} $current → $next', () {
+    _commitSeat(playerId, '${displayPlayerName(player.name)} · ${statLabel(stat)} $current → $next', () {
       player.writeStat(stat, next);
       if (stat == Stat.speed && next > current) {
         player.speedGainTurn = game.turnCount;
@@ -1445,7 +1445,7 @@ class GameController extends ChangeNotifier {
     final current = player.mana[color] ?? 0;
     final next = (current + delta).clamp(0, 99);
     if (next == current) return;
-    _commitSeat(playerId, '${player.name} · mana $color $current → $next', () {
+    _commitSeat(playerId, '${displayPlayerName(player.name)} · mana $color $current → $next', () {
       player.mana[color] = next;
     });
   }
@@ -1456,7 +1456,7 @@ class GameController extends ChangeNotifier {
     if (trimmed.isEmpty) return;
     final counter = NamedCounter(id: newId('cnt'), name: trimmed);
     _commitSeat(playerId, 
-      '${player.name} · suivi $trimmed',
+      '${displayPlayerName(player.name)} · suivi $trimmed',
       () => player.custom.add(counter),
     );
   }
@@ -1471,7 +1471,7 @@ class GameController extends ChangeNotifier {
     final counter = player.custom[index];
     final next = (counter.value + delta).clamp(0, 99);
     if (next == counter.value) return;
-    _commitSeat(playerId, '${player.name} · ${counter.name} ${counter.value} → $next', () {
+    _commitSeat(playerId, '${displayPlayerName(player.name)} · ${counter.name} ${counter.value} → $next', () {
       counter.value = next;
     });
   }
@@ -1483,7 +1483,7 @@ class GameController extends ChangeNotifier {
     );
     if (index < 0) return;
     final name = player.custom[index].name;
-    _commitSeat(playerId, '${player.name} retire $name', () {
+    _commitSeat(playerId, '${displayPlayerName(player.name)} retire $name', () {
       player.custom.removeAt(index);
     });
   }
@@ -1492,14 +1492,14 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final next = value.clamp(0, 4);
     if (next == player.ring) return;
-    _commitSeat(playerId, tt('d_anneau_081d98', {'v0': player.name, 'v1': next}), () => player.ring = next);
+    _commitSeat(playerId, tt('d_anneau_081d98', {'v0': displayPlayerName(player.name), 'v1': next}), () => player.ring = next);
   }
 
   void toggleBlessing(String playerId) {
     final player = playerById(playerId);
     // La bénédiction ne se retire pas une fois acquise (CR 702.153).
     if (player.blessing) return;
-    _commitSeat(playerId, tt('d2_player_name_a_la_benediction_b6d68a', {'v0': player.name}), () => player.blessing = true);
+    _commitSeat(playerId, tt('d2_player_name_a_la_benediction_b6d68a', {'v0': displayPlayerName(player.name)}), () => player.blessing = true);
   }
 
   void toggleMonarch(String playerId) {
@@ -1511,7 +1511,7 @@ class GameController extends ChangeNotifier {
       combatAsk = null;
       return;
     }
-    _commitSeat(playerId, tt('d2_monarque_player_name_241ac2', {'v0': player.name}), () => game.monarchId = playerId);
+    _commitSeat(playerId, tt('d2_monarque_player_name_241ac2', {'v0': displayPlayerName(player.name)}), () => game.monarchId = playerId);
     _noteCrown(before);
   }
 
@@ -1523,10 +1523,10 @@ class GameController extends ChangeNotifier {
       return;
     }
     _commitSeat(playerId, 
-      tt('d2_initiative_player_name_9ad41f', {'v0': player.name}),
+      tt('d2_initiative_player_name_9ad41f', {'v0': displayPlayerName(player.name)}),
       () => game.initiativeId = playerId,
     );
-    flash(tt('d2_player_name_s_enfonce_dans_le_donjon_885658', {'v0': player.name}));
+    flash(tt('d2_player_name_s_enfonce_dans_le_donjon_885658', {'v0': displayPlayerName(player.name)}));
   }
 
   void enterDungeon(String playerId, String dungeonId) {
@@ -1534,11 +1534,11 @@ class GameController extends ChangeNotifier {
     if (dungeon == null) return;
     final player = playerById(playerId);
     final room = dungeon.start;
-    _commitSeat(playerId, '${player.name} entre dans ${dungeon.name}', () {
+    _commitSeat(playerId, '${displayPlayerName(player.name)} entre dans ${dungeon.name}', () {
       player.dungeonId = dungeon.id;
       player.roomId = room.id;
     });
-    flash('${player.name} · ${room.name}');
+    flash('${displayPlayerName(player.name)} · ${room.name}');
   }
 
   void venture(String playerId, String exitId) {
@@ -1550,17 +1550,17 @@ class GameController extends ChangeNotifier {
     }
     final next = dungeon.room(exitId);
     if (next == null) return;
-    _commitSeat(playerId, '${player.name} · ${next.name}', () => player.roomId = next.id);
+    _commitSeat(playerId, '${displayPlayerName(player.name)} · ${next.name}', () => player.roomId = next.id);
     flash(
       next.finished
-          ? tt('d2_player_name_acheve_dungeon_name_9c89e7', {'v0': player.name, 'v1': dungeon.name}): '${player.name} · ${next.name}',
+          ? tt('d2_player_name_acheve_dungeon_name_9c89e7', {'v0': displayPlayerName(player.name), 'v1': dungeon.name}): '${displayPlayerName(player.name)} · ${next.name}',
     );
   }
 
   void leaveDungeon(String playerId) {
     final player = playerById(playerId);
     if (player.dungeonId == null) return;
-    _commitSeat(playerId, tt('d2_player_name_quitte_le_donjon_fb27e9', {'v0': player.name}), () {
+    _commitSeat(playerId, tt('d2_player_name_quitte_le_donjon_fb27e9', {'v0': displayPlayerName(player.name)}), () {
       player.dungeonId = null;
       player.roomId = null;
     });
@@ -1582,7 +1582,7 @@ class GameController extends ChangeNotifier {
     final monarchBefore = game.monarchId;
     final initiativeBefore = game.initiativeId;
     _commitSeat(playerId, 
-      value ? tt('d2_player_name_quitte_la_partie_560ac0', {'v0': player.name}): '${player.name} revient',
+      value ? tt('d2_player_name_quitte_la_partie_560ac0', {'v0': displayPlayerName(player.name)}): '${displayPlayerName(player.name)} revient',
       () {
         player.conceded = value;
         if (value) {
@@ -1636,7 +1636,7 @@ class GameController extends ChangeNotifier {
       }
     }
     if (!game.isDefeated(playerById(playerId))) {
-      flash(tt('d2_playerbyid_playerid_name_revient_a_la_ta_6dc383', {'v0': playerById(playerId).name}));
+      flash(tt('d2_playerbyid_playerid_name_revient_a_la_ta_6dc383', {'v0': displayPlayerName(playerById(playerId).name)}));
     }
   }
 
@@ -1654,7 +1654,7 @@ class GameController extends ChangeNotifier {
     combatAsk = null;
     _commit(
       wrapped
-          ? tt('d2_manche_game_roundnumber_1_incoming_name_3ba271', {'v0': game.roundNumber + 1, 'v1': incoming.name}): tt('d2_tour_de_incoming_name_2be413', {'v0': incoming.name}),
+          ? tt('d2_manche_game_roundnumber_1_incoming_name_3ba271', {'v0': game.roundNumber + 1, 'v1': displayPlayerName(incoming.name)}): tt('d2_tour_de_incoming_name_2be413', {'v0': displayPlayerName(incoming.name)}),
       () {
         if (game.timersEnabled && game.timerMode == TimerMode.chess) {
           final bonus = game.chessBonusSeconds * 1000;
@@ -1679,13 +1679,13 @@ class GameController extends ChangeNotifier {
     turnStarted = DateTime.now();
     if (incoming.rad > 0) {
       flash(
-        tt('d2_incoming_name_radiation_incoming_rad_meu_b04990', {'v0': incoming.name, 'v1': incoming.rad}),
+        tt('d2_incoming_name_radiation_incoming_rad_meu_b04990', {'v0': displayPlayerName(incoming.name), 'v1': incoming.rad}),
       );
     }
     if (game.timersEnabled &&
         game.timerMode == TimerMode.chess &&
         leaving.clockBankMs <= 0) {
-      flash(tt('d2_leaving_name_banque_de_temps_epuisee_759b3f', {'v0': leaving.name}));
+      flash(tt('d2_leaving_name_banque_de_temps_epuisee_759b3f', {'v0': displayPlayerName(leaving.name)}));
     }
   }
 
@@ -1696,7 +1696,7 @@ class GameController extends ChangeNotifier {
       6 * 3600 * 1000,
     );
     if (next == player.clockBankMs) return;
-    _commitSeat(playerId, tt('d2_player_name_chronometre_91d0df', {'v0': player.name}), () => player.clockBankMs = next);
+    _commitSeat(playerId, tt('d2_player_name_chronometre_91d0df', {'v0': displayPlayerName(player.name)}), () => player.clockBankMs = next);
   }
 
   void _markVictim(String playerId) {
@@ -1710,7 +1710,7 @@ class GameController extends ChangeNotifier {
     if (index < 0 || index >= game.players.length) return;
     if (index == game.activeIndex) return;
     final player = game.players[index];
-    _commit(tt('d2_joueur_actif_player_name_f113a1', {'v0': player.name}), () => game.activeIndex = index);
+    _commit(tt('d2_joueur_actif_player_name_f113a1', {'v0': displayPlayerName(player.name)}), () => game.activeIndex = index);
     turnStarted = DateTime.now();
   }
 
@@ -1811,7 +1811,7 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final index = player.bountyIndex < 0 ? game.bountyLevel : player.bountyIndex;
     final card = bountyAtLevel(index);
-    _commitSeat(playerId, tt('d2_player_name_reclame_card_name_9bce02', {'v0': player.name, 'v1': card.name}), () {
+    _commitSeat(playerId, tt('d2_player_name_reclame_card_name_9bce02', {'v0': displayPlayerName(player.name), 'v1': card.name}), () {
       player.bountyIndex = (index + 1) % officialBounties.length;
     });
     _pushLifeChange(
@@ -1827,20 +1827,20 @@ class GameController extends ChangeNotifier {
         atMs: DateTime.now().millisecondsSinceEpoch,
       ),
     );
-    flash('${player.name} · ${card.reward}');
+    flash('${displayPlayerName(player.name)} · ${card.reward}');
   }
 
   void setPanelArt(String playerId, String? artUrl) {
     final player = playerById(playerId);
     if (player.panelArtUrl == artUrl) return;
-    _commitSeat(playerId, tt('d_fond_48a56c', {'v0': player.name}), () => player.panelArtUrl = artUrl);
+    _commitSeat(playerId, tt('d_fond_48a56c', {'v0': displayPlayerName(player.name)}), () => player.panelArtUrl = artUrl);
   }
 
   void setSignatureName(String playerId, String name) {
     final player = playerById(playerId);
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed == player.signatureName) return;
-    _commitSeat(playerId, tt('d_sort_a30ac2', {'v0': player.name, 'v1': trimmed}), () {
+    _commitSeat(playerId, tt('d_sort_a30ac2', {'v0': displayPlayerName(player.name), 'v1': trimmed}), () {
       player.signatureName = trimmed;
     });
   }
@@ -1853,7 +1853,7 @@ class GameController extends ChangeNotifier {
     }
     final player = playerById(playerId);
     if (game.archenemyId == playerId) return;
-    _commit(tt('d2_archenemy_player_name_c849b0', {'v0': player.name}), () => game.archenemyId = playerId);
+    _commit(tt('d2_archenemy_player_name_c849b0', {'v0': displayPlayerName(player.name)}), () => game.archenemyId = playerId);
   }
 
   void _wipeBoard({

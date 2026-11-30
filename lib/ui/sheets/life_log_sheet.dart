@@ -129,7 +129,7 @@ class _LifeLogSheetState extends State<LifeLogSheet>
                         backgroundColor: playerColor(player.color),
                         radius: 8,
                       ),
-                      label: Text(player.name),
+                      label: Text(displayPlayerName(player.name)),
                       selected: _filterId == player.id,
                       onSelected: (_) =>
                           setState(() => _filterId = player.id),

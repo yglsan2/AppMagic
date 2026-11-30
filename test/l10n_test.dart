@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mtg_table/l10n/app_lang.dart';
 import 'package:mtg_table/l10n/catalogs.dart';
 import 'package:mtg_table/l10n/tt.dart';
+import 'package:mtg_table/domain/models.dart';
 
 void main() {
   test('chaque catalogue a les memes cles, non vides', () {
@@ -87,4 +88,20 @@ void main() {
       ttLang = AppLang.fr;
     }
   });
+  test('displayPlayerName re-traduit les noms par défaut (avec ou sans espace)', () {
+    ttLang = AppLang.fr;
+    expect(displayPlayerName('Joueur 2'), 'Joueur 2');
+    expect(displayPlayerName('Joueur2'), 'Joueur 2');
+    ttLang = AppLang.en;
+    expect(displayPlayerName('Joueur 2'), 'Player 2');
+    expect(displayPlayerName('Joueur2'), 'Player 2');
+    expect(displayPlayerName('Player 3'), 'Player 3');
+    ttLang = AppLang.lv;
+    expect(displayPlayerName('Joueur 4'), 'Spēlētājs 4');
+    expect(displayPlayerName('Spēlētājs4'), 'Spēlētājs 4');
+    // un nom personnalisé n'est jamais touché
+    expect(displayPlayerName('Alice'), 'Alice');
+    ttLang = AppLang.fr;
+  });
+
 }

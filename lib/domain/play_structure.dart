@@ -114,11 +114,11 @@ List<String> playedStructureNotes(SeatStructure seat) {
   final setup = seat.lands + seat.ramp + seat.draw;
   if (seat.lands >= 30 && seat.ramp >= 4 && seat.creatures + seat.threats < seat.lands / 2) {
     notes.add(
-      tt('d2_seat_name_a_note_seat_lands_terrains_et_23a402', {'v0': seat.name, 'v1': seat.lands, 'v2': seat.ramp, 'v3': seat.creatures, 'v4': seat.threats}),
+      tt('d2_seat_name_a_note_seat_lands_terrains_et_23a402', {'v0': displayPlayerName(seat.name), 'v1': seat.lands, 'v2': seat.ramp, 'v3': seat.creatures, 'v4': seat.threats}),
     );
   } else if (setup > seat.creatures + seat.threats && seat.threats <= 1) {
     notes.add(
-      tt('d_sur_les_cartes_not_es_de_terrains_acc_l__9b9bef', {'v0': seat.name, 'v1': seat.lands, 'v2': seat.ramp, 'v3': seat.draw, 'v4': seat.creatures, 'v5': seat.threats}),
+      tt('d_sur_les_cartes_not_es_de_terrains_acc_l__9b9bef', {'v0': displayPlayerName(seat.name), 'v1': seat.lands, 'v2': seat.ramp, 'v3': seat.draw, 'v4': seat.creatures, 'v5': seat.threats}),
     );
   }
   return notes;

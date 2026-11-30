@@ -1324,4 +1324,6 @@ const Map<String, String> catalogFr = {
   'd_poison_c3330f': ' · poison {v0}',
   's_journal_lifestack_dbe541': 'Journal LifeStack',
   's_chaque_joueur_a_un_planeswalker_comme_co_eb0250': 'Chaque joueur a un planeswalker comme commandant, et un sort signature. 20 points de vie. La taxe s’ajoute quand on le lance depuis la zone de commandement. Partie plus courte que le Commander.',
+  'd_cdt_n': 'Cdt {n}',
+  'd_rejoindre_fusionner': 'Rejoindre / fusionner',
 };

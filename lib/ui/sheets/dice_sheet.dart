@@ -5,6 +5,7 @@ import 'package:mtg_table/domain/game_controller.dart';
 import 'package:mtg_table/domain/planar_decks.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/l10n/tt.dart';
+import 'package:mtg_table/domain/models.dart';
 
 Future<void> showDiceSheet(BuildContext context, GameController controller) {
   return showModalBottomSheet<void>(
@@ -87,7 +88,7 @@ class _DiceSheetState extends State<DiceSheet> {
     for (var i = 0; i < players.length; i++) {
       if (players[i].conceded) continue;
       final value = _random.nextInt(20) + 1;
-      rolls.add('${players[i].name} $value');
+      rolls.add('${displayPlayerName(players[i].name)} $value');
       if (value > best) {
         best = value;
         winners

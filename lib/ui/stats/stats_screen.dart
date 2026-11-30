@@ -4,6 +4,7 @@ import 'package:mtg_table/domain/stats.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/ui/tools/curve_screen.dart';
 import 'package:mtg_table/l10n/tt.dart';
+import 'package:mtg_table/domain/models.dart';
 
 class StatsScreen extends StatelessWidget {
   const StatsScreen({
@@ -105,7 +106,7 @@ class StatsScreen extends StatelessWidget {
                 for (final record in records) ...[
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(record.name),
+                    title: Text(displayPlayerName(record.name)),
                     subtitle: Text(
                       tt('d_victoire_s_partie_s_aabe83', {'v0': record.wins, 'v1': record.games}),
                     ),

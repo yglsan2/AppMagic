@@ -1324,4 +1324,6 @@ const Map<String, String> catalogEn = {
   'd_poison_c3330f': ' · poison {v0}',
   's_journal_lifestack_dbe541': 'LifeStack journal',
   's_chaque_joueur_a_un_planeswalker_comme_co_eb0250': 'Each player has a planeswalker commander and a signature spell. 20 life. The tax adds up when cast from the command zone. Shorter games than classic Commander.',
+  'd_cdt_n': 'Cdr {n}',
+  'd_rejoindre_fusionner': 'Join / merge',
 };

@@ -24,7 +24,18 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   NightSession? night;
   GameController? match;
   final tableLink = TableLinkController();
-  String? resumeLabel;
+  ({int round, List<String> names})? _parked;
+
+  /// Label du bouton « Reprendre », recalculé à chaque lecture :
+  /// il suit immédiatement le changement de langue.
+  String? get resumeLabel {
+    final p = _parked;
+    if (p == null) return null;
+    return tt('d_resume', {
+      'round': '${p.round}',
+      'names': p.names.map(displayPlayerName).join(', '),
+    });
+  }
   bool ready = false;
   bool awaitingFirstPlayer = false;
   Timer? _saveTimer;
@@ -75,15 +86,15 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
       final session = await repo.loadSession();
       if (session != null) {
         final preview = GameController.restore(session);
-        final names = preview.game.players
-            .map((player) => displayPlayerName(player.name))
-            .join(', ');
-        resumeLabel = tt('d_resume', {'round': '${preview.game.roundNumber}', 'names': names});
+        _parked = (
+          round: preview.game.roundNumber,
+          names: [for (final p in preview.game.players) p.name],
+        );
         preview.dispose();
       }
     } on Object catch (error, stack) {
       AppLog.error('boot', error, stack);
-      resumeLabel = null;
+      _parked = null;
     }
     ready = true;
     notifyListeners();
@@ -263,7 +274,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     final previous = match;
     match = GameController(game: game, onChanged: _scheduleSave);
     group = Playgroup.fromGame(game);
-    resumeLabel = null;
+    _parked = null;
     awaitingFirstPlayer = true;
     notifyListeners();
     _syncWake();
@@ -292,7 +303,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     try {
       match = GameController.restore(session, onChanged: _scheduleSave);
       group = Playgroup.fromGame(match!.game);
-      resumeLabel = null;
+      _parked = null;
       awaitingFirstPlayer = drawFirst;
       notifyListeners();
       _syncWake();
@@ -372,7 +383,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     final previous = match;
     match = null;
     awaitingFirstPlayer = false;
-    resumeLabel = null;
+    _parked = null;
     night = null;
     group = null;
     profiles = [];
@@ -410,10 +421,10 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
         }
       }
       await repo.saveSession(current);
-      final names = current.game.players
-          .map((player) => player.name)
-          .join(', ');
-      resumeLabel = tt('d_resume', {'round': '${current.game.roundNumber}', 'names': names});
+      _parked = (
+        round: current.game.roundNumber,
+        names: [for (final p in current.game.players) p.name],
+      );
       await repo.saveGroup(Playgroup.fromGame(current.game));
       group = Playgroup.fromGame(current.game);
     }

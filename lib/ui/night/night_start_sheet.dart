@@ -110,7 +110,7 @@ class _NightStartSheetState extends State<_NightStartSheet> {
             Divider(),
             SizedBox(height: 8),
             Text(
-              'Rejoindre / fusionner',
+              tt('d_rejoindre_fusionner'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
             ),
             SizedBox(height: 6),

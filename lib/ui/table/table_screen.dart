@@ -107,8 +107,8 @@ class _CombatCrownAsk extends StatelessWidget {
           children: [
             Text(
               attacker == null
-                  ? tt('d_monarch_loses', {'name': monarch.name})
-                  : tt('d_attacker_monarch', {'attacker': attacker.name, 'monarch': monarch.name}),
+                  ? tt('d_monarch_loses', {'name': displayPlayerName(monarch.name)})
+                  : tt('d_attacker_monarch', {'attacker': displayPlayerName(attacker.name), 'monarch': displayPlayerName(monarch.name)}),
               style: TextStyle(fontWeight: FontWeight.w800),
             ),
             SizedBox(height: 8),
@@ -119,7 +119,7 @@ class _CombatCrownAsk extends StatelessWidget {
                 if (attacker != null)
                   FilledButton(
                     onPressed: () => controller.answerCombat(attacker.id),
-                    child: Text(tt('d2_attacker_name_prend_la_couronne_e04425', {'v0': attacker.name})),
+                    child: Text(tt('d2_attacker_name_prend_la_couronne_e04425', {'v0': displayPlayerName(attacker.name)})),
                   )
                 else
                   for (final player in opponents)
@@ -438,7 +438,7 @@ class _TableScreenState extends State<TableScreen>
     widget.onSettings(widget.settings.savingPane(player.name, pane));
     setState(() => _sessionPane[playerId] = pane);
     _toastPane(
-      tt('d_pref_saved', {'name': player.name, 'pane': scorePaneLabel(pane)}),
+      tt('d_pref_saved', {'name': displayPlayerName(player.name), 'pane': scorePaneLabel(pane)}),
     );
   }
 
@@ -1735,7 +1735,7 @@ class _LiveClocksState extends State<_LiveClocks> {
     final chess = game.timerMode == TimerMode.chess;
     final bank = widget.controller.activeBankRemaining;
     final label = chess
-        ? tt('d2_active_name_formatclock_bank_tour_turn_m_2f2c67', {'v0': active.name, 'v1': _formatClock(bank), 'turn': turn, 'match': match}): over
+        ? tt('d2_active_name_formatclock_bank_tour_turn_m_2f2c67', {'v0': displayPlayerName(active.name), 'v1': _formatClock(bank), 'turn': turn, 'match': match}): over
         ? tt('d2_tour_turn_alerte_limit_s_partie_match_f589c9', {'turn': turn, 'v0': limit, 'match': match}): tt('d2_tour_turn_partie_match_b1a357', {'turn': turn, 'match': match});
     return Text(
       label,
@@ -2526,7 +2526,7 @@ class _BountyPanel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${active.name} · ${card.name}',
+                    '${displayPlayerName(active.name)} · ${card.name}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontWeight: FontWeight.w800),
@@ -2610,7 +2610,7 @@ class _ListTable extends StatelessWidget {
                     ),
                   ),
                   label: Text(
-                    '${player.name} · ${player.life}${isTurn ? tt('s_tour_ea24cc') : ''}',
+                    '${displayPlayerName(player.name)} · ${player.life}${isTurn ? tt('s_tour_ea24cc') : ''}',
                     style: TextStyle(
                       fontWeight: selected ? FontWeight.w900 : FontWeight.w600,
                     ),

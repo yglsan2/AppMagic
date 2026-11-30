@@ -44,7 +44,7 @@ class LifeGraph extends StatelessWidget {
                     color: Color(player.color),
                   ),
                   const SizedBox(width: 6),
-                  Text(player.name),
+                  Text(displayPlayerName(player.name)),
                 ],
               ),
           ],
