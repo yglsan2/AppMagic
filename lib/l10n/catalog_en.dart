@@ -1353,4 +1353,6 @@ const Map<String, String> catalogEn = {
   'd_keywords': 'Keywords: {v0}',
   'd_collector': 'No. {v0}',
   'd_pt_label': 'P/T: {v0}/{v1}',
+  'd_oracle_en': 'Original text (English, Scryfall)',
+  'd_oracle_fr': 'Printed text (French)',
 };

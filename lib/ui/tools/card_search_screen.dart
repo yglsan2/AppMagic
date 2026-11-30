@@ -77,6 +77,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
               legal: card.legalLabel.isEmpty
                   ? tt('s_legalite_non_precisee_07c52f'): card.legalLabel,
               price: card.priceLabel,
+              oracleEn: card.oracleText,
               power: card.power,
               toughness: card.toughness,
               rarity: card.rarity,
@@ -315,6 +316,7 @@ class _CardHit {
     required this.image,
     required this.legal,
     required this.price,
+    this.oracleEn = '',
     this.power,
     this.toughness,
     this.rarity,
@@ -333,6 +335,7 @@ class _CardHit {
   final String? image;
   final String legal;
   final String price;
+  final String oracleEn;
   final String? power;
   final String? toughness;
   final String? rarity;
@@ -493,6 +496,11 @@ class _CardTileState extends State<_CardTile> {
             child: Text(
               [
                 if (meta.isNotEmpty) '${tt('d_card_details')} :\n${meta.join('\n')}',
+                if (hit.oracle.isNotEmpty)
+                  '${tt('d_oracle_fr')} :\\n${hit.oracle}',
+                if (hit.oracleEn.trim().isNotEmpty &&
+                    hit.oracleEn.trim() != hit.oracle.trim())
+                  '${tt('d_oracle_en')} :\\n${hit.oracleEn}',
                 hit.oracle,
                 if (hit.legal.isNotEmpty) tt('d_legal', {'legal': hit.legal}),
                 if (hit.price.isNotEmpty) 'Prix : ${hit.price}',

@@ -1353,4 +1353,6 @@ const Map<String, String> catalogLv = {
   'd_keywords': 'Atslēgvārdi: {v0}',
   'd_collector': 'Nr. {v0}',
   'd_pt_label': 'P/T: {v0}/{v1}',
+  'd_oracle_en': 'Oriģinālteksts (angļu valodā, Scryfall)',
+  'd_oracle_fr': 'Iespiestais teksts (franču)',
 };
