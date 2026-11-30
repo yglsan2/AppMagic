@@ -57,7 +57,7 @@ class NightStatsSheet extends StatelessWidget {
             tt('d_partie_s_7e50b3', {'v0': night.title, 'v1': night.code, 'v2': night.games.length}),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -82,7 +82,7 @@ class NightStatsSheet extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Expanded(
             child: ListView(
               children: [
@@ -142,7 +142,7 @@ class NightStatsSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            tt('d_pts', {'v0': board[i].points}),
+                            tt('d_pts_731a12', {'v0': board[i].points}),
                             style: const TextStyle(
                               fontWeight: FontWeight.w900,
                               fontSize: 16,

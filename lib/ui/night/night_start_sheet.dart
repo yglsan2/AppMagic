@@ -67,12 +67,12 @@ class _NightStartSheetState extends State<_NightStartSheet> {
               tt('s_mode_soiree_7a272a'),
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             Text(
               tt('s_plusieurs_tables_un_classement_commun_partag_152461'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.65)),
             ),
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             TextField(
               controller: _title,
               textCapitalization: TextCapitalization.sentences,
@@ -81,7 +81,7 @@ class _NightStartSheetState extends State<_NightStartSheet> {
                 hintText: tt('s_ex_commander_chez_lea_0998d5'),
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             Text(
               tt('s_nombre_de_tables_175b31'),
               style: TextStyle(
@@ -107,13 +107,13 @@ class _NightStartSheetState extends State<_NightStartSheet> {
               child: Text(context.t('night_open')),
             ),
             const SizedBox(height: 18),
-            const Divider(),
-            const SizedBox(height: 8),
-            const Text(
+            Divider(),
+            SizedBox(height: 8),
+            Text(
               'Rejoindre / fusionner',
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             TextField(
               controller: _import,
               maxLines: 3,

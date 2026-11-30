@@ -9,26 +9,26 @@ import 'package:flutter/services.dart';
 import 'package:mtg_table/data/app_log.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/net/table_relay.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Un message de table (snapshot compris) tient dans cette taille.
 /// Au-delà, le pair est écarté : un flux sans fin ne remplit pas la mémoire.
-const maxTableMessageBytes = 2 * 1024 * 1024;
+final maxTableMessageBytes = 2 * 1024 * 1024;
 
-const tableDiscoveryPort = 28741;
+final tableDiscoveryPort = 28741;
 
 /// Quatre téléphones, sans le Wi-Fi du lieu.
-const directPhoneCap = 4;
+final directPhoneCap = 4;
 
-const directTablePort = 28742;
+final directTablePort = 28742;
 
 String _fullStatus(int? limit) {
   if (limit == directPhoneCap) {
-    return 'Ce groupe isolé est plein (4 téléphones). '
-        'Le Wi-Fi du lieu ou le salon en ligne prend la suite.';
+    return tt('s_ce_groupe_isol_est_plein_4_t_l_phones_le_c6ed97');
   }
   final count = limit ?? maxTablePlayers;
-  final phones = count <= 1 ? 'téléphone' : 'téléphones';
-  return 'Cette table est pleine ($count $phones).';
+  final phones = count <= 1 ? tt('s_t_l_phone_210a95') : tt('s_t_l_phones_51dfb4');
+  return tt('d_cette_table_est_pleine_592de0', {'v0': count, 'v1': phones});
 }
 
 enum TablePath { lan, direct, online }
@@ -625,9 +625,9 @@ class TableLinkController extends ChangeNotifier {
   bool get hosting => _host != null || _relayHost;
 
   String get pathLabel => switch (path) {
-    TablePath.lan => 'Wi-Fi du lieu',
-    TablePath.direct => 'Groupe isolé',
-    TablePath.online => 'Salon en ligne',
+    TablePath.lan => tt('s_wi_fi_du_lieu_73a021'),
+    TablePath.direct => tt('s_groupe_isole_5fdfde'),
+    TablePath.online => tt('s_salon_en_ligne_10d273'),
   };
   String? get mySeat => seats[deviceId];
   int? get port => _host?.port;
@@ -732,7 +732,7 @@ class TableLinkController extends ChangeNotifier {
     }
     if (host == null || port == 0) {
       searching = false;
-      status = 'Table introuvable. Vérifiez le code ou l’adresse.';
+      status = tt('s_table_introuvable_v_rifiez_le_code_ou_l__c15656');
       notifyListeners();
       return false;
     }
@@ -742,20 +742,20 @@ class TableLinkController extends ChangeNotifier {
       await guest.connect(host, port);
     } on Object {
       searching = false;
-      status = 'Connexion impossible.';
+      status = tt('s_connexion_impossible_cee82c');
       notifyListeners();
       return false;
     }
     _guest = guest;
     guest.send({'op': 'hello', 'device': deviceId});
     searching = false;
-    status = 'Relié';
+    status = tt('s_reli_15c607');
     notifyListeners();
     try {
-      await _hello!.future.timeout(const Duration(seconds: 4));
+      await _hello!.future.timeout(Duration(seconds: 4));
     } on Object {
       await _closeLink();
-      status = 'La table ne répond pas.';
+      status = tt('s_la_table_ne_r_pond_pas_dae4c2');
       notifyListeners();
       return false;
     }
@@ -856,7 +856,7 @@ class TableLinkController extends ChangeNotifier {
     final opened = await _directStart();
     if (opened == null) {
       status =
-          'Groupe isolé indisponible sur cet appareil. Il se crée sur Android, avec le Wi-Fi Direct.';
+          tt('s_groupe_isol_indisponible_sur_cet_apparei_48f9d9');
       notifyListeners();
       return false;
     }
@@ -869,7 +869,7 @@ class TableLinkController extends ChangeNotifier {
       );
     } on Object {
       await releaseTableNetwork();
-      status = 'Le groupe s’est ouvert, mais la table n’a pas pu démarrer.';
+      status = tt('s_le_groupe_s_est_ouvert_mais_la_table_n_a_9dbe3b');
       notifyListeners();
       return false;
     }
@@ -877,29 +877,29 @@ class TableLinkController extends ChangeNotifier {
     address = opened.address;
     networkSsid = opened.ssid;
     networkPass = opened.pass;
-    status = 'Groupe isolé · 4 téléphones au plus';
+    status = tt('s_groupe_isol_4_t_l_phones_au_plus_2de6e7');
     notifyListeners();
     return true;
   }
 
   Future<void> seekDirect() async {
     searching = true;
-    status = 'Recherche d’un groupe isolé…';
+    status = tt('s_recherche_d_un_groupe_isol_4121ae');
     notifyListeners();
     nearby = await _directDiscover();
     searching = false;
     status = nearby.isEmpty
-        ? 'Aucun groupe vu. Restez près du téléphone qui l’a ouvert, puis réessayez.'
-        : 'Touchez le téléphone qui a ouvert le groupe.';
+        ? tt('s_aucun_groupe_vu_restez_pr_s_du_t_l_phone_c9518e')
+        : tt('s_touchez_le_t_l_phone_qui_a_ouvert_le_gro_b0fe53');
     notifyListeners();
   }
 
   Future<bool> joinDirect(String peerAddress) async {
-    status = 'Connexion au groupe…';
+    status = tt('s_connexion_au_groupe_b1dd00');
     notifyListeners();
     final owner = await _directConnect(peerAddress);
     if (owner == null) {
-      status = 'Ce téléphone n’a pas rejoint le groupe.';
+      status = tt('s_ce_t_l_phone_n_a_pas_rejoint_le_groupe_fdcdb1');
       notifyListeners();
       return false;
     }
@@ -920,14 +920,14 @@ class TableLinkController extends ChangeNotifier {
     if (epoch != _epoch) return false;
     final room = _roomCode(8);
     final relay = RelayRoom(deviceId: deviceId, code: room);
-    status = 'Ouverture du salon…';
+    status = tt('s_ouverture_du_salon_d558fb');
     notifyListeners();
     try {
       await relay.open();
     } on Object {
       await relay.close();
       status =
-          'Salon injoignable. Le Wi-Fi du lieu ou un groupe isolé reste possible.';
+          tt('s_salon_injoignable_le_wi_fi_du_lieu_ou_un_a95767');
       notifyListeners();
       return false;
     }
@@ -961,7 +961,7 @@ class TableLinkController extends ChangeNotifier {
       await relay.close();
       searching = false;
       status =
-          'Salon injoignable. Le Wi-Fi du lieu ou un groupe isolé reste possible.';
+          tt('s_salon_injoignable_le_wi_fi_du_lieu_ou_un_a95767');
       notifyListeners();
       return false;
     }
@@ -980,10 +980,10 @@ class TableLinkController extends ChangeNotifier {
     searching = false;
     notifyListeners();
     try {
-      await _hello!.future.timeout(const Duration(seconds: 6));
+      await _hello!.future.timeout(Duration(seconds: 6));
     } on Object {
       await _closeLink();
-      status = 'Ce salon ne répond pas. Vérifiez le code.';
+      status = tt('s_ce_salon_ne_r_pond_pas_v_rifiez_le_code_3fb85b');
       notifyListeners();
       return false;
     }
@@ -1168,25 +1168,25 @@ class TableLinkController extends ChangeNotifier {
     final fallen = hostDeviceId;
     final names = List<String>.from(roster);
     if (session == null) {
-      status = 'Le salon s’est coupé. La partie reste ici.';
+      status = tt('s_le_salon_s_est_coup_la_partie_reste_ici_acbdf3');
       notifyListeners();
       return;
     }
     final next = tableSuccessor(names, fallen, deviceId);
     if (next != deviceId) {
-      status = 'L’hôte a coupé. Un autre téléphone reprend le salon…';
+      status = tt('s_l_h_te_a_coup_un_autre_t_l_phone_reprend_deb621');
       notifyListeners();
       _reformTimer?.cancel();
-      _reformTimer = Timer(const Duration(seconds: 4), () {
+      _reformTimer = Timer(Duration(seconds: 4), () {
         if (_relayHost || hostDeviceId != fallen) return;
-        status = 'Le salon est interrompu. La partie reste ici.';
+        status = tt('s_le_salon_est_interrompu_la_partie_reste__537578');
         notifyListeners();
       });
       return;
     }
     _relayHost = true;
     hostDeviceId = deviceId;
-    status = 'Salon repris sur cet appareil';
+    status = tt('s_salon_repris_sur_cet_appareil_3740d3');
     _publishRelay(session);
   }
 
@@ -1200,18 +1200,18 @@ class TableLinkController extends ChangeNotifier {
     _relay = null;
     _relayHost = false;
     if (_relayStrikes > 2 || session == null || room == null || room.isEmpty) {
-      status = 'Le salon en ligne s’est coupé. La partie reste ici.';
+      status = tt('s_le_salon_en_ligne_s_est_coup_la_partie_r_8c1c44');
       notifyListeners();
       return;
     }
-    status = 'Salon interrompu. Reconnexion…';
+    status = tt('s_salon_interrompu_reconnexion_c4ea55');
     notifyListeners();
     final relay = RelayRoom(deviceId: deviceId, code: room);
     try {
       await relay.open();
     } on Object {
       if (epoch != _epoch) return;
-      status = 'Le salon en ligne s’est coupé. La partie reste ici.';
+      status = tt('s_le_salon_en_ligne_s_est_coup_la_partie_r_8c1c44');
       notifyListeners();
       return;
     }
@@ -1226,10 +1226,10 @@ class TableLinkController extends ChangeNotifier {
       hostDeviceId = deviceId;
       roster = [deviceId];
       _publishRelay(session);
-      status = 'Salon repris sur cet appareil';
+      status = tt('s_salon_repris_sur_cet_appareil_3740d3');
     } else {
       _greet(relay);
-      status = 'Salon retrouvé';
+      status = tt('s_salon_retrouv_332b99');
     }
     notifyListeners();
   }
@@ -1377,7 +1377,7 @@ class TableLinkController extends ChangeNotifier {
     _pending = null;
     _sentGen = _localGen;
     _base = incoming;
-    status = code == null ? 'Relié' : 'Relié · $code';
+    status = code == null ? tt('s_reli_15c607') : tt('d_reli_6b1ae9', {'v0': code});
     latestSession = incoming;
     if (_hello != null &&
         !_hello!.isCompleted &&
@@ -1408,17 +1408,17 @@ class TableLinkController extends ChangeNotifier {
     _guest = null;
     if (path == TablePath.direct) {
       status =
-          'Le groupe isolé s’est fermé avec le téléphone qui l’a ouvert. La partie reste ici.';
+          tt('s_le_groupe_isol_s_est_ferm_avec_le_t_l_ph_0dd26b');
       notifyListeners();
       unawaited(releaseTableNetwork());
       return;
     }
     if (session == null || room == null || room.isEmpty) {
-      status = 'Téléphone hôte déconnecté. La partie reste sur cet appareil.';
+      status = tt('s_t_l_phone_h_te_d_connect_la_partie_reste_5f4922');
       notifyListeners();
       return;
     }
-    status = 'L’hôte a coupé. La table se reforme…';
+    status = tt('s_l_h_te_a_coup_la_table_se_reforme_a9e748');
     notifyListeners();
     _reforming = true;
     unawaited(() async {
@@ -1448,14 +1448,14 @@ class TableLinkController extends ChangeNotifier {
       _reformTimer = null;
       _reformGate = null;
       if (epoch != _epoch || _host != null || _guest != null) return;
-      final found = await findRoom(room, timeout: const Duration(seconds: 3));
+      final found = await findRoom(room, timeout: Duration(seconds: 3));
       if (epoch != _epoch || _host != null || _guest != null) return;
       if (found != null) {
         final ok = await joinTable('${found.host}:${found.port}');
         if (ok || epoch != _epoch) return;
       }
       status =
-          'Table interrompue. La partie reste ici. Le code $room est peut-être repris sur un autre téléphone.';
+          tt('d_table_interrompue_la_partie_reste_ici_le_8acbd3', {'v0': room});
       notifyListeners();
       return;
     }
@@ -1486,15 +1486,15 @@ Future<List<DirectPeer>> _directDiscover() async {
   try {
     final raw = await _netChannel
         .invokeMethod<dynamic>('directDiscover')
-        .timeout(const Duration(seconds: 15));
-    if (raw is! List) return const [];
+        .timeout(Duration(seconds: 15));
+    if (raw is! List) return [];
     return [
       for (final item in raw)
         if (item is Map && item['address'] is String)
           DirectPeer(
             name: item['name'] is String && (item['name'] as String).isNotEmpty
                 ? item['name'] as String
-                : 'Téléphone',
+                : tt('s_t_l_phone_301dc8'),
             address: item['address'] as String,
           ),
     ];

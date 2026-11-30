@@ -1,3 +1,4 @@
+import 'package:mtg_table/l10n/tt.dart';
 class DeckLine {
   const DeckLine(this.count, this.name);
 
@@ -175,34 +176,31 @@ CurveReport buildCurve(List<CurveCard> cards, {CurveContext? context}) {
   final suggested = (commander ? 37 : 24) + shift;
   final advice = <String>[];
   if (spells == 0) {
-    advice.add('Ajoutez des sorts pour lire une courbe.');
+    advice.add(tt('s_ajoutez_des_sorts_pour_lire_une_courbe_6dda1e'));
   } else {
     final gap = lands - suggested.clamp(commander ? 30 : 16, commander ? 45 : 30);
     final target = suggested.clamp(commander ? 30 : 16, commander ? 45 : 30);
     if (gap <= -2) {
       advice.add(
-        'Pour une moyenne de ${average.toStringAsFixed(1)}, '
-        'le repère est d’environ $target terrains. Il en manque ${-gap}.',
+        tt('d_pour_une_moyenne_de_le_rep_re_est_d_envi_6ee603', {'v0': average.toStringAsFixed(1), 'v1': target, 'v2': -gap}),
       );
     } else if (gap >= 3) {
       advice.add(
-        'Pour cette moyenne, $target terrains suffisent souvent. '
-        'Il y en a $gap de plus.',
+        tt('d_pour_cette_moyenne_terrains_suffisent_so_9d7e0e', {'v0': target, 'v1': gap}),
       );
     } else {
       advice.add(
-        'Le nombre de terrains est proche du repère ($target) '
-        'pour une moyenne de ${average.toStringAsFixed(1)}.',
+        tt('d_le_nombre_de_terrains_est_proche_du_rep__83a0a0', {'v0': target, 'v1': average.toStringAsFixed(1)}),
       );
     }
     final expensive = buckets[6] + buckets[7];
     if (expensive > buckets[2] && spells >= 12) {
       advice.add(
-        'La courbe est lourde : plus de sorts à 6 ou plus qu’à 2.',
+        tt('s_la_courbe_est_lourde_plus_de_sorts_6_ou__8a7b77'),
       );
     }
     if (buckets[2] + buckets[3] < (spells * 0.35).round() && spells >= 12) {
-      advice.add('Peu de sorts à 2 et 3. Le début de partie est lent.');
+      advice.add(tt('s_peu_de_sorts_2_et_3_le_d_but_de_partie_e_e06e76'));
     }
     final pipTotal = pips.values.fold<int>(0, (sum, value) => sum + value);
     final sourceTotal = sources.values.fold<int>(0, (sum, value) => sum + value);
@@ -212,8 +210,7 @@ CurveReport buildCurve(List<CurveCard> cards, {CurveContext? context}) {
         final sourceShare = sources[color]! / sourceTotal;
         if (pipShare >= 0.2 && sourceShare + 0.12 < pipShare) {
           advice.add(
-            '${_colorName(color)} demande beaucoup de symboles '
-            'et peu de sources le produisent.',
+            tt('d_demande_beaucoup_de_symboles_et_peu_de_s_65eee2', {'v0': _colorName(color)}),
           );
         }
       }
@@ -222,8 +219,7 @@ CurveReport buildCurve(List<CurveCard> cards, {CurveContext? context}) {
   final minutes = context?.averageGameSec;
   if (minutes != null && minutes >= 75 * 60 && average >= 3.2) {
     advice.add(
-      'Les parties ici durent longtemps, et cette courbe est haute. '
-      'Quelques sorts à 2 ou 3 accélèrent le début.',
+      tt('s_les_parties_ici_durent_longtemps_et_cett_8d8e89'),
     );
   }
   final games = context?.commanderGames ?? 0;
@@ -232,7 +228,7 @@ CurveReport buildCurve(List<CurveCard> cards, {CurveContext? context}) {
   if (name != null && wins != null && games >= 3) {
     final rate = (wins / games * 100).round();
     advice.add(
-      '$name est à $rate % sur $games parties enregistrées sur cet appareil.',
+      tt('d_est_sur_parties_enregistr_es_sur_cet_app_31642c', {'v0': name, 'v1': rate, 'v2': games}),
     );
   }
   return CurveReport(

@@ -481,7 +481,7 @@ class PlayerPanel extends StatelessWidget {
                               elevation: 8,
                               borderRadius: BorderRadius.circular(16),
                               child: Padding(
-                                padding: const EdgeInsets.fromLTRB(
+                                padding: EdgeInsets.fromLTRB(
                                   16,
                                   12,
                                   16,
@@ -1293,7 +1293,7 @@ String _statShort(Stat stat, Player player) => switch (stat) {
   Stat.trail => tt('s_carte_a2ce94'),
   Stat.gold => tt('s_or_3a2d5f'),
   Stat.powerstone => 'Pierre',
-  Stat.signature => player.signatureName,
+  Stat.signature => player.signatureLabel,
 };
 class _LifePad extends StatelessWidget {
   const _LifePad({
@@ -2053,9 +2053,9 @@ class _CmdChipState extends State<_CmdChip> {
                               alpha: 0.1,
                             ),
                             color: lethal
-                                ? const Color(0xFFFF6B7A)
+                                ? Color(0xFFFF6B7A)
                                 : warn
-                                ? const Color(0xFFFFC46B)
+                                ? Color(0xFFFFC46B)
                                 : color,
                           ),
                         ),
@@ -2072,7 +2072,7 @@ class _CmdChipState extends State<_CmdChip> {
                           height: 72,
                           onTick: () => _hit(1),
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12),
                         InkWell(
                           key: ValueKey(
                             'chip-open-zoom-$defenderId-$commanderId',
@@ -2190,7 +2190,7 @@ class _CmdChipState extends State<_CmdChip> {
                           semantics: tt('s_enlever_un_point_de_commandant_4b7cc1'),
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      SizedBox(height: 3),
                       Expanded(
                         child: _sideBtn(
                           text: '−5',
@@ -2328,7 +2328,7 @@ class _CmdChipState extends State<_CmdChip> {
                           semantics: tt('s_rendre_un_point_de_commandant_cfcb6f'),
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      SizedBox(height: 3),
                       Expanded(
                         child: _sideBtn(
                           text: '+5',
@@ -4120,9 +4120,9 @@ class _EndTurnButton extends StatelessWidget {
     return FilledButton(
       key: ValueKey('fin-de-tour-$seatId'),
       style: FilledButton.styleFrom(
-        backgroundColor: const Color(0xFFFFC14D),
-        foregroundColor: const Color(0xFF1C1406),
-        minimumSize: const Size(108, 36),
+        backgroundColor: Color(0xFFFFC14D),
+        foregroundColor: Color(0xFF1C1406),
+        minimumSize: Size(108, 36),
         maximumSize: Size(168, 40),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),

@@ -13,7 +13,7 @@ class LifeGraph extends StatelessWidget {
   Widget build(BuildContext context) {
     final series = lifeSeries(game, log);
     final anyMove = series.values.any((points) => points.length > 1);
-    if (!anyMove) return const SizedBox.shrink();
+    if (!anyMove) return SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

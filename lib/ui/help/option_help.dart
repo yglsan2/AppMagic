@@ -108,7 +108,7 @@ OptionTip tipForStat(Stat stat, Player player) => switch (stat) {
   Stat.trail => tipTrail,
   Stat.gold => tipGold,
   Stat.powerstone => tipPowerstone,
-  Stat.signature => OptionTip(player.signatureName, tipSignature.message),
+  Stat.signature => OptionTip(player.signatureLabel, tipSignature.message),
 };
 
 OptionTip get tipClue => OptionTip(tt('s_indice_c1beb4'), tt('s_jeton_indice_on_le_sacrifie_en_general_pour_bad6f6'));

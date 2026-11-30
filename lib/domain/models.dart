@@ -184,7 +184,7 @@ final formatCatalog = <FormatInfo>[
   FormatInfo(
     format: MatchFormat.commander,
     label: 'Commander (EDH)',
-    detail: '40 points de vie · 2 à 12 joueurs · 21 dégâts du même commandant',
+    detail: tt('format_commander_detail'),
     help:
         tt('s_un_commandant_et_un_deck_de_100_cartes_chacu_5afa24'),
     startingLife: 40,
@@ -197,8 +197,8 @@ final formatCatalog = <FormatInfo>[
   ),
   FormatInfo(
     format: MatchFormat.treachery,
-    label: 'Traîtrise (Treachery)',
-    detail: 'Commander + rôles secrets (Chef, Traître…)',
+    label: tt('format_treachery_label'),
+    detail: tt('format_treachery_detail'),
     help:
         tt('s_commander_avec_des_roles_secrets_chef_gardie_7e7293'),
     startingLife: 40,
@@ -212,7 +212,7 @@ final formatCatalog = <FormatInfo>[
   FormatInfo(
     format: MatchFormat.duel,
     label: 'Duel Commander',
-    detail: '2 joueurs · 20 PV · taxe · sans les 21 dégâts',
+    detail: tt('format_duel_detail'),
     help:
         tt('s_le_face_a_face_toujours_deux_joueurs_20_poin_47ef22'),
     startingLife: 20,
@@ -226,7 +226,7 @@ final formatCatalog = <FormatInfo>[
   FormatInfo(
     format: MatchFormat.brawl,
     label: 'Bagarre (Brawl)',
-    detail: '25 PV · dégâts de commandant · taxe',
+    detail: tt('format_brawl_detail'),
     help:
         tt('s_un_commandant_et_un_deck_plus_petit_souvent_17bcf0'),
     startingLife: 25,
@@ -237,8 +237,8 @@ final formatCatalog = <FormatInfo>[
   ),
   FormatInfo(
     format: MatchFormat.constructed,
-    label: 'Construit (60 cartes)',
-    detail: '20 PV · deck préparé · sans commandant',
+    label: tt('format_constructed_label'),
+    detail: tt('format_constructed_detail'),
     help:
         tt('s_standard_moderne_pioneer_legacy_le_deck_est_ebb719'),
     startingLife: 20,
@@ -249,8 +249,8 @@ final formatCatalog = <FormatInfo>[
   ),
   FormatInfo(
     format: MatchFormat.limited,
-    label: 'Limité (draft / scellé)',
-    detail: '20 PV · deck du draft · sans commandant',
+    label: tt('format_limited_label'),
+    detail: tt('format_limited_detail'),
     help:
         tt('s_draft_ou_scelle_le_deck_se_monte_sur_place_a_153643'),
     startingLife: 20,
@@ -261,8 +261,8 @@ final formatCatalog = <FormatInfo>[
   ),
   FormatInfo(
     format: MatchFormat.twoHeaded,
-    label: 'Géant à deux têtes (2HG)',
-    detail: '30 PV partagés · équipes de 2',
+    label: tt('format_2hg_label'),
+    detail: tt('format_2hg_detail'),
     help:
         tt('s_deux_equipes_de_deux_chaque_equipe_a_un_seul_73a207'),
     startingLife: 30,
@@ -274,7 +274,7 @@ final formatCatalog = <FormatInfo>[
   FormatInfo(
     format: MatchFormat.oathbreaker,
     label: 'Briseur de serment (Oathbreaker)',
-    detail: '20 PV · commandant + sort signature',
+    detail: tt('format_oathbreaker_detail'),
     help:
         'Chaque joueur a un planeswalker comme commandant, et un sort '
         'signature. 20 points de vie. La taxe s’ajoute quand on le lance '
@@ -289,7 +289,7 @@ final formatCatalog = <FormatInfo>[
   FormatInfo(
     format: MatchFormat.jumpstart,
     label: 'Jumpstart',
-    detail: '2 joueurs · 40 PV · decks préfabriqués · sans commandant',
+    detail: tt('format_jumpstart_detail'),
     help:
         tt('s_deux_decks_jumpstart_prefabriques_melanges_e_a12a87'),
     startingLife: 40,
@@ -302,8 +302,8 @@ final formatCatalog = <FormatInfo>[
   ),
   FormatInfo(
     format: MatchFormat.custom,
-    label: 'Personnalisé',
-    detail: 'Points de vie, seuils et options au choix',
+    label: tt('format_custom_label'),
+    detail: tt('format_custom_detail'),
     help:
         tt('s_tout_se_regle_a_la_main_points_de_vie_degats_f9f486'),
     startingLife: 40,
@@ -428,7 +428,7 @@ class Player {
     this.gold = 0,
     this.powerstone = 0,
     this.signatureCasts = 0,
-    this.signatureName = 'Sort signature',
+    this.signatureName = '',
     this.blessing = false,
     this.ring = 0,
     this.dungeonId,
@@ -495,6 +495,10 @@ class Player {
   int powerstone;
   int signatureCasts;
   String signatureName;
+
+  /// Nom affiché du sort signature (repli traduit si vide).
+  String get signatureLabel =>
+      signatureName.isEmpty ? tt('s_sort_signature_b13c73') : signatureName;
   bool blessing;
   int ring;
   String? dungeonId;
@@ -676,7 +680,7 @@ class Player {
         : clampHandicapLife(bracket.suggestedLifeDelta + legacyFine);
     return Player(
       id: json['id'] as String? ?? newId('p'),
-      name: json['name'] as String? ?? 'Joueur',
+      name: json['name'] as String? ?? tt('night_player'),
       color: asInt(json['color']),
       inks: manaInkList(json['inks'] is List ? json['inks'] as List : const []),
       cast: CastTone.values.firstWhere(
@@ -714,7 +718,7 @@ class Player {
       gold: asInt(json['gold']),
       powerstone: asInt(json['powerstone']),
       signatureCasts: asInt(json['signatureCasts']),
-      signatureName: json['signatureName'] as String? ?? 'Sort signature',
+      signatureName: json['signatureName'] as String? ?? tt('s_sort_signature_b13c73'),
       blessing: json['blessing'] as bool? ?? false,
       ring: asInt(json['ring']),
       dungeonId: json['dungeonId'] as String?,
@@ -888,7 +892,7 @@ class Game {
           commanders.add(
             Commander(
               id: newId('cmd'),
-              name: raw.isEmpty ? 'Commandant ${k + 1}' : raw,
+              name: raw.isEmpty ? tt('d_commandant_1741ad', {'v0': k + 1}) : raw,
               artUrl: arts != null && k < arts.length ? arts[k] : null,
             ),
           );
@@ -1317,20 +1321,20 @@ String seatTitle(Game game, Player player) {
 
 String statLabel(Stat stat) {
   return switch (stat) {
-    Stat.poison => 'Poison',
-    Stat.energy => 'Énergie',
-    Stat.experience => 'Expérience',
-    Stat.rad => 'Radiation',
-    Stat.speed => 'Vitesse',
-    Stat.treasure => 'Trésors',
-    Stat.storm => 'Tempête',
-    Stat.clue => 'Indice',
-    Stat.food => 'Nourriture',
-    Stat.blood => 'Sang',
-    Stat.trail => 'Carte',
-    Stat.gold => 'Or',
+    Stat.poison => tt('label_poison'),
+    Stat.energy => tt('s_energie_c4debb'),
+    Stat.experience => tt('s_experience_f21843'),
+    Stat.rad => tt('s_radiation_bff9b6'),
+    Stat.speed => tt('s_vitesse_7e7527'),
+    Stat.treasure => tt('s_tresors_eec8ee'),
+    Stat.storm => tt('s_tempete_83afa8'),
+    Stat.clue => tt('s_indice_c1beb4'),
+    Stat.food => tt('s_nourriture_21b8ee'),
+    Stat.blood => tt('s_sang_f4d0f1'),
+    Stat.trail => tt('s_carte_a2ce94'),
+    Stat.gold => tt('s_or_3a2d5f'),
     Stat.powerstone => tt('s_pierre_de_puissance_a7c9eb'),
-    Stat.signature => 'Sort signature',
+    Stat.signature => tt('s_sort_signature_b13c73'),
   };
 }
 

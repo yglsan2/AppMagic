@@ -1,5 +1,6 @@
 import 'package:mtg_table/data/scryfall_card.dart';
 import 'package:mtg_table/domain/journal_event.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Moteur léger : modèles connus + reconnaissance assistée du texte simple.
 /// Les interactions complexes restent à confirmer par la table.
@@ -15,23 +16,23 @@ class CardEffectEngine {
     if (fromText.isNotEmpty) return fromText;
 
     if (card.isLand) {
-      return const [
+      return [
         EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Terrain joué (pas d’effet de vie détecté)',
+          label: tt('s_terrain_jou_pas_d_effet_de_vie_d_tect_09d542'),
           confidence: 1,
         ),
       ];
     }
 
-    return const [
+    return [
       EffectSuggestion(
         kind: EffectKind.noteOnly,
         amount: 0,
         scope: EffectScope.none,
-        label: 'Effet complexe · à saisir / confirmer manuellement',
+        label: tt('s_effet_complexe_saisir_confirmer_manuelle_92dc4c'),
         confidence: 0.2,
       ),
     ];
@@ -65,8 +66,8 @@ class CardEffectEngine {
           amount: amount ?? 0,
           scope: EffectScope.controller,
           label: amount == null
-              ? 'Le lanceur gagne X PV'
-              : 'Le lanceur gagne $amount PV',
+              ? tt('s_le_lanceur_gagne_x_pv_00a472')
+              : tt('d_le_lanceur_gagne_pv_c391bc', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.85,
         ),
@@ -84,8 +85,8 @@ class CardEffectEngine {
           amount: amount ?? 0,
           scope: EffectScope.target,
           label: amount == null
-              ? 'Un joueur gagne X PV'
-              : 'Un joueur gagne $amount PV',
+              ? tt('s_un_joueur_gagne_x_pv_a99272')
+              : tt('d_un_joueur_gagne_pv_980b48', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.8,
         ),
@@ -104,8 +105,8 @@ class CardEffectEngine {
           amount: -(amount ?? 0),
           scope: EffectScope.opponents,
           label: amount == null
-              ? 'Chaque adversaire perd X PV'
-              : 'Chaque adversaire perd $amount PV',
+              ? tt('s_chaque_adversaire_perd_x_pv_ad59c9')
+              : tt('d_chaque_adversaire_perd_pv_3621b8', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.9,
         ),
@@ -122,8 +123,8 @@ class CardEffectEngine {
           amount: -(amount ?? 0),
           scope: EffectScope.opponents,
           label: amount == null
-              ? 'Chaque adversaire perd X PV'
-              : 'Chaque adversaire perd $amount PV',
+              ? tt('s_chaque_adversaire_perd_x_pv_ad59c9')
+              : tt('d_chaque_adversaire_perd_pv_3621b8', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.9,
         ),
@@ -141,8 +142,8 @@ class CardEffectEngine {
           amount: -(amount ?? 0),
           scope: EffectScope.eachPlayer,
           label: amount == null
-              ? 'Chaque joueur perd X PV'
-              : 'Chaque joueur perd $amount PV',
+              ? tt('s_chaque_joueur_perd_x_pv_4cc0b2')
+              : tt('d_chaque_joueur_perd_pv_6a7897', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.85,
         ),
@@ -159,8 +160,8 @@ class CardEffectEngine {
           amount: -(amount ?? 0),
           scope: EffectScope.eachPlayer,
           label: amount == null
-              ? 'Chaque joueur perd X PV'
-              : 'Chaque joueur perd $amount PV',
+              ? tt('s_chaque_joueur_perd_x_pv_4cc0b2')
+              : tt('d_chaque_joueur_perd_pv_6a7897', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.85,
         ),
@@ -178,8 +179,8 @@ class CardEffectEngine {
           amount: -(amount ?? 0),
           scope: EffectScope.target,
           label: amount == null
-              ? 'La cible perd X PV'
-              : 'La cible perd $amount PV',
+              ? tt('s_la_cible_perd_x_pv_97d324')
+              : tt('d_la_cible_perd_pv_9bfc88', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.8,
         ),
@@ -206,8 +207,8 @@ class CardEffectEngine {
           amount: -(amount ?? 0),
           scope: EffectScope.controller,
           label: amount == null
-              ? 'Le lanceur perd X PV'
-              : 'Le lanceur perd $amount PV',
+              ? tt('s_le_lanceur_perd_x_pv_1bde37')
+              : tt('d_le_lanceur_perd_pv_c023d2', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.75,
         ),
@@ -234,8 +235,8 @@ class CardEffectEngine {
               ? EffectScope.eachPlayer
               : EffectScope.target,
           label: amount == null
-              ? 'Inflige X blessures'
-              : 'Inflige $amount blessures (PV)',
+              ? tt('s_inflige_x_blessures_e9377e')
+              : tt('d_inflige_blessures_pv_dc7f77', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.7,
         ),
@@ -254,8 +255,8 @@ class CardEffectEngine {
           amount: amount ?? 0,
           scope: EffectScope.target,
           label: amount == null
-              ? 'X marqueurs poison'
-              : '$amount marqueur(s) poison',
+              ? tt('s_x_marqueurs_poison_121010')
+              : tt('d_marqueur_s_poison_a43e14', {'v0': amount}),
           needsAmount: amount == null,
           confidence: 0.75,
         ),
@@ -329,6 +330,9 @@ class CardEffectEngine {
     ];
   }
 
+  static const _gainWords = ['gagne', 'gain', 'iegūst', 'uzvar'];
+  static const _lossWords = ['perd', 'lose', 'zaudē', 'blessure', 'damage', 'bojāj', 'inflige', 'deals', 'nodara'];
+
   int _signedLife(EffectSuggestion suggestion, int resolvedAmount) {
     final label = suggestion.label.toLowerCase();
     final mag = suggestion.needsAmount || suggestion.amount == 0
@@ -336,10 +340,8 @@ class CardEffectEngine {
         : suggestion.amount.abs();
     if (suggestion.amount < 0) return -mag;
     if (suggestion.amount > 0) return mag;
-    if (label.contains('gagne')) return mag;
-    if (label.contains('perd') ||
-        label.contains('blessure') ||
-        label.contains('inflige')) {
+    if (_gainWords.any(label.contains)) return mag;
+    if (_lossWords.any(label.contains)) {
       return -mag;
     }
     return -mag;
@@ -355,111 +357,111 @@ class CardEffectEngine {
     final key = name.toLowerCase().trim();
     final templates = <String, List<EffectSuggestion>>{
       'lightning bolt': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: -3,
           scope: EffectScope.target,
-          label: 'Inflige 3 blessures à une cible',
+          label: tt('s_inflige_3_blessures_une_cible_90ef4a'),
           confidence: 1,
         ),
       ],
       'shock': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: -2,
           scope: EffectScope.target,
-          label: 'Inflige 2 blessures à une cible',
+          label: tt('s_inflige_2_blessures_une_cible_34b63c'),
           confidence: 1,
         ),
       ],
       'lava spike': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: -3,
           scope: EffectScope.target,
-          label: 'Inflige 3 blessures à un joueur',
+          label: tt('s_inflige_3_blessures_un_joueur_4e1969'),
           confidence: 1,
         ),
       ],
       'gray merchant of asphodel': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: 0,
           scope: EffectScope.opponents,
-          label: 'Chaque adversaire perd X PV (dévotion au noir)',
+          label: tt('s_chaque_adversaire_perd_x_pv_d_votion_au__9e1200'),
           needsAmount: true,
           confidence: 0.95,
         ),
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: 0,
           scope: EffectScope.controller,
-          label: 'Le lanceur gagne autant de PV',
+          label: tt('s_lanceur_gagne_autant'),
           needsAmount: true,
           confidence: 0.95,
         ),
       ],
       'exsanguinate': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: 0,
           scope: EffectScope.opponents,
-          label: 'Chaque adversaire perd X PV',
+          label: tt('s_chaque_adversaire_perd_x_pv_ad59c9'),
           needsAmount: true,
           confidence: 1,
         ),
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: 0,
           scope: EffectScope.controller,
-          label: 'Vous gagnez la somme perdue',
+          label: tt('s_vous_gagnez_la_somme'),
           needsAmount: true,
           confidence: 0.9,
         ),
       ],
       'toxic deluge': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: '−X/−X jusqu’à la fin du tour (créatures · manuel)',
+          label: tt('s_x_x_jusqu_la_fin_du_tour_cr_atures_manue_cb52d7'),
           confidence: 0.5,
         ),
       ],
       'swords to plowshares': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: 0,
           scope: EffectScope.target,
-          label: 'Le contrôleur de la créature gagne autant de points de vie que sa force',
+          label: tt('s_le_contr_leur_de_la_cr_ature_gagne_autan_d33b77'),
           needsAmount: true,
           confidence: 0.85,
         ),
       ],
       'path to exile': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Exile la créature. Son contrôleur peut chercher un terrain.',
+          label: tt('s_exile_la_cr_ature_son_contr_leur_peut_ch_7cbd56'),
           confidence: 0.6,
         ),
       ],
       'sol ring': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Artefact de mana · journal seulement',
+          label: tt('s_artefact_de_mana_journal_seulement_fc9c5f'),
           confidence: 1,
         ),
       ],
       'feed the swarm': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: 0,
           scope: EffectScope.controller,
-          label: 'Vous perdez autant de points de vie que le coût de mana',
+          label: tt('s_vous_perdez_autant_de_points_de_vie_que__cf0d51'),
           needsAmount: true,
           confidence: 0.85,
         ),
@@ -474,74 +476,74 @@ class CardEffectEngine {
         ),
       ],
       'demonic tutor': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Recherche de carte · journal seulement',
+          label: tt('s_recherche_de_carte_journal_seulement_66c888'),
           confidence: 1,
         ),
       ],
       'fracture': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Détruit artefact ou enchantement · journal',
+          label: tt('s_d_truit_artefact_ou_enchantement_journal_55d9ef'),
           confidence: 0.7,
         ),
       ],
       'generous gift': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Détruit permanent · jeton 3/3 · journal',
+          label: tt('s_d_truit_permanent_jeton_3_3_journal_6e0dd9'),
           confidence: 0.7,
         ),
       ],
       'beast within': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Détruit permanent · jeton 3/3 · journal',
+          label: tt('s_d_truit_permanent_jeton_3_3_journal_6e0dd9'),
           confidence: 0.7,
         ),
       ],
       'aetherflux reservoir': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.life,
           amount: -50,
           scope: EffectScope.target,
-          label: 'Payer 50 PV : 50 blessures à une cible',
+          label: tt('s_payer_50_pv_50_blessures_une_cible_8c542a'),
           confidence: 0.9,
         ),
       ],
       'deflecting swat': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Change la cible d’un sort · journal',
+          label: tt('s_change_la_cible_d_un_sort_journal_cb8d37'),
           confidence: 0.5,
         ),
       ],
       'fierce guardianship': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Contrecarre un sort non-créature · journal',
+          label: tt('s_contrecarre_un_sort_non_cr_ature_journal_7131e7'),
           confidence: 0.6,
         ),
       ],
       'deadly rollick': [
-        const EffectSuggestion(
+        EffectSuggestion(
           kind: EffectKind.noteOnly,
           amount: 0,
           scope: EffectScope.none,
-          label: 'Exile une créature · journal',
+          label: tt('s_exile_une_cr_ature_journal_58d752'),
           confidence: 0.6,
         ),
       ],

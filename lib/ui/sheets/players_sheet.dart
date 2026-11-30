@@ -32,13 +32,13 @@ class PlayersSheet extends StatelessWidget {
         final count = game.players.length;
         final minPlayers = game.sharedLife ? 2 : 1;
         return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
           children: [
             Text(
               tt('s_joueurs_a_table_55402c'),
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text(
               game.sharedLife
                   ? tt('s_vie_partagee_le_nombre_reste_pair_3e64c0'): tt('s_changez_le_nombre_sans_quitter_la_partie_bae054'),
@@ -78,7 +78,7 @@ class PlayersSheet extends StatelessWidget {
                   onPressed: count <= minPlayers
                       ? null
                       : () => controller.removePlayer(player.id),
-                  icon: const Icon(Icons.remove_circle_outline),
+                  icon: Icon(Icons.remove_circle_outline),
                 ),
                 onTap: () async {
                   final name = await askName(
@@ -96,7 +96,7 @@ class PlayersSheet extends StatelessWidget {
                 onPressed: count >= maxTablePlayers
                     ? null
                     : () => controller.addPlayer(),
-                icon: const Icon(Icons.person_add_alt_1),
+                icon: Icon(Icons.person_add_alt_1),
                 label: Text(tt('s_ajouter_un_joueur_0e870f')),
               ),
             ),

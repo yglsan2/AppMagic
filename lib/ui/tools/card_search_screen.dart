@@ -64,7 +64,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
         });
         return;
       }
-      final cards = result.value ?? const [];
+      final cards = result.value ?? [];
       setState(() {
         _hits = [
           for (final card in cards)

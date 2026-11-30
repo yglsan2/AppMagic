@@ -398,7 +398,7 @@ class _SetupScreenState extends State<SetupScreen> {
               if (widget.resumeLabel != null) ...[
                 FilledButton.tonalIcon(
                   onPressed: widget.onResume,
-                  icon: const Icon(Icons.play_arrow),
+                  icon: Icon(Icons.play_arrow),
                   label: Text(widget.resumeLabel!),
                 ),
                 SizedBox(height: 12),
@@ -884,7 +884,7 @@ class _SetupScreenState extends State<SetupScreen> {
                     ),
                   )
                 else
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
               ],
               Theme(
                 data: Theme.of(context).copyWith(dividerColor: Colors.transparent),

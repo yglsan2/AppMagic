@@ -79,7 +79,7 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
           Row(
             children: [
               Expanded(child: _countButton(1, tt('s_un_80a9a9'))),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Expanded(child: _countButton(2, 'Deux')),
             ],
           ),

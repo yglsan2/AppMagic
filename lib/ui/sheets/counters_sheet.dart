@@ -61,7 +61,7 @@ class CountersSheet extends StatelessWidget {
         }
 
         return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, 24),
           children: [
             Text(
               player.name,
@@ -244,7 +244,7 @@ class CountersSheet extends StatelessWidget {
               ),
             if (controller.game.format == MatchFormat.oathbreaker)
               _StatRow(
-                label: player.signatureName,
+                label: player.signatureLabel,
                 note:
                     tt('d_signature_cost', {'cost': '${player.signatureCasts * 2}'}),
                 tip: tips ? tipSignature : null,
@@ -256,7 +256,7 @@ class CountersSheet extends StatelessWidget {
                   final name = await askName(
                     context,
                     title: tt('s_sort_signature_b13c73'),
-                    initial: player.signatureName,
+                    initial: player.signatureLabel,
                   );
                   if (name == null) return;
                   controller.setSignatureName(playerId, name);

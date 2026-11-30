@@ -1,4 +1,5 @@
 import 'package:mtg_table/data/app_log.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Quatre essais, un catch, un finally.
 ///
@@ -82,7 +83,7 @@ class TryResult<T> {
 Future<TryResult<T>> withFourTriesResult<T>(
   Future<T> Function() action, {
   Duration baseDelay = const Duration(milliseconds: 200),
-  String failMessage = 'Échec après plusieurs tentatives.',
+  String? failMessage,
   bool Function(Object error, int attempt)? shouldRetry,
 }) async {
   try {
@@ -93,6 +94,6 @@ Future<TryResult<T>> withFourTriesResult<T>(
     );
     return TryResult.ok(value);
   } on Object {
-    return TryResult.fail(failMessage);
+    return TryResult.fail(failMessage ?? tt('s_chec_apr_s_plusieurs_tentatives_d710df'));
   }
 }

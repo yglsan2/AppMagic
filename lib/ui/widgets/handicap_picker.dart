@@ -45,7 +45,7 @@ class HandicapPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1F28),
+        color: Color(0xFF1A1F28),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
@@ -56,9 +56,9 @@ class HandicapPicker extends StatelessWidget {
           children: [
             Text(
               tt('d_deck_level', {'start': '$_start'}),
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Text(
               tt('s_choisissez_un_palier_ou_reglez_un_bonus_malu_726ec3'),
               style: TextStyle(
@@ -85,7 +85,7 @@ class HandicapPicker extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             Text(
               tt('s_personnaliser_les_pv_c429b0'),
               style: TextStyle(

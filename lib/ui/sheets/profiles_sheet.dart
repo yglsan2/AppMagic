@@ -43,7 +43,7 @@ Future<PlayerProfile?> showPickProfileSheet(
                           backgroundColor: playerColor(profile.color),
                           child: Text(
                             playerInitial(profile.name),
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: Colors.black,
                               fontWeight: FontWeight.w900,
                             ),

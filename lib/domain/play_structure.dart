@@ -109,7 +109,7 @@ List<String> deckStructureNotes({
 }
 
 List<String> playedStructureNotes(SeatStructure seat) {
-  if (seat.noted < 8) return const [];
+  if (seat.noted < 8) return [];
   final notes = <String>[];
   final setup = seat.lands + seat.ramp + seat.draw;
   if (seat.lands >= 30 && seat.ramp >= 4 && seat.creatures + seat.threats < seat.lands / 2) {
@@ -118,10 +118,7 @@ List<String> playedStructureNotes(SeatStructure seat) {
     );
   } else if (setup > seat.creatures + seat.threats && seat.threats <= 1) {
     notes.add(
-      'Sur les cartes notées de ${seat.name} : '
-      '${seat.lands} terrains, ${seat.ramp} accélérations, ${seat.draw} pioches, '
-      '${seat.creatures} créatures, ${seat.threats} sort de 6 ou plus. '
-      'La partie a surtout montré de la préparation.',
+      tt('d_sur_les_cartes_not_es_de_terrains_acc_l__9b9bef', {'v0': seat.name, 'v1': seat.lands, 'v2': seat.ramp, 'v3': seat.draw, 'v4': seat.creatures, 'v5': seat.threats}),
     );
   }
   return notes;

@@ -24,7 +24,7 @@ List<String> turnReminders(Game game, Player me) {
     }
   }
   if (game.format == MatchFormat.oathbreaker || me.signatureCasts > 0) {
-    final name = me.signatureName.trim().isEmpty ? 'Sort signature' : me.signatureName.trim();
+    final name = me.signatureName.trim().isEmpty ? tt('s_sort_signature_b13c73') : me.signatureName.trim();
     final extra = me.signatureCasts * 2;
     lines.add(
       extra > 0
@@ -35,7 +35,7 @@ List<String> turnReminders(Game game, Player me) {
     lines.add(tt('d2_vitesse_me_speed_4_une_seule_fois_ce_tou_a253ff', {'v0': me.speed}));
   }
   if (me.ring > 0 && me.ring < 4) {
-    lines.add('Anneau ${me.ring}/4.');
+    lines.add(tt('d_anneau_4_12417c', {'v0': me.ring}));
   }
   if (me.blessing) {
     lines.add(tt('s_faveur_de_la_cite_acquise_pour_le_reste_de_l_9e211c'));
@@ -63,7 +63,7 @@ List<String> turnReminders(Game game, Player me) {
       final taken = entry.value;
       if (taken <= 0 || taken + 5 < game.commanderThreshold) continue;
       final name = _commanderName(game, entry.key) ?? tt('s_un_commandant_fbb5a7');
-      lines.add(tt('d2_name_taken_game_commanderthreshold_degat_ada135', {'name': name, 'taken': taken, 'v2': game.commanderThreshold}));
+      lines.add(tt('d2_name_taken_game_commanderthreshold_degat_ada135', {'name': name, 'taken': taken, 'v0': game.commanderThreshold}));
     }
   }
   if (game.planechase) {

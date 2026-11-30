@@ -2,6 +2,7 @@ import 'package:mtg_table/data/repository.dart';
 import 'package:mtg_table/data/retry.dart';
 import 'package:mtg_table/data/scryfall_card.dart';
 import 'package:mtg_table/data/scryfall_client.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Recherche Scryfall avec cache local (réutilisation, rate-limit doux).
 class CardLookup {
@@ -18,7 +19,7 @@ class CardLookup {
   Future<TryResult<ScryfallCard?>> namedResult(String query) async {
     final key = query.trim().toLowerCase();
     if (key.length < 2) {
-      return const TryResult.fail('Nom trop court.');
+      return TryResult.fail(tt('s_nom_trop_court'));
     }
 
     final cached = await repo.loadCachedCard(key);
@@ -34,8 +35,8 @@ class CardLookup {
     // fetchScryfallCard applique déjà la méthode des 4 essais.
     final card = await fetchScryfallCard(query);
     if (card == null) {
-      return const TryResult.fail(
-        'Carte introuvable ou Scryfall inaccessible après 4 essais.',
+      return TryResult.fail(
+        tt('s_carte_introuvable_ou_scryfall_inaccessib_1212b3'),
       );
     }
     try {

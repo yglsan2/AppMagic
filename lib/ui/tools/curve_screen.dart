@@ -112,19 +112,19 @@ class _CurveScreenState extends State<CurveScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(tt('s_analyse_de_deck_fff702'))),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
           Text(
             tt('s_outil_a_part_hors_de_la_partie_collez_jusqu_5e79ba'),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           TextField(
             controller: _commander,
             decoration: InputDecoration(
               labelText: tt('s_commandant_si_la_liste_n_a_pas_de_section_ecbb0c'),
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           TextField(
             controller: _list,
             minLines: 10,
@@ -132,30 +132,30 @@ class _CurveScreenState extends State<CurveScreen> {
             decoration: InputDecoration(
               alignLabelWithHint: true,
               labelText: tt('s_deck_complet_c06be9'),
-              hintText: 'Commandant\n1 Atraxa, Praetors\' Voice\n\nDeck\n1 Sol Ring\n36 Forest\n\nRéserve\n1 Swords to Plowshares',
+              hintText: '${tt('setup_default_commander')}\nn1 Atraxa, Praetors\' Voice\nn\nnDeck\nn1 Sol Ring\nn36 Forest\nn\nn${tt('s_r_serve_f1bbfa')}\nn1 Swords to Plowshares',
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           FilledButton(
             onPressed: _busy ? null : _analyze,
             child: Text(_busy ? tt('s_lecture_304d18'): 'Analyser'),
           ),
           if (_error != null) ...[
-            const SizedBox(height: 12),
-            Text(_error!, style: const TextStyle(color: dangerCrit)),
+            SizedBox(height: 12),
+            Text(_error!, style: TextStyle(color: dangerCrit)),
           ],
           if (audit != null) ...[
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             Text(
               tt('d_audit_counts', {'commander': '${audit.commanderCards}', 'main': '${audit.mainCards}', 'side': '${audit.sideCards}', 'recognized': '${audit.recognized}', 'unknown': '${audit.unknown}'}),
-              style: const TextStyle(fontWeight: FontWeight.w800),
+              style: TextStyle(fontWeight: FontWeight.w800),
             ),
             if (audit.dropped > 0)
               Text(
                 tt('d_audit_dropped', {'dropped': '${audit.dropped}'}),
-                style: const TextStyle(color: dangerWarn),
+                style: TextStyle(color: dangerWarn),
               ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text(
               tt('d_audit_curve', {'lands': '${audit.curve.lands}', 'spells': '${audit.curve.spells}', 'avg': audit.curve.averageSpellMv.toStringAsFixed(1), 'ramp': '${audit.ramp}', 'draw': '${audit.draw}', 'interaction': '${audit.interaction}', 'wipes': '${audit.wipes}', 'fixing': '${audit.fixing}', 'threats': '${audit.threats}'}),
             ),
@@ -183,21 +183,21 @@ class _CurveScreenState extends State<CurveScreen> {
                     child: Text(
                       i == 7 ? '7+' : '$i',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 12),
+                      style: TextStyle(fontSize: 12),
                     ),
                   ),
               ],
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             Text(
               tt('s_repartition_ab17a6'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             Text(
               tt('d_audit_types', {'creatures': '${audit.creatures}', 'instants': '${audit.instants}', 'sorceries': '${audit.sorceries}', 'artifacts': '${audit.artifacts}', 'enchantments': '${audit.enchantments}', 'planeswalkers': '${audit.planeswalkers}'}),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             Text(
               tt('s_lecture_7d6df6'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
@@ -205,26 +205,26 @@ class _CurveScreenState extends State<CurveScreen> {
             const SizedBox(height: 6),
             Text(audit.portrait),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'Conseils',
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             for (var i = 0; i < audit.advice.length; i++)
               Padding(
-                padding: const EdgeInsets.only(top: 6),
+                padding: EdgeInsets.only(top: 6),
                 child: Text('${i + 1}. ${audit.advice[i]}'),
               ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             Text(
               tt('s_points_forts_14071b'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             for (final line in audit.strengths)
               Padding(
-                padding: const EdgeInsets.only(top: 6),
+                padding: EdgeInsets.only(top: 6),
                 child: Text(line),
               ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
             Text(
               tt('s_points_faibles_3fe44f'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
@@ -236,7 +236,7 @@ class _CurveScreenState extends State<CurveScreen> {
               ),
             for (final line in audit.weaknesses)
               Padding(
-                padding: const EdgeInsets.only(top: 6),
+                padding: EdgeInsets.only(top: 6),
                 child: Text(line),
               ),
             ..._nameBlock(tt('s_hors_identite_a6d8a5'), audit.offIdentity),

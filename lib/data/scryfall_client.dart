@@ -7,6 +7,7 @@ import 'package:mtg_table/data/safe_image.dart';
 import 'package:mtg_table/data/scryfall_card.dart';
 import 'package:mtg_table/domain/mana_curve.dart';
 import 'package:mtg_table/domain/play_structure.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Map<String, dynamic>? _decodeMap(String body) {
   try {
@@ -83,11 +84,11 @@ Future<String?> fetchCommanderArtUrl(String name) async {
 Future<TryResult<String?>> fetchCommanderArtUrlResult(String name) async {
   final trimmed = name.trim();
   if (trimmed.length < 2) {
-    return const TryResult.fail('Nom trop court.');
+    return TryResult.fail(tt('s_nom_trop_court'));
   }
   return withFourTriesResult(
     () => _artOnce(trimmed),
-    failMessage: 'Impossible de joindre Scryfall après 4 essais.',
+    failMessage: tt('s_impossible_de_joindre_scryfall_apr_s_4_e_dd877a'),
   );
 }
 
@@ -196,11 +197,11 @@ Future<TryResult<List<ScryfallCard>>> searchScryfallCardsResult(
 }) async {
   final trimmed = query.trim();
   if (trimmed.length < 2) {
-    return const TryResult.ok([]);
+    return TryResult.ok([]);
   }
   return withFourTriesResult(
     () => _searchOnce(trimmed, limit),
-    failMessage: 'Recherche Scryfall indisponible après 4 essais.',
+    failMessage: tt('s_recherche_scryfall_indisponible_apr_s_4__691b1f'),
   );
 }
 

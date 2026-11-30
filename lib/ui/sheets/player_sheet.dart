@@ -98,7 +98,7 @@ class PlayerSheet extends StatelessWidget {
                         backgroundColor: color,
                         child: Text(
                           playerInitial(player.name),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.black,
                             fontWeight: FontWeight.w900,
                             fontSize: 18,
@@ -255,7 +255,7 @@ class PlayerSheet extends StatelessWidget {
                         color: Colors.white.withValues(alpha: 0.65),
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     for (final commander in player.commanders)
                       Card(
                         color: Color(0xFF12151C),
@@ -383,7 +383,7 @@ class PlayerSheet extends StatelessWidget {
                             child: Text(tt('s_voir_prive_927b2b')),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        SizedBox(width: 8),
                         Expanded(
                           child: FilledButton(
                             onPressed: player.treacheryRevealed
@@ -405,13 +405,13 @@ class PlayerSheet extends StatelessWidget {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(tt('s_sort_signature_b13c73')),
-                      subtitle: Text(player.signatureName),
+                      subtitle: Text(player.signatureLabel),
                       trailing: Icon(Icons.edit_outlined),
                       onTap: () async {
                         final name = await askName(
                           context,
                           title: tt('s_sort_signature_b13c73'),
-                          initial: player.signatureName,
+                          initial: player.signatureLabel,
                           hint: 'Ex. Lightning Bolt',
                         );
                         if (name == null) return;
@@ -450,9 +450,9 @@ class PlayerSheet extends StatelessWidget {
                         OutlinedButton(
                           onPressed: () => controller.addClockBank(
                             playerId,
-                            const Duration(minutes: 1),
+                            Duration(minutes: 1),
                           ),
-                          child: const Text('+1 min'),
+                          child: Text('+1 min'),
                         ),
                       ],
                     ),

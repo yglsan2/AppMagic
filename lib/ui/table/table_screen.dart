@@ -97,7 +97,7 @@ class _CombatCrownAsk extends StatelessWidget {
     ];
     return Material(
       elevation: 8,
-      color: const Color(0xFF2A2418),
+      color: Color(0xFF2A2418),
       borderRadius: BorderRadius.circular(16),
       child: Padding(
         padding: EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -109,7 +109,7 @@ class _CombatCrownAsk extends StatelessWidget {
               attacker == null
                   ? tt('d_monarch_loses', {'name': monarch.name})
                   : tt('d_attacker_monarch', {'attacker': attacker.name, 'monarch': monarch.name}),
-              style: const TextStyle(fontWeight: FontWeight.w800),
+              style: TextStyle(fontWeight: FontWeight.w800),
             ),
             SizedBox(height: 8),
             Wrap(
@@ -275,7 +275,7 @@ class _TableScreenState extends State<TableScreen>
     final fresh = crown != null &&
         widget.controller.crownAt != null &&
         DateTime.now().difference(widget.controller.crownAt!) <
-            const Duration(seconds: 5);
+            Duration(seconds: 5);
     final mine = link?.mySeat;
     final privateSeat =
         link != null && link.linked && !link.center && mine != null;
@@ -382,7 +382,7 @@ class _TableScreenState extends State<TableScreen>
     if (personal && !game.players.any((player) => player.id == mine)) return;
     final active = game.players[game.activeIndex].id;
     if (personal && mine != active) {
-      _coachLines = const [];
+      _coachLines = [];
       return;
     }
     final me = widget.controller.playerById(personal ? mine : active);
@@ -393,7 +393,7 @@ class _TableScreenState extends State<TableScreen>
         _coachPoison = reached;
         if (reached >= game.poisonThreshold - 2) {
           _showToast(
-            tt('d2_poison_reached_le_seuil_est_game_poisont_4831b4', {'reached': reached, 'v1': game.poisonThreshold}),
+            tt('d2_poison_reached_le_seuil_est_game_poisont_4831b4', {'reached': reached, 'v0': game.poisonThreshold}),
             const Duration(seconds: 4),
           );
           return;
@@ -1070,7 +1070,7 @@ class _TableScreenState extends State<TableScreen>
                     top: 64,
                     child: Material(
                       elevation: 8,
-                      color: const Color(0xFF1C2430),
+                      color: Color(0xFF1C2430),
                       borderRadius: BorderRadius.circular(16),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(maxHeight: 220),
@@ -1184,7 +1184,7 @@ class _LifeFeedStrip extends StatelessWidget {
         .join(' · ');
     final extra = log.length > 3 ? log.length - 3 : 0;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+      padding: EdgeInsets.fromLTRB(12, 0, 12, 4),
       child: Material(
         color: Colors.black.withValues(alpha: 0.28),
         borderRadius: BorderRadius.circular(12),
@@ -1322,7 +1322,7 @@ class _Bar extends StatelessWidget {
                           style: TextButton.styleFrom(
                             visualDensity: VisualDensity.compact,
                             padding: EdgeInsets.zero,
-                            minimumSize: const Size(0, 24),
+                            minimumSize: Size(0, 24),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           onPressed: () {
@@ -1736,7 +1736,7 @@ class _LiveClocksState extends State<_LiveClocks> {
     final bank = widget.controller.activeBankRemaining;
     final label = chess
         ? tt('d2_active_name_formatclock_bank_tour_turn_m_2f2c67', {'v0': active.name, 'v1': _formatClock(bank), 'turn': turn, 'match': match}): over
-        ? tt('d2_tour_turn_alerte_limit_s_partie_match_f589c9', {'turn': turn, 'v1': limit, 'match': match}): tt('d2_tour_turn_partie_match_b1a357', {'turn': turn, 'match': match});
+        ? tt('d2_tour_turn_alerte_limit_s_partie_match_f589c9', {'turn': turn, 'v0': limit, 'match': match}): tt('d2_tour_turn_partie_match_b1a357', {'turn': turn, 'match': match});
     return Text(
       label,
       maxLines: 1,
@@ -2273,7 +2273,7 @@ class _TableExtrasState extends State<_TableExtras> {
                   ),
                 ],
                 if (hasBounty) ...[
-                  if (hasPlane || hasScheme) const SizedBox(width: 6),
+                  if (hasPlane || hasScheme) SizedBox(width: 6),
                   HelpTip(
                     enabled: widget.showTips,
                     title: tipBounty.title,

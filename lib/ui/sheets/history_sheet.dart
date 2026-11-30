@@ -127,7 +127,7 @@ class _HistorySheetState extends State<HistorySheet> {
               ],
             ],
             if (!game.tournament && journal.isNotEmpty) ...[
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               StructureNotes(seats: journalStructure(game, controller.journal)),
             ],
             if (journal.isNotEmpty &&

@@ -91,7 +91,7 @@ class _TableLinkSheet extends StatelessWidget {
               ),
             ],
             if (link.linked) ...[
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 link.pathLabel,
                 textAlign: TextAlign.center,
@@ -108,7 +108,7 @@ class _TableLinkSheet extends StatelessWidget {
               Text(
                 tt('s_jusqu_a_12_joueurs_le_qr_contient_l_adresse_b35241'),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               FilledButton.icon(
                 onPressed: link.searching
                     ? null
@@ -148,7 +148,7 @@ class _TableLinkSheet extends StatelessWidget {
               Text(
                 tt('s_quatre_telephones_sans_le_wi_fi_du_lieu_les_f272db'),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               FilledButton.icon(
                 onPressed: link.searching
                     ? null
@@ -550,7 +550,7 @@ class LinkedSeatPicker extends StatelessWidget {
               backgroundColor: playerColor(player.color),
               child: Text(
                 playerInitial(player.name),
-                style: const TextStyle(
+                style: TextStyle(
                   color: Colors.black,
                   fontWeight: FontWeight.w800,
                 ),

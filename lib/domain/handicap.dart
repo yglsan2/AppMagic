@@ -36,7 +36,7 @@ extension DeckBracketX on DeckBracket {
     DeckBracket.fair => tt('s_equilibre_009928'),
     DeckBracket.strong => tt('s_optimise_74ec3f'),
     DeckBracket.cedh => tt('s_competitif_cedh_c62169'),
-    DeckBracket.custom => 'Personnalisé',
+    DeckBracket.custom => tt('format_custom_label'),
   };
 
   String get help => switch (this) {

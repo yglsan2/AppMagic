@@ -155,26 +155,26 @@ class _DiceSheetState extends State<DiceSheet> {
               ),
           ],
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
               onPressed: _count > 1 ? () => setState(() => _count--) : null,
-              icon: const Icon(Icons.remove),
+              icon: Icon(Icons.remove),
             ),
             Text(
               tt('d_dice_count', {'count': '$_count', 's': _count > 1 ? 's' : ''}),
-              style: const TextStyle(fontSize: 18),
+              style: TextStyle(fontSize: 18),
             ),
             IconButton(
               onPressed: _count < 12 ? () => setState(() => _count++) : null,
-              icon: const Icon(Icons.add),
+              icon: Icon(Icons.add),
             ),
           ],
         ),
         FilledButton(onPressed: _roll, child: Text(tt('s_lancer_f7407e'))),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,

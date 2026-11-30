@@ -366,7 +366,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                   night.code,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.1,
@@ -438,7 +438,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                   '${(board[i].winRate * 100).round()} %',
                 ),
                 trailing: Text(
-                  tt('d_pts', {'v0': board[i].points}),
+                  tt('d_pts_731a12', {'v0': board[i].points}),
                   style: const TextStyle(
                     fontWeight: FontWeight.w900,
                     fontSize: 16,

@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:mtg_table/l10n/tt.dart';
 
 /// Plan Planechase : nom + effet chaos (résumé FR pour la table).
 class PlaneCard {
@@ -23,32 +24,32 @@ class SchemeCard {
 
 /// Carte Bounty (OTJ).
 class BountyCard {
-  const BountyCard({required this.name, required this.reward});
+  BountyCard({required this.name, required this.reward});
 
   final String name;
   final String reward;
 }
 
-const officialPlanes = <PlaneCard>[
+final officialPlanes = <PlaneCard>[
   PlaneCard(
     name: 'Aretopolis',
-    chaos: 'Chaos : chaque joueur crée un jeton Trésor.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_tr_sor_c579d5'),
   ),
   PlaneCard(
     name: 'Astral Arena',
-    chaos: 'Chaos : chaque créature gagne « menace » jusqu’à la fin du tour.',
+    chaos: tt('s_chaos_chaque_cr_ature_gagne_menace_jusqu_d21f55'),
   ),
   PlaneCard(
     name: 'Cliffside Market',
-    chaos: 'Chaos : chaque joueur peut échanger le contrôle de permanents.',
+    chaos: tt('s_chaos_chaque_joueur_peut_changer_le_cont_028e24'),
   ),
   PlaneCard(
     name: 'Edge of Malacol',
-    chaos: 'Chaos : chaque joueur sacrifie un permanent non-terrain.',
+    chaos: tt('s_chaos_chaque_joueur_sacrifie_un_permanen_20ef84'),
   ),
   PlaneCard(
     name: 'Eloren Wilds',
-    chaos: 'Chaos : chaque joueur cherche une carte créature dans sa bibliothèque.',
+    chaos: tt('s_chaos_chaque_joueur_cherche_une_carte_cr_d6392c'),
   ),
   PlaneCard(
     name: 'Feeding Grounds',
@@ -60,11 +61,11 @@ const officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Glimmervoid Basin',
-    chaos: 'Chaos : chaque joueur crée un jeton artefact 0/0.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_artefa_ffa8d7'),
   ),
   PlaneCard(
     name: 'Grixis',
-    chaos: 'Chaos : chaque joueur se défausse d’une carte puis pioche une carte.',
+    chaos: tt('s_chaos_chaque_joueur_se_d_fausse_d_une_ca_508a50'),
   ),
   PlaneCard(
     name: 'Horizon Boughs',
@@ -72,7 +73,7 @@ const officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Immersturm',
-    chaos: 'Chaos : chaque joueur crée un jeton Dragon 4/4 rouge.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_dragon_c92b7b'),
   ),
   PlaneCard(
     name: 'Iquatana',
@@ -80,67 +81,67 @@ const officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Isle of Vesuva',
-    chaos: 'Chaos : chaque joueur crée un jeton qui est une copie d’une créature.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_qui_es_f18c48'),
   ),
   PlaneCard(
     name: 'Jund',
-    chaos: 'Chaos : chaque joueur sacrifie une créature.',
+    chaos: tt('s_chaos_chaque_joueur_sacrifie_une_cr_atur_2f44ca'),
   ),
   PlaneCard(
     name: 'Kharasha Foothills',
-    chaos: 'Chaos : chaque joueur créé deux jetons Guerrier 1/1.',
+    chaos: tt('s_chaos_chaque_joueur_cr_deux_jetons_guerr_a0da1c'),
   ),
   PlaneCard(
     name: 'Krosa',
-    chaos: 'Chaos : les créatures gagnent +2/+2 jusqu’à la fin du tour.',
+    chaos: tt('s_chaos_les_cr_atures_gagnent_2_2_jusqu_la_c1654a'),
   ),
   PlaneCard(
     name: 'Llanowar',
-    chaos: 'Chaos : chaque joueur cherche une carte forêt.',
+    chaos: tt('s_chaos_chaque_joueur_cherche_une_carte_fo_f4ac67'),
   ),
   PlaneCard(
     name: 'Minamo',
-    chaos: 'Chaos : chaque joueur pioche deux cartes puis se défausse d’une.',
+    chaos: tt('s_chaos_chaque_joueur_pioche_deux_cartes_p_a11a5f'),
   ),
   PlaneCard(
     name: 'Mirrored Depths',
-    chaos: 'Chaos : chaque joueur lance un dé à 20 faces pour un effet aléatoire.',
+    chaos: tt('s_chaos_chaque_joueur_lance_un_d_20_faces__e58202'),
   ),
   PlaneCard(
     name: 'Mount Keralia',
-    chaos: 'Chaos : Mount Keralia inflige 3 blessures à chaque créature.',
+    chaos: tt('s_chaos_mount_keralia_inflige_3_blessures__508d49'),
   ),
   PlaneCard(
     name: 'Murasa',
-    chaos: 'Chaos : chaque joueur peut mettre un terrain de sa bibliothèque.',
+    chaos: tt('s_chaos_chaque_joueur_peut_mettre_un_terra_37df08'),
   ),
   PlaneCard(
     name: 'Naar Isle',
-    chaos: 'Chaos : chaque joueur sacrifie un artefact ou une créature.',
+    chaos: tt('s_chaos_chaque_joueur_sacrifie_un_artefact_011570'),
   ),
   PlaneCard(
     name: 'Naya',
-    chaos: 'Chaos : chaque joueur crée un jeton Bête 3/3.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_b_te_3_e1cf90'),
   ),
   PlaneCard(
     name: 'Otaria',
-    chaos: 'Chaos : chaque joueur peut renvoyer une créature de son cimetière.',
+    chaos: tt('s_chaos_chaque_joueur_peut_renvoyer_une_cr_2d59d4'),
   ),
   PlaneCard(
     name: 'Panopticon',
-    chaos: 'Chaos : chaque joueur devient monarque jusqu’à son prochain tour.',
+    chaos: tt('s_chaos_chaque_joueur_devient_monarque_jus_566b33'),
   ),
   PlaneCard(
     name: 'Pools of Becoming',
-    chaos: 'Chaos : mélangez les cartes exilées dans les bibliothèques.',
+    chaos: tt('s_chaos_m_langez_les_cartes_exil_es_dans_l_a07cbe'),
   ),
   PlaneCard(
     name: 'Quicksilver Sea',
-    chaos: 'Chaos : chaque joueur peut lancer un sort sans payer son coût de mana.',
+    chaos: tt('s_chaos_chaque_joueur_peut_lancer_un_sort__e32886'),
   ),
   PlaneCard(
     name: 'Raven’s Run',
-    chaos: 'Chaos : chaque joueur crée un jeton Faerie 1/1 avec le vol.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_faerie_35afc4'),
   ),
   PlaneCard(
     name: 'Sanctum of Serra',
@@ -148,27 +149,27 @@ const officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Sea of Sand',
-    chaos: 'Chaos : détruisez tous les terrains non-basiques.',
+    chaos: tt('s_chaos_d_truisez_tous_les_terrains_non_ba_c1ee50'),
   ),
   PlaneCard(
     name: 'Shiv',
-    chaos: 'Chaos : chaque joueur crée un jeton Dragon 5/5.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_dragon_cd1bae'),
   ),
   PlaneCard(
     name: 'Skybreen',
-    chaos: 'Chaos : chaque joueur crée un jeton Géant 4/4.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_g_ant__2daf22'),
   ),
   PlaneCard(
     name: 'Sokenzan',
-    chaos: 'Chaos : chaque joueur crée trois jetons Gobelin 1/1.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_trois_jetons_go_0d5ea6'),
   ),
   PlaneCard(
     name: 'Stronghold Furnace',
-    chaos: 'Chaos : Stronghold Furnace inflige 5 blessures à chaque joueur.',
+    chaos: tt('s_chaos_stronghold_furnace_inflige_5_bless_46276e'),
   ),
   PlaneCard(
     name: 'Takenuma',
-    chaos: 'Chaos : chaque joueur crée un jeton Spirit 2/2.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_spirit_fc5bbd'),
   ),
   PlaneCard(
     name: 'The Dark Barony',
@@ -176,7 +177,7 @@ const officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'The Eon Fog',
-    chaos: 'Chaos : sautez la prochaine étape de combat.',
+    chaos: tt('s_chaos_sautez_la_prochaine_tape_de_combat_b9e61a'),
   ),
   PlaneCard(
     name: 'The Fourth Sphere',
@@ -188,35 +189,35 @@ const officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'The Hippodrome',
-    chaos: 'Chaos : chaque joueur crée un jeton Cheval 2/2.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_cheval_44b02b'),
   ),
   PlaneCard(
     name: 'The Maelstrom',
-    chaos: 'Chaos : chaque joueur révèle le dessus de sa bibliothèque et le joue.',
+    chaos: tt('s_chaos_chaque_joueur_r_v_le_le_dessus_de__ba07b3'),
   ),
   PlaneCard(
     name: 'The Swath',
-    chaos: 'Chaos : détruisez toutes les créatures.',
+    chaos: tt('s_chaos_d_truisez_toutes_les_cr_atures_d47227'),
   ),
   PlaneCard(
     name: 'Turri Island',
-    chaos: 'Chaos : chaque joueur crée un jeton Ape 3/3.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_ape_3__dd7521'),
   ),
   PlaneCard(
     name: 'Undercity Reaches',
-    chaos: 'Chaos : chaque joueur crée un jeton Assassin 1/1.',
+    chaos: tt('s_chaos_chaque_joueur_cr_e_un_jeton_assass_d5fa38'),
   ),
   PlaneCard(
     name: 'Velis Vel',
-    chaos: 'Chaos : chaque créature devient un Shapeshifter jusqu’à la fin du tour.',
+    chaos: tt('s_chaos_chaque_cr_ature_devient_un_shapesh_517b8e'),
   ),
   PlaneCard(
     name: 'Akoum',
-    chaos: 'Chaos : la terre tremble, des dégâts et des terrains en jeu.',
+    chaos: tt('s_chaos_la_terre_tremble_des_d_g_ts_et_des_f1d31a'),
   ),
   PlaneCard(
     name: 'Bant',
-    chaos: 'Chaos : l’ordre se resserre, des marqueurs et des échanges.',
+    chaos: tt('s_chaos_l_ordre_se_resserre_des_marqueurs__077be3'),
   ),
   PlaneCard(
     name: 'Esper',
@@ -224,69 +225,69 @@ const officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Ravnica',
-    chaos: 'Chaos : les guildes réclament leur dû.',
+    chaos: tt('s_chaos_les_guildes_r_clament_leur_d_cbaba1'),
   ),
   PlaneCard(
     name: 'Chaotic Aether',
     phenomenon: true,
-    chaos: 'Phénomène : les sorts coûtent moins, puis on marche encore.',
+    chaos: tt('s_ph_nom_ne_les_sorts_co_tent_moins_puis_o_1d5143'),
   ),
   PlaneCard(
     name: 'Interplanar Tunnel',
     phenomenon: true,
-    chaos: 'Phénomène : on peut changer de plan, puis on marche encore.',
+    chaos: tt('s_ph_nom_ne_on_peut_changer_de_plan_puis_o_76ee5e'),
   ),
   PlaneCard(
     name: 'Morphic Tide',
     phenomenon: true,
-    chaos: 'Phénomène : les permanents se recopient, puis on marche encore.',
+    chaos: tt('s_ph_nom_ne_les_permanents_se_recopient_pu_0783ea'),
   ),
   PlaneCard(
     name: 'Mutual Epiphany',
     phenomenon: true,
-    chaos: 'Phénomène : chacun pioche, puis on marche encore.',
+    chaos: tt('s_ph_nom_ne_chacun_pioche_puis_on_marche_e_e623df'),
   ),
   PlaneCard(
     name: 'Planewide Disaster',
     phenomenon: true,
-    chaos: 'Phénomène : la table encaisse, puis on marche encore.',
+    chaos: tt('s_ph_nom_ne_la_table_encaisse_puis_on_marc_7e8be7'),
   ),
   PlaneCard(
     name: 'Reality Shaping',
     phenomenon: true,
-    chaos: 'Phénomène : chacun peut poser un permanent, puis on marche encore.',
+    chaos: tt('s_ph_nom_ne_chacun_peut_poser_un_permanent_f4928d'),
   ),
   PlaneCard(
     name: 'Spatial Merging',
     phenomenon: true,
-    chaos: 'Phénomène : deux plans se superposent, puis on marche encore.',
+    chaos: tt('s_ph_nom_ne_deux_plans_se_superposent_puis_07ee7e'),
   ),
 ];
 
-const officialSchemes = <SchemeCard>[
+final officialSchemes = <SchemeCard>[
   SchemeCard(
     name: 'All Shall Smolder in My Wake',
-    effect: 'Détruisez tous les artefacts et enchantements non-jeton.',
+    effect: tt('s_d_truisez_tous_les_artefacts_et_enchante_ed6c84'),
   ),
   SchemeCard(
     name: 'Behold the Power of Destruction',
-    effect: 'Détruisez tous les non-terrains.',
+    effect: tt('s_d_truisez_tous_les_non_terrains_45875b'),
   ),
   SchemeCard(
     name: 'Choose Your Champion',
-    effect: 'Un adversaire devient votre champion jusqu’à votre prochain tour.',
+    effect: tt('s_un_adversaire_devient_votre_champion_jus_71189f'),
   ),
   SchemeCard(
     name: 'Dance, Pathetic Marionette',
-    effect: 'Chaque adversaire sacrifie une créature.',
+    effect: tt('s_chaque_adversaire_sacrifie_une_cr_ature_e6b62e'),
   ),
   SchemeCard(
     name: 'Every Hope Shall Wither',
-    effect: 'Chaque adversaire se défausse de deux cartes.',
+    effect: tt('s_chaque_adversaire_se_d_fausse_de_deux_ca_400027'),
   ),
   SchemeCard(
     name: 'I Call on the Ancient Magics',
-    effect: 'Cherchez deux cartes dans votre bibliothèque et mettez-les en main.',
+    effect: tt('s_cherchez_deux_cartes_dans_votre_biblioth_708e8a'),
   ),
   SchemeCard(
     name: 'I Delight in Your Convulsions',
@@ -294,27 +295,27 @@ const officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Know Naught but Fire',
-    effect: 'Chaque adversaire reçoit X blessures, X = cartes en main.',
+    effect: tt('s_chaque_adversaire_re_oit_x_blessures_x_c_d4d0ac'),
   ),
   SchemeCard(
     name: 'Look Skyward and Despair',
-    effect: 'Créez un jeton Dragon 5/5 rouge avec le vol.',
+    effect: tt('s_cr_ez_un_jeton_dragon_5_5_rouge_avec_le__341eff'),
   ),
   SchemeCard(
     name: 'May Civilization Collapse',
-    effect: 'Détruisez tous les terrains.',
+    effect: tt('s_d_truisez_tous_les_terrains_8ee985'),
   ),
   SchemeCard(
     name: 'My Crushing Masterstroke',
-    effect: 'Gagnez le contrôle de tous les permanents jusqu’à la fin du tour.',
+    effect: tt('s_gagnez_le_contr_le_de_tous_les_permanent_b55dd2'),
   ),
   SchemeCard(
     name: 'No One Has Opposed Me and Lived',
-    effect: 'Chaque adversaire sacrifie une créature et un artefact.',
+    effect: tt('s_chaque_adversaire_sacrifie_une_cr_ature__018863'),
   ),
   SchemeCard(
     name: 'Only Blood Ends Your Nightmares',
-    effect: 'Chaque adversaire sacrifie une créature ou perd 5 PV.',
+    effect: tt('s_chaque_adversaire_sacrifie_une_cr_ature__db8b32'),
   ),
   SchemeCard(
     name: 'Realms Befitting My Majesty',
@@ -322,19 +323,19 @@ const officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Root Out the Evil Doers',
-    effect: 'Détruisez jusqu’à trois créatures ciblées.',
+    effect: tt('s_d_truisez_jusqu_trois_cr_atures_cibl_es_17082f'),
   ),
   SchemeCard(
     name: 'The Dead Shall Serve',
-    effect: 'Chaque adversaire crée un jeton Zombie 2/2 noir.',
+    effect: tt('s_chaque_adversaire_cr_e_un_jeton_zombie_2_a7e603'),
   ),
   SchemeCard(
     name: 'The Fate of the Flammable',
-    effect: 'Chaque adversaire reçoit 5 blessures.',
+    effect: tt('s_chaque_adversaire_re_oit_5_blessures_503ca9'),
   ),
   SchemeCard(
     name: 'The Flesh Is Weak',
-    effect: 'Les créatures reçoivent -2/-2 jusqu’à la fin du tour.',
+    effect: tt('s_les_cr_atures_re_oivent_2_2_jusqu_la_fin_224b2c'),
   ),
   SchemeCard(
     name: 'Your Puny Minds Cannot Fathom',
@@ -342,11 +343,11 @@ const officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Your Will Is Not Your Own',
-    effect: 'Gagnez le contrôle d’une créature ciblée.',
+    effect: tt('s_gagnez_le_contr_le_d_une_cr_ature_cibl_e_1f7c30'),
   ),
   SchemeCard(
     name: 'All in Good Time',
-    effect: 'Prenez un tour supplémentaire après celui-ci.',
+    effect: tt('s_prenez_un_tour_suppl_mentaire_apr_s_celu_bc2826'),
   ),
   SchemeCard(
     name: 'Approach My Molten Realm',
@@ -354,7 +355,7 @@ const officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Behold My Power',
-    effect: 'Une grosse créature arrive sous vos ordres.',
+    effect: tt('s_une_grosse_cr_ature_arrive_sous_vos_ordr_f98940'),
   ),
   SchemeCard(
     name: 'Choose Your Demise',
@@ -366,7 +367,7 @@ const officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Nothing Can Stop Me Now',
-    effect: 'Vos permanents sont difficiles à arrêter ce tour.',
+    effect: tt('s_vos_permanents_sont_difficiles_arr_ter_c_7b1dbc'),
   ),
   SchemeCard(
     name: 'Surrender Your Thoughts',
@@ -374,26 +375,26 @@ const officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'The Iron Guardian Stirs',
-    effect: 'Un gardien artefact se dresse à vos côtés.',
+    effect: tt('s_un_gardien_artefact_se_dresse_vos_c_t_s_9c29dc'),
   ),
   SchemeCard(
     name: 'Tooth, Claw, and Tail',
-    effect: 'Des bêtes arrivent et se battent pour vous.',
+    effect: tt('s_des_b_tes_arrivent_et_se_battent_pour_vo_fb902f'),
   ),
 ];
 
-const officialBounties = <BountyCard>[
+final officialBounties = <BountyCard>[
   BountyCard(
     name: 'Wanted: Dead or Alive',
-    reward: 'Niveau 1 · 3 PV ou créez un Trésor quand un adversaire meurt.',
+    reward: tt('s_niveau_1_3_pv_ou_cr_ez_un_tr_sor_quand_u_3e7041'),
   ),
   BountyCard(
     name: 'Collect the Debt',
-    reward: 'Niveau 2 · piochez une carte quand vous éliminez quelqu’un.',
+    reward: tt('s_niveau_2_piochez_une_carte_quand_vous_li_54f4d9'),
   ),
   BountyCard(
     name: 'Make an Example',
-    reward: 'Niveau 3 · +2/+2 et menace jusqu’à la fin du tour.',
+    reward: tt('s_niveau_3_2_2_et_menace_jusqu_la_fin_du_t_1a33f9'),
   ),
   BountyCard(
     name: 'Outlaw Country',
@@ -401,35 +402,35 @@ const officialBounties = <BountyCard>[
   ),
   BountyCard(
     name: 'Showdown',
-    reward: 'Le premier à 21 dégâts de combat gagne un Trésor.',
+    reward: tt('s_le_premier_21_d_g_ts_de_combat_gagne_un__4cc91b'),
   ),
   BountyCard(
     name: 'High Noon',
-    reward: 'Les sorts coûtent +1 pendant le premier tour de chaque joueur.',
+    reward: tt('s_les_sorts_co_tent_1_pendant_le_premier_t_d01394'),
   ),
   BountyCard(
     name: 'Wanted Poster',
-    reward: 'Désignez un « most wanted » : 5 PV de prime.',
+    reward: tt('s_d_signez_un_most_wanted_5_pv_de_prime_a586c4'),
   ),
   BountyCard(
     name: 'Jailbreak',
-    reward: 'Une fois : renvoyez une créature du cimetière en jeu.',
+    reward: tt('s_une_fois_renvoyez_une_cr_ature_du_cimeti_fefb3f'),
   ),
   BountyCard(
     name: 'Ambush',
-    reward: 'Les créatures entrant ont la célérité jusqu’à la fin du tour.',
+    reward: tt('s_les_cr_atures_entrant_ont_la_c_l_rit_jus_f5008d'),
   ),
   BountyCard(
     name: 'Double Cross',
-    reward: 'Échangez la prime avec un adversaire.',
+    reward: tt('s_changez_la_prime_avec_un_adversaire_d5d2f9'),
   ),
   BountyCard(
     name: 'Golden Opportunity',
-    reward: 'Créez deux jetons Trésor.',
+    reward: tt('s_cr_ez_deux_jetons_tr_sor_3a47cb'),
   ),
   BountyCard(
     name: 'Last Call',
-    reward: 'Si vous êtes le dernier, gagnez 10 PV.',
+    reward: tt('s_si_vous_tes_le_dernier_gagnez_10_pv_a73977'),
   ),
 ];
 
@@ -492,14 +493,14 @@ String chaosForPlane(String name) {
   for (final plane in officialPlanes) {
     if (plane.name == name) return plane.chaos;
   }
-  return 'Chaos : résolvez l’effet chaos du plan (règles Planechase).';
+  return tt('s_chaos_r_solvez_l_effet_chaos_du_plan_r_g_cc82e2');
 }
 
 String effectForScheme(String name) {
   for (final scheme in officialSchemes) {
     if (scheme.name == name) return scheme.effect;
   }
-  return 'Résolvez le stratagème selon sa carte.';
+  return tt('s_r_solvez_le_stratag_me_selon_sa_carte_90d9af');
 }
 
 BountyCard bountyAtLevel(int level) {

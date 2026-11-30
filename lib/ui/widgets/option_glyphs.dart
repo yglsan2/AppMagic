@@ -478,7 +478,7 @@ class DayNightControl extends StatelessWidget {
           label: tt('s_jour_45760b'),
           disc: mark,
           showCaption: showCaption,
-          litColor: const Color(0xFFFFE3B0),
+          litColor: Color(0xFFFFE3B0),
           idleColor: idle,
           dayLight: true,
           onTap: onSun,

@@ -36,18 +36,18 @@ class _PrivacySheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: [
         Text(
           tt('privacy_title'),
           style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         Text(
           tt('s_lifestack_fonctionne_sans_compte_la_partie_s_2a9adb'),
           style: TextStyle(color: Colors.white.withValues(alpha: 0.75)),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: 16),
         _Block(
           title: tt('s_responsable_du_traitement_77c2c1'),
           body:
@@ -93,10 +93,10 @@ class _PrivacySheet extends StatelessWidget {
                 SnackBar(content: Text(context.t('privacy_cache_cleared'))),
               );
             },
-            icon: const Icon(Icons.cached_outlined),
+            icon: Icon(Icons.cached_outlined),
             label: Text(context.t('privacy_clear_cache')),
           ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         FilledButton.tonalIcon(
           onPressed: () async {
             final ok = await showDialog<bool>(

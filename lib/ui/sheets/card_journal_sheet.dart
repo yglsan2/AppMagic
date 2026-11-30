@@ -98,7 +98,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
     if (!mounted) return;
     if (!result.ok) {
       setState(() {
-        _hits = const [];
+        _hits = [];
         _loading = false;
         _error = result.errorMessage;
       });

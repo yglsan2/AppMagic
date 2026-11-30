@@ -1,4 +1,5 @@
 import 'package:mtg_table/domain/mana_curve.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 const deckAuditCap = 110;
 
@@ -471,54 +472,53 @@ _Reading _counsel({
 
   if (recognized == 0 && unknown > 0) {
     sentences.add(
-      'Aucun nom n’a été reconnu. La taille est là, la courbe et les rôles restent vides.',
+      tt('s_aucun_nom_n_a_t_reconnu_la_taille_est_l__8128ce'),
     );
     advice.add(
-      'Écris un nom de carte par ligne, avec le nombre devant. '
-      'Le nom anglais exact est celui que la recherche reconnaît.',
+      tt('s_cris_un_nom_de_carte_par_ligne_avec_le_n_545227'),
     );
   } else if (recognized > 0) {
     if (commanderSize == 1 && mainSize == 99 && unknown == 0) {
-      strengths.add('Taille de commandant : 1 + 99.');
+      strengths.add(tt('s_taille_de_commandant_1_99_b50317'));
     } else if (!commanderDeck && mainSize >= 58 && mainSize <= 62) {
-      strengths.add('Taille de deck construit, autour de 60 cartes.');
+      strengths.add(tt('s_taille_de_deck_construit_autour_de_60_ca_f24a9a'));
     }
     if (landGap.abs() <= 2 && curve.spells > 0) {
-      strengths.add('Les terrains suivent la courbe, autour de $target.');
+      strengths.add(tt('d_les_terrains_suivent_la_courbe_autour_de_882339', {'v0': target}));
     }
     if (commanderDeck && ramp >= 8 && ramp <= 14) {
-      strengths.add('$ramp accélérations : un bon milieu pour un commandant.');
+      strengths.add(tt('d_acc_l_rations_un_bon_milieu_pour_un_comm_781144', {'v0': ramp}));
     }
     if ((commanderDeck && draw >= 8) || (!commanderDeck && draw >= 6)) {
-      strengths.add('$draw cartes de pioche. Le deck se recharge.');
+      strengths.add(tt('d_cartes_de_pioche_le_deck_se_recharge_c72544', {'v0': draw}));
     }
     if (interaction >= (commanderDeck ? 8 : 6)) {
-      strengths.add('$interaction cartes d’interaction. Le deck peut répondre.');
+      strengths.add(tt('d_cartes_d_interaction_le_deck_peut_r_pond_7e60d8', {'v0': interaction}));
     }
     if (threats >= 6 || planeswalkers >= 3) {
-      strengths.add('Il y a de quoi finir la partie.');
+      strengths.add(tt('s_il_y_a_de_quoi_finir_la_partie_902933'));
     }
     if (curve.spells >= 12 && middle >= (curve.spells * 0.35).round()) {
-      strengths.add('Le milieu de courbe, à 2 et 3, est fourni.');
+      strengths.add(tt('s_le_milieu_de_courbe_2_et_3_est_fourni_9500d3'));
     }
 
     if (illegalShape) {
       final bits = <String>[
-        if (offCards.isNotEmpty) 'des cartes sortent de l’identité',
-        if (illegalCards.isNotEmpty) 'certaines sont illégales en commandant',
-        if (duplicateCards.isNotEmpty) 'des doublons dépassent la limite',
+        if (offCards.isNotEmpty) tt('s_des_cartes_sortent_de_l_identit_7a1884'),
+        if (illegalCards.isNotEmpty) tt('s_certaines_sont_ill_gales_en_commandant_663200'),
+        if (duplicateCards.isNotEmpty) tt('s_des_doublons_d_passent_la_limite_fe2a11'),
       ];
       sentences.add(
-        'La liste n’est pas jouable en l’état : ${_andJoin(bits)}.',
+        tt('d_la_liste_n_est_pas_jouable_en_l_tat_d0dd69', {'v0': _andJoin(bits)}),
       );
     }
     if (commanderDeck && mainSize != 99 && commanderSize > 0) {
       weaknesses.add(
-        'Le deck principal a $mainSize cartes. Un commandant en attend 99, hors réserve.',
+        tt('d_le_deck_principal_a_cartes_un_commandant_a43ae9', {'v0': mainSize}),
       );
     }
     if (sideCards > 15) {
-      weaknesses.add('La réserve a $sideCards cartes. Le repère habituel est 15.');
+      weaknesses.add(tt('d_la_r_serve_a_cartes_le_rep_re_habituel_e_d572fd', {'v0': sideCards}));
     }
     if (unknown > 0) {
       final shownNames = _names(unknownCards);
@@ -528,12 +528,12 @@ _Reading _counsel({
       final list = shownNames.join(', ');
       final tail = hidden > 0 ? '$list, et $hidden autres noms' : list;
       weaknesses.add(
-        '$unknown cartes inconnues : $tail. Leurs rôles ne sont pas comptés.',
+        tt('d_cartes_inconnues_leurs_r_les_ne_sont_pas_265fc8', {'v0': unknown, 'v1': tail}),
       );
     }
     if (offCards.isNotEmpty) {
       weaknesses.add(
-        'Hors identité du commandant : ${_names(offCards).join(', ')}.',
+        tt('d_hors_identit_du_commandant_775248', {'v0': _names(offCards).join(', ')}),
       );
     }
     if (duplicateCards.isNotEmpty) {
@@ -544,34 +544,26 @@ _Reading _counsel({
     }
     if (illegalCards.isNotEmpty) {
       weaknesses.add(
-        'Interdites ou illégales en commandant : ${_names(illegalCards).join(', ')}.',
+        tt('d_interdites_ou_ill_gales_en_commandant_0cc3fd', {'v0': _names(illegalCards).join(', ')}),
       );
     }
     if (setupHeavy) {
       weaknesses.add(
-        '$creatures créatures pour ${curve.lands} terrains et $ramp accélérations. '
-        'La préparation prend la place des cartes à jouer.',
+        tt('d_cr_atures_pour_terrains_et_acc_l_rations_724626', {'v0': creatures, 'v1': curve.lands, 'v2': ramp}),
       );
       sentences.add(
-        'Le deck penche vers la préparation : ${curve.lands} terrains, '
-        '$ramp accélérations et $draw pioches, pour $creatures créatures'
-        '${threats < 6 ? ' et $threats gros sorts' : ''}. '
-        'Une fois la mana posée, il reste peu de cartes qui gagnent.',
+        tt('d_le_deck_penche_vers_la_pr_paration_terra_f2410c', {'v0': curve.lands, 'v1': ramp, 'v2': draw, 'v3': creatures, 'v4': threats < 6 ? ' et $threats gros sorts' : ''}),
       );
     } else if (landGap <= -4) {
       weaknesses.add(
-        '${curve.lands} terrains pour une moyenne de $avgText. '
-        'Le repère est d’environ $target.',
+        tt('d_terrains_pour_une_moyenne_de_le_rep_re_e_828674', {'v0': curve.lands, 'v1': avgText, 'v2': target}),
       );
       sentences.add(
-        'La mana est trop juste pour la courbe. '
-        '${curve.lands} terrains, moyenne $avgText, repère autour de $target. '
-        'Les sorts chers restent en main.',
+        tt('d_la_mana_est_trop_juste_pour_la_courbe_te_0e27b1', {'v0': curve.lands, 'v1': avgText, 'v2': target}),
       );
     } else if (landGap >= 4) {
       weaknesses.add(
-        '${curve.lands} terrains, soit $landGap de plus que le repère ($target) '
-        'pour une moyenne de $avgText.',
+        tt('d_terrains_soit_de_plus_que_le_rep_re_pour_1990be', {'v0': curve.lands, 'v1': landGap, 'v2': target, 'v3': avgText}),
       );
     }
     if (shortColors.isNotEmpty) {
@@ -582,28 +574,27 @@ _Reading _counsel({
             : 'Le $label demandent beaucoup de symboles et peu de sources les produisent.',
       );
       sentences.add(
-        'La base de mana ne suit pas les couleurs demandées : '
-        '${shortColors.join(', ')}.',
+        tt('d_la_base_de_mana_ne_suit_pas_les_couleurs_766665', {'v0': shortColors.join(', ')}),
       );
     }
     if (commanderDeck && colors >= 3 && fixing < 6 && recognized >= 30 && canCast) {
       weaknesses.add(
-        '$colors couleurs et $fixing terrains qui en produisent au moins deux.',
+        tt('d_couleurs_et_terrains_qui_en_produisent_a_0d9e8a', {'v0': colors, 'v1': fixing}),
       );
     }
     if (canCast && !setupHeavy && commanderDeck && ramp < 6 && recognized >= 40) {
-      weaknesses.add('Peu d’accélération ($ramp) pour un commandant.');
+      weaknesses.add(tt('d_peu_d_acc_l_ration_pour_un_commandant_98757e', {'v0': ramp}));
     } else if (commanderDeck && ramp > 16 && !setupHeavy) {
       weaknesses.add(
-        '$ramp accélérations : la préparation prend la place des sorts à jouer.',
+        tt('d_acc_l_rations_la_pr_paration_prend_la_pl_d3a286', {'v0': ramp}),
       );
     }
     if (canCast && draw < (commanderDeck ? 6 : 4) && recognized >= 40) {
-      weaknesses.add('Peu de pioche ($draw). Après la mana, la main se vide.');
+      weaknesses.add(tt('d_peu_de_pioche_apr_s_la_mana_la_main_se_v_61c59b', {'v0': draw}));
     }
     if (canCast && interaction < (commanderDeck ? 6 : 4) && recognized >= 40) {
       weaknesses.add(
-        'Peu d’interaction ($interaction). Une menace installée reste en jeu.',
+        tt('d_peu_d_interaction_une_menace_install_e_r_2a1f28', {'v0': interaction}),
       );
     }
     if (canCast &&
@@ -611,28 +602,25 @@ _Reading _counsel({
         threats == 0 &&
         planeswalkers == 0 &&
         !setupHeavy) {
-      weaknesses.add('Aucun sort de fin de partie repéré parmi les cartes lues.');
+      weaknesses.add(tt('s_aucun_sort_de_fin_de_partie_rep_r_parmi__244339'));
     }
     if (top > curve.buckets[2] &&
         curve.spells >= 12 &&
         ramp < 8 &&
         landGap > -4) {
       sentences.add(
-        'La courbe est lourde : plus de sorts à 6 ou plus qu’à 2, '
-        'avec $ramp accélérations.',
+        tt('d_la_courbe_est_lourde_plus_de_sorts_6_ou__16b1b8', {'v0': ramp}),
       );
     }
     if (curve.spells >= 15 && early == 0) {
-      sentences.add('Aucun sort à 1 ou 2. Le premier tour ne pose rien.');
+      sentences.add(tt('s_aucun_sort_1_ou_2_le_premier_tour_ne_pos_f765b6'));
     }
     if (obscure) {
       weaknesses.add(
-        '${rareCards.length} sorts sont peu vus dans les decks de commandant recensés. '
-        'Ce rang décrit la fréquence de jeu, pas la force de la carte.',
+        tt('d_sorts_sont_peu_vus_dans_les_decks_de_com_e83a44', {'v0': rareCards.length}),
       );
       sentences.add(
-        '${rareCards.length} sorts sont peu vus en commandant. '
-        'La fréquence ne dit rien de leur force : chacun a besoin d’un rôle.',
+        tt('d_sorts_sont_peu_vus_en_commandant_la_fr_q_ba9f7d', {'v0': rareCards.length}),
       );
     }
     for (final line in curve.advice) {
@@ -644,8 +632,8 @@ _Reading _counsel({
     if (sentences.isEmpty && canCast) {
       sentences.add(
         commanderDeck
-            ? 'Le squelette tient. Taille, terrains et rôles sont dans les repères d’un commandant.'
-            : 'Le squelette tient. Taille, terrains et rôles sont dans les repères d’un deck construit.',
+            ? tt('s_le_squelette_tient_taille_terrains_et_r__b4b5f7')
+            : tt('s_le_squelette_tient_taille_terrains_et_r__dee54f'),
       );
     }
   }
@@ -653,18 +641,16 @@ _Reading _counsel({
   if (illegalShape) {
     final names = _names([...illegalCards, ...offCards, ...duplicateCards], cap: 4);
     advice.add(
-      'Commence par rendre la liste jouable : ${names.join(', ')}. '
-      'La courbe et les rôles se règlent ensuite, sur des cartes qui peuvent être là.',
+      tt('d_commence_par_rendre_la_liste_jouable_la__3aff98', {'v0': names.join(', ')}),
     );
   }
   if (setupHeavy) {
     advice.add(
-      'La mana est déjà haute. Remplace une partie des terrains au-dessus de $target '
-      'et l’accélération au-dessus de dix par des créatures de coût 3 à 6.',
+      tt('d_la_mana_est_d_j_haute_remplace_une_parti_bc6f16', {'v0': target}),
     );
     if (draw >= 10) {
       advice.add(
-        '$draw pioches suffisent. Une pioche de plus retire encore une carte qui gagne.',
+        tt('d_pioches_suffisent_une_pioche_de_plus_ret_b8ff36', {'v0': draw}),
       );
     }
   } else if (landGap <= -4 || shortColors.isNotEmpty) {
@@ -672,54 +658,47 @@ _Reading _counsel({
         ? ''
         : ' Ajoute d’abord des sources ${shortColors.join(' et ')}.';
     advice.add(
-      'Descends des sorts de 6 ou plus vers des sorts de 2 ou 3, '
-      'ou ajoute des terrains vers $target.$colorBit '
-      'Les sorts chers n’arrivent que si la mana suit.',
+      tt('d_descends_des_sorts_de_6_ou_plus_vers_des_ca2a31', {'v0': target, 'v1': colorBit}),
     );
   } else if (landGap >= 4) {
     advice.add(
-      'Retire environ $landGap terrains et mets des sorts à la place. '
-      'La moyenne de $avgText se lance déjà avec environ $target terrains.',
+      tt('d_retire_environ_terrains_et_mets_des_sort_67962b', {'v0': landGap, 'v1': avgText, 'v2': target}),
     );
   }
   if (canCast && !setupHeavy && commanderDeck && ramp < 6 && recognized >= 40) {
     advice.add(
-      'Ajoute des accélérations jusqu’autour de dix. '
-      'Sans elles, le commandant et les gros sorts arrivent trop tard.',
+      tt('s_ajoute_des_acc_l_rations_jusqu_autour_de_7f2197'),
     );
   }
   if (canCast && interaction < (commanderDeck ? 6 : 4) && recognized >= 40) {
     advice.add(
-      'Ajoute des réponses, autour de ${commanderDeck ? 'huit' : 'six'} : '
-      'détruire, exiler ou contrer. Le deck se développe, et une menace adverse reste sinon en jeu.',
+      tt('d_ajoute_des_r_ponses_autour_de_d_truire_e_0f3f9a', {'v0': commanderDeck ? 'huit' : 'six'}),
     );
   } else if (canCast && draw < (commanderDeck ? 6 : 4) && recognized >= 40) {
     advice.add(
-      'Ajoute quelques pioches. Une fois les terrains posés, la main se vide et le tour s’arrête.',
+      tt('s_ajoute_quelques_pioches_une_fois_les_ter_204d4b'),
     );
   }
   if (canCast && wipes >= 6) {
     advice.add(
-      '$wipes cartes vident la table, y compris ton propre plateau. '
-      'Deux ou trois suffisent souvent.',
+      tt('d_cartes_vident_la_table_y_compris_ton_pro_419a08', {'v0': wipes}),
     );
   }
   if (unknown >= 8 && advice.length < 4) {
     advice.add(
-      '$unknown cartes n’ont pas été lues. Un nom anglais exact les fait entrer dans le jugement.',
+      tt('d_cartes_n_ont_pas_t_lues_un_nom_anglais_e_7f4907', {'v0': unknown}),
     );
   }
   if (advice.isEmpty && recognized > 0) {
     advice.add(
-      'Le squelette est en place. Le réglage suivant se voit en jouant : '
-      'les cartes qui restent en main sont celles qui dépassent.',
+      tt('s_le_squelette_est_en_place_le_r_glage_sui_ce79b7'),
     );
   }
   if (strengths.isEmpty && recognized > 0 && !illegalShape) {
-    strengths.add('Les cartes reconnues ne dégagent pas de point fort net.');
+    strengths.add(tt('s_les_cartes_reconnues_ne_d_gagent_pas_de__81c710'));
   }
   if (sentences.isEmpty) {
-    sentences.add('La lecture n’a pas assez de cartes reconnues pour conclure.');
+    sentences.add(tt('s_la_lecture_n_a_pas_assez_de_cartes_recon_dc404f'));
   }
   return _Reading(
     sentences.join(' '),

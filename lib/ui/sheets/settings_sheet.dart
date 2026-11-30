@@ -474,7 +474,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final seconds in const [600, 900, 1200, 1800, 2700])
+              for (final seconds in [600, 900, 1200, 1800, 2700])
                 ChoiceChip(
                   label: Text('${seconds ~/ 60} min'),
                   selected: _settings.chessBankSeconds == seconds,

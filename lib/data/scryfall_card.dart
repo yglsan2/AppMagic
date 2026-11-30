@@ -1,4 +1,5 @@
 import 'package:mtg_table/data/safe_image.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class ScryfallCard {
   const ScryfallCard({
@@ -124,7 +125,7 @@ class ScryfallCard {
       ]) {
         final state = legalities[format];
         if (state == 'legal') legal.add(format);
-        if (state == 'restricted') legal.add('$format (restreint)');
+        if (state == 'restricted') legal.add(tt('d_restreint_7db4c7', {'v0': format}));
       }
     }
     return ScryfallCard(

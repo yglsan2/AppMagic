@@ -74,7 +74,7 @@ class StatsScreen extends StatelessWidget {
                 );
                 if (ok == true) await onClear();
               },
-              child: const Text('Effacer'),
+              child: Text('Effacer'),
             ),
         ],
       ),
@@ -89,7 +89,7 @@ class StatsScreen extends StatelessWidget {
               ),
             )
           : ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
                 Text(
                   'Victoires',
@@ -130,8 +130,8 @@ class StatsScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                 ],
                 if (ledger.commanderRecords().isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  const Text(
+                  SizedBox(height: 8),
+                  Text(
                     'Commandants',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                   ),

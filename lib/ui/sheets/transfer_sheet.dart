@@ -174,8 +174,8 @@ class _ImportSheetState extends State<_ImportSheet> {
             ),
           ),
           if (_error != null) ...[
-            const SizedBox(height: 8),
-            Text(_error!, style: const TextStyle(color: Color(0xFFFF8FA3))),
+            SizedBox(height: 8),
+            Text(_error!, style: TextStyle(color: Color(0xFFFF8FA3))),
           ],
           SizedBox(height: 12),
           Row(

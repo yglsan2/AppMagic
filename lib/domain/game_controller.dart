@@ -923,7 +923,7 @@ class GameController extends ChangeNotifier {
     final monarchBefore = game.monarchId;
     final initiativeBefore = game.initiativeId;
     final label = plans.length == 1
-        ? tt('d2_plans_first_defender_name_plans_first_re_8722f2', {'v0': plans.first.defender.name, 'v1': plans.first.remaining, 'v2': game.commanderThreshold, 'source': source, 'v4': plans.first.lifeBefore, 'v5': plans.first.lifeAfter}): '$source · ${plans.length} adversaires '
+        ? tt('d2_plans_first_defender_name_plans_first_re_8722f2', {'v0': plans.first.defender.name, 'v1': plans.first.remaining, 'v2': game.commanderThreshold, 'source': source, 'v3': plans.first.lifeBefore, 'v4': plans.first.lifeAfter}): '$source · ${plans.length} adversaires '
             '${delta > 0 ? '+$delta' : '$delta'}';
     _commit(label, () {
       for (final plan in plans) {
@@ -1041,7 +1041,7 @@ class GameController extends ChangeNotifier {
     _commit('Ajout de $label', () {
       final commanders = <Commander>[];
       if (game.tracksCommanders) {
-        commanders.add(Commander(id: newId('cmd'), name: 'Commandant'));
+        commanders.add(Commander(id: newId('cmd'), name: tt('setup_default_commander')));
       }
       final newbie = Player(
         id: newId('p'),
@@ -1165,7 +1165,7 @@ class GameController extends ChangeNotifier {
         final index = game.players.length;
         final commanders = <Commander>[];
         if (game.tracksCommanders) {
-          commanders.add(Commander(id: newId('cmd'), name: 'Commandant'));
+          commanders.add(Commander(id: newId('cmd'), name: tt('setup_default_commander')));
         }
         final newbie = Player(
           id: newId('p'),
@@ -1236,7 +1236,7 @@ class GameController extends ChangeNotifier {
     for (var i = 0; i < count; i++) {
       final raw = names[i].trim();
       resolved.add(
-        raw.isEmpty ? (count == 1 ? 'Commandant' : 'Cdt ${i + 1}') : raw,
+        raw.isEmpty ? (count == 1 ? tt('setup_default_commander') : 'Cdt ${i + 1}') : raw,
       );
     }
     final unchanged = player.commanders.length == count &&
@@ -1250,7 +1250,7 @@ class GameController extends ChangeNotifier {
     _commit(label, () {
       while (player.commanders.length < count) {
         player.commanders.add(
-          Commander(id: newId('cmd'), name: 'Commandant'),
+          Commander(id: newId('cmd'), name: tt('setup_default_commander')),
         );
       }
       while (player.commanders.length > count) {
@@ -1270,10 +1270,10 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     if (player.commanders.length >= 4) return;
     final label = name.trim().isEmpty
-        ? 'Commandant ${player.commanders.length + 1}'
+        ? tt('d_commandant_1741ad', {'v0': player.commanders.length + 1})
         : name.trim();
     final commander = Commander(id: newId('cmd'), name: label);
-    _commitSeat(playerId, '${player.name} : commandant $label', () {
+    _commitSeat(playerId, tt('d_commandant_64d1cf', {'v0': player.name, 'v1': label}), () {
       player.commanders.add(commander);
     });
   }
@@ -1492,7 +1492,7 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final next = value.clamp(0, 4);
     if (next == player.ring) return;
-    _commitSeat(playerId, '${player.name} · anneau $next', () => player.ring = next);
+    _commitSeat(playerId, tt('d_anneau_081d98', {'v0': player.name, 'v1': next}), () => player.ring = next);
   }
 
   void toggleBlessing(String playerId) {
@@ -1738,7 +1738,7 @@ class GameController extends ChangeNotifier {
   PlanarRoll rollPlanarDie([int? faceIndex]) {
     if (!game.planechase) {
       flash(tt('s_pas_de_course_planaire_e67f07'));
-      return const PlanarRoll(PlanarFace.blank, 0);
+      return PlanarRoll(PlanarFace.blank, 0);
     }
     final face = planarFaceOf((faceIndex ?? Random().nextInt(6)).clamp(0, 5));
     final cost = game.planarRolls;
@@ -1746,9 +1746,9 @@ class GameController extends ChangeNotifier {
     final detail = switch (face) {
       PlanarFace.blank => tt('s_face_vide_c139ab'),
       PlanarFace.chaos => 'Chaos\n${game.currentPlaneChaos}',
-      PlanarFace.planeswalk => 'Planeswalk\nTouchez Marcher pour changer de plan.',
+      PlanarFace.planeswalk => tt('s_planeswalk_touchez_marcher_pour_changer__45bcb7'),
     };
-    flash('Dé planaire · coût $cost\n$detail');
+    flash(tt('d_d_planaire_co_t_01f3d5', {'v0': cost, 'v1': detail}));
     return PlanarRoll(face, cost);
   }
 
@@ -1840,7 +1840,7 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed == player.signatureName) return;
-    _commitSeat(playerId, '${player.name} · sort $trimmed', () {
+    _commitSeat(playerId, tt('d_sort_a30ac2', {'v0': player.name, 'v1': trimmed}), () {
       player.signatureName = trimmed;
     });
   }
@@ -1918,7 +1918,7 @@ class GameController extends ChangeNotifier {
 
   /// Remet vies et compteurs à zéro, manche 1, premier siège actif.
   void resetRound() {
-    _commit('Remise à zéro', () {
+    _commit(tt('menu_reset'), () {
       _wipeBoard(resetRoundNumber: true, resetActiveSeat: true);
     });
     final now = DateTime.now();

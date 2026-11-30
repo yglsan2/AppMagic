@@ -117,7 +117,7 @@ class _AmountSheetState extends State<AmountSheet> {
                     ),
                 ],
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               Text(
                 _typed.isEmpty ? tt('s_montant_4dd4ce') : _typed,
                 style: const TextStyle(
@@ -176,7 +176,7 @@ class _AmountSheetState extends State<AmountSheet> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   Expanded(
                     child: FilledButton(
                       onPressed: amount == null
@@ -192,7 +192,7 @@ class _AmountSheetState extends State<AmountSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.tonal(

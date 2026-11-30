@@ -85,7 +85,7 @@ class _LifeLogSheetState extends State<LifeLogSheet>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 8, 0),
+              padding: EdgeInsets.fromLTRB(16, 12, 8, 0),
               child: Row(
                 children: [
                   Expanded(
@@ -100,7 +100,7 @@ class _LifeLogSheetState extends State<LifeLogSheet>
                   IconButton(
                     tooltip: tt('common_close'),
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close),
+                    icon: Icon(Icons.close),
                   ),
                 ],
               ),
@@ -114,7 +114,7 @@ class _LifeLogSheetState extends State<LifeLogSheet>
             ),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+              padding: EdgeInsets.fromLTRB(12, 8, 12, 4),
               child: Row(
                 children: [
                   FilterChip(
@@ -180,7 +180,7 @@ class _LifeEntries extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Text(
             tt('d_changement_s_r_cent_ancien_taps_rapides__04d306', {'v0': entries.length}),
             style: TextStyle(
@@ -257,7 +257,7 @@ class _CmdEntries extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Text(
             tt('d_changement_s_r_cent_ancien_taps_rapides__04d306', {'v0': entries.length}),
             style: TextStyle(

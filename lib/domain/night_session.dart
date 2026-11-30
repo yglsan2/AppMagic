@@ -28,8 +28,8 @@ class NightPlayer {
   factory NightPlayer.fromJson(Map<String, dynamic> json) {
     return NightPlayer(
       id: json['id'] as String? ?? newId('np'),
-      name: (json['name'] as String? ?? 'Joueur').trim().isEmpty
-          ? 'Joueur'
+      name: (json['name'] as String? ?? tt('night_player')).trim().isEmpty
+          ? tt('night_player')
           : (json['name'] as String).trim(),
       color: asInt(json['color']),
     );
@@ -181,8 +181,7 @@ class NightSession {
       id: newId('night'),
       code: generateCode(),
       title: (title == null || title.trim().isEmpty)
-          ? 'Soirée ${now.day.toString().padLeft(2, '0')}/'
-                '${now.month.toString().padLeft(2, '0')}'
+          ? tt('d_soir_e_6fa275', {'v0': now.day.toString().padLeft(2, '0'), 'v1': now.month.toString().padLeft(2, '0')})
           : title.trim(),
       startedAtMs: now.millisecondsSinceEpoch,
       roster: roster ?? [],
@@ -410,7 +409,7 @@ class NightSession {
   }
 
   static List<String> _splitWinners(String? winner) {
-    if (winner == null || winner.trim().isEmpty) return const [];
+    if (winner == null || winner.trim().isEmpty) return [];
     return [
       for (final part in winner.split('&'))
         if (part.trim().isNotEmpty) part.trim(),
@@ -422,13 +421,11 @@ class NightSession {
     buf.writeln(tt('d2_soiree_lifestack_title_edeb5d', {'title': title}));
     buf.writeln(tt('d2_code_code_7e2828', {'code': code}));
     buf.writeln(
-      'Durée · ${_fmt(elapsed)} · ${games.length} partie'
-      '${games.length > 1 ? 's' : ''} · ${pods.length} table'
-      '${pods.length > 1 ? 's' : ''}',
+      tt('d_dur_e_partie_table_ccb921', {'v0': _fmt(elapsed), 'v1': games.length, 'v2': games.length > 1 ? 's' : '', 'v3': pods.length, 'v4': pods.length > 1 ? 's' : ''}),
     );
     if (!isOpen) buf.writeln(tt('s_soiree_close_d8fa05'));
     buf.writeln('');
-    buf.writeln('Classement :');
+    buf.writeln(tt('s_classement_9b6ce6'));
     final board = standings();
     if (board.isEmpty) {
       buf.writeln(tt('s_personne_encore_45e378'));
@@ -437,9 +434,15 @@ class NightSession {
         final s = board[i];
         final rate = (s.winRate * 100).round();
         buf.writeln(
-          '${i + 1}. ${s.name} · ${s.points} pts · '
-          '${s.wins}V / ${s.games}P · $rate %'
-          '${s.teamWins > 0 ? ' · ${s.teamWins} équipe' : ''}',
+          tt('d_classement_ligne', {
+            'v0': '${i + 1}',
+            'v1': s.name,
+            'v2': '${s.points}',
+            'v3': '${s.wins}',
+            'v4': '${s.games}',
+            'v5': '$rate',
+            'v6': s.teamWins > 0 ? tt('d_team_win_suffix', {'v0': s.teamWins}) : '',
+          }),
         );
       }
     }

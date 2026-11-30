@@ -17,7 +17,7 @@ Future<void> showGameRecapSheet(
       return SizedBox(
         height: MediaQuery.sizeOf(context).height * 0.72,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -44,7 +44,7 @@ Future<void> showGameRecapSheet(
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               FilledButton.icon(
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: text));
@@ -53,7 +53,7 @@ Future<void> showGameRecapSheet(
                     SnackBar(content: Text(tt('s_recap_copie_collez_le_ou_vous_voulez_9cc86f'))),
                   );
                 },
-                icon: const Icon(Icons.copy_all),
+                icon: Icon(Icons.copy_all),
                 label: Text(tt('s_copier_pour_partager_67f881')),
               ),
             ],

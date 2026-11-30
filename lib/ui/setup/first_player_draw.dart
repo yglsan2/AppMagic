@@ -127,9 +127,9 @@ class _FirstPlayerDrawState extends State<FirstPlayerDraw>
                     height: 1.05,
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 220),
+                  duration: Duration(milliseconds: 220),
                   child: Text(
                     _winner != null
                         ? tt('d_starts', {'name': winner!.name})
@@ -316,7 +316,7 @@ class _SeatTile extends StatelessWidget {
                         player.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
                           height: 1.1,
