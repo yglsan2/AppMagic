@@ -43,7 +43,7 @@ class _NightStartSheetState extends State<_NightStartSheet> {
   void _importNight() {
     final decoded = decodeNightTransfer(_import.text);
     if (decoded == null) {
-      setState(() => _error = 'Code MTGN1 invalide.');
+      setState(() => _error = tt('s_code_mtgn1_invalide_8da892'));
       return;
     }
     Navigator.pop(context, decoded);
@@ -83,7 +83,7 @@ class _NightStartSheetState extends State<_NightStartSheet> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Nombre de tables',
+              tt('s_nombre_de_tables_175b31'),
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 color: Colors.white.withValues(alpha: 0.8),

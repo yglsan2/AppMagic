@@ -108,7 +108,7 @@ class PlayerSheet extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'Couleur · nom · commandants',
+                          tt('s_couleur_nom_commandants_ed6e4e'),
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.6),
                           ),
@@ -153,10 +153,10 @@ class PlayerSheet extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 14),
-                  const Align(
+                  Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Couleurs du jeu',
+                      tt('s_couleurs_du_jeu_699c7b'),
                       style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
                     ),
                   ),
@@ -250,7 +250,7 @@ class PlayerSheet extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      'Chacun a son compteur de 21. Ces points ne s’additionnent pas.',
+                      tt('s_chacun_a_son_compteur_de_21_ces_points_ne_s_bcf8c6'),
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.65),
                       ),
@@ -266,7 +266,7 @@ class PlayerSheet extends StatelessWidget {
                             style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                           subtitle: Text(
-                            'Taxe +${commander.tax} · ${commander.casts} lancers',
+                            tt('d2_taxe_commander_tax_commander_casts_lance_509369', {'v0': commander.tax, 'v1': commander.casts}),
                           ),
                           trailing: player.commanders.length > 1
                               ? IconButton(
@@ -324,7 +324,7 @@ class PlayerSheet extends StatelessWidget {
                   ],
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Abandonner'),
+                    title: Text(tt('s_abandonner_cb5a9c')),
                     subtitle: Text(
                       tt('s_concession_la_vie_et_les_degats_restent_visi_515761'),
                     ),

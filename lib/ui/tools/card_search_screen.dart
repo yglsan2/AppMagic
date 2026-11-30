@@ -80,7 +80,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
             ),
         ];
         _loading = false;
-        _error = cards.isEmpty ? 'Aucune carte.' : null;
+        _error = cards.isEmpty ? tt('s_aucune_carte_1b7319'): null;
       });
     } on Object catch (error, stack) {
       AppLog.error('cardSearch', error, stack);

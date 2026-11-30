@@ -177,7 +177,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
       final source = _sourceId;
       if (source == null ||
           widget.controller.game.indexOf(source) < 0) {
-        setState(() => _error = 'Choisissez le lanceur.');
+        setState(() => _error = tt('s_choisissez_le_lanceur_ea8096'));
         return;
       }
       final sourceName = widget.controller.playerById(source).name;
@@ -188,14 +188,14 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
           picked.scope == EffectScope.target &&
           picked.kind != EffectKind.noteOnly &&
           _targets.isEmpty) {
-        setState(() => _error = 'Choisissez au moins une cible.');
+        setState(() => _error = tt('s_choisissez_au_moins_une_cible_3cf2a5'));
         return;
       }
       if (!lifeOnly &&
           _asCommander &&
           (picked?.kind == EffectKind.life) &&
           (_commanderId == null || _commanderId!.isEmpty)) {
-        setState(() => _error = 'Choisissez le commandant source.');
+        setState(() => _error = tt('s_choisissez_le_commandant_source_0019a2'));
         return;
       }
       final kind = card.isLand ? JournalKind.landPlayed : JournalKind.cardPlayed;
@@ -345,8 +345,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
             const SizedBox(height: 8),
             Text(
               card.effectText.isEmpty
-                  ? '(Pas de texte d’oracle)'
-                  : card.effectText,
+                  ? tt('s_pas_de_texte_d_oracle_de3b7a'): card.effectText,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.78),
                 height: 1.35,
@@ -469,8 +468,8 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(tt('journal_as_commander')),
-                subtitle: const Text(
-                  'Combat de commandant uniquement (pas un sort).',
+                subtitle: Text(
+                  tt('s_combat_de_commandant_uniquement_pas_un_sort_0ea433'),
                 ),
                 value: _asCommander,
                 onChanged: (value) => setState(() {
@@ -507,8 +506,7 @@ class _CardJournalSheetState extends State<CardJournalSheet> {
               icon: const Icon(Icons.check),
               label: Text(
                 _picked == null || _picked!.kind == EffectKind.noteOnly
-                    ? 'Ajouter au journal'
-                    : 'Confirmer et appliquer les PV',
+                    ? tt('s_ajouter_au_journal_f38195'): tt('s_confirmer_et_appliquer_les_pv_d8dcab'),
               ),
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(52),

@@ -190,7 +190,7 @@ class NightSession {
     final count = podCount.clamp(1, 6);
     for (var i = 0; i < count; i++) {
       night.pods.add(
-        NightPod(id: newId('pod'), label: 'Table ${i + 1}'),
+        NightPod(id: newId('pod'), label: tt('d2_table_i_1_db2194', {'v0': i + 1})),
       );
     }
     if (night.pods.isNotEmpty) {
@@ -226,7 +226,7 @@ class NightSession {
         id: newId('pod'),
         label: label?.trim().isNotEmpty == true
             ? label!.trim()
-            : 'Table ${pods.length + 1}',
+            : tt('d2_table_pods_length_1_9325eb', {'v0': pods.length + 1}),
       ),
     );
   }
@@ -419,8 +419,8 @@ class NightSession {
 
   String buildRecap() {
     final buf = StringBuffer();
-    buf.writeln('Soirée LifeStack · $title');
-    buf.writeln('Code · $code');
+    buf.writeln(tt('d2_soiree_lifestack_title_edeb5d', {'title': title}));
+    buf.writeln(tt('d2_code_code_7e2828', {'code': code}));
     buf.writeln(
       'Durée · ${_fmt(elapsed)} · ${games.length} partie'
       '${games.length > 1 ? 's' : ''} · ${pods.length} table'
@@ -431,7 +431,7 @@ class NightSession {
     buf.writeln('Classement :');
     final board = standings();
     if (board.isEmpty) {
-      buf.writeln('· (personne encore)');
+      buf.writeln(tt('s_personne_encore_45e378'));
     } else {
       for (var i = 0; i < board.length; i++) {
         final s = board[i];
@@ -453,7 +453,7 @@ class NightSession {
     }
     if (games.isNotEmpty) {
       buf.writeln('');
-      buf.writeln('Parties :');
+      buf.writeln(tt('s_parties_ab77dd'));
       for (final game in games.take(20)) {
         final pod = game.podId == null ? null : podById(game.podId!);
         final table = pod?.label ?? 'Table';
@@ -473,11 +473,11 @@ class NightSession {
   /// Export CSV (séparateur `;`, Excel FR) : classement + parties.
   String buildCsv() {
     final buf = StringBuffer();
-    buf.writeln('Soirée;$title');
-    buf.writeln('Code;$code');
+    buf.writeln(tt('d2_soiree_title_520b7b', {'title': title}));
+    buf.writeln(tt('d2_code_code_652ca0', {'code': code}));
     buf.writeln('Parties;${games.length}');
     buf.writeln('');
-    buf.writeln('Rang;Joueur;Points;Victoires;Solo;Equipe;Parties;Winrate%;Duree_moy_s');
+    buf.writeln(tt('s_rang_joueur_points_victoires_solo_equipe_par_e51725'));
     final board = standings();
     for (var i = 0; i < board.length; i++) {
       final s = board[i];
@@ -488,7 +488,7 @@ class NightSession {
       );
     }
     buf.writeln('');
-    buf.writeln('Date;Format;Table;Joueurs;Vainqueur;Duree_s;Commandants');
+    buf.writeln(tt('s_date_format_table_joueurs_vainqueur_duree_s_879ed1'));
     for (final game in games) {
       final pod = game.podId == null ? null : podById(game.podId!);
       final table = pod?.label ?? '';

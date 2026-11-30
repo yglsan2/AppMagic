@@ -49,7 +49,7 @@ class _DiceSheetState extends State<DiceSheet> {
   void _coin() {
     final face = _random.nextBool();
     setState(() {
-      _result = face ? 'Pile' : 'Face';
+      _result = face ? 'Pile' : tt('s_face_8af586');
       _detail = tt('s_piece_153d91');
     });
   }
@@ -60,7 +60,7 @@ class _DiceSheetState extends State<DiceSheet> {
       _result = planarFaceLabel(roll.face);
       _detail = widget.controller.game.planechase
           ? tt('d_roll_cost', {'cost': '${roll.cost}', 'next': '${roll.cost + 1}'})
-          : 'Pas de course planaire';
+          : tt('s_pas_de_course_planaire_e67f07');
     });
   }
 
@@ -75,7 +75,7 @@ class _DiceSheetState extends State<DiceSheet> {
     widget.controller.setActive(index);
     setState(() {
       _result = players[index].name;
-      _detail = 'Commence';
+      _detail = tt('s_commence_5f36a4');
     });
   }
 
@@ -119,7 +119,7 @@ class _DiceSheetState extends State<DiceSheet> {
     if (open.isEmpty) {
       setState(() {
         _result = '—';
-        _detail = 'Pas d’adversaire';
+        _detail = tt('s_pas_d_adversaire_11771b');
       });
       return;
     }
@@ -187,7 +187,7 @@ class _DiceSheetState extends State<DiceSheet> {
             ),
             OutlinedButton(
               onPressed: _starter,
-              child: const Text('Qui commence'),
+              child: Text(tt('s_qui_commence_6f652d')),
             ),
             OutlinedButton(
               onPressed: _highRoll,

@@ -155,7 +155,7 @@ const chiselEdge = Color(0xFF9AA3B0);
 const chiselGroove = Color(0xFF050608);
 
 String castToneLabel(CastTone tone) => switch (tone) {
-  CastTone.aucune => 'Sans animation',
+  CastTone.aucune => tt('s_sans_animation_23bfb4'),
   CastTone.standard => 'Standard',
   CastTone.faille => 'Faille',
   CastTone.sceau => 'Sceau',
@@ -170,19 +170,19 @@ String castToneLabel(CastTone tone) => switch (tone) {
 };
 
 String castToneHint(CastTone tone) => switch (tone) {
-  CastTone.aucune => 'Le rectangle seul. Aucun effet.',
-  CastTone.standard => 'Cendre grise, et les cinq couleurs en pentagone.',
+  CastTone.aucune => tt('s_le_rectangle_seul_aucun_effet_882a8f'),
+  CastTone.standard => tt('s_cendre_grise_et_les_cinq_couleurs_en_pentago_72b0dd'),
   CastTone.faille => tt('s_sombre_avec_des_eclairs_5dbd3c'),
   CastTone.sceau => tt('s_un_cercle_grave_gris_7e2204'),
-  CastTone.nova => 'Cercles jaunes, une marque dangereuse.',
-  CastTone.pilier => 'Des colonnes qui montent.',
+  CastTone.nova => tt('s_cercles_jaunes_une_marque_dangereuse_1bd445'),
+  CastTone.pilier => tt('s_des_colonnes_qui_montent_c819bd'),
   CastTone.blanc => tt('s_lumiere_soleil_coup_saint_a78b41'),
   CastTone.bleu =>
-    'Un cercle bleu aux bords blancs, une brume, des gouttes qui grossissent.',
+    tt('s_un_cercle_bleu_aux_bords_blancs_une_brume_de_c83dc6'),
   CastTone.noir => tt('s_brume_noire_eclairs_violets_cranes_sombres_45ac5a'),
-  CastTone.rouge => 'Flammes et braises.',
-  CastTone.vert => 'Une arche de lianes, des ronces hautes, du pollen vert.',
-  CastTone.teinte => 'Les couleurs du jeu de ce joueur.',
+  CastTone.rouge => tt('s_flammes_et_braises_e91167'),
+  CastTone.vert => tt('s_une_arche_de_lianes_des_ronces_hautes_du_pol_2f0cb2'),
+  CastTone.teinte => tt('s_les_couleurs_du_jeu_de_ce_joueur_cc0b89'),
 };
 
 /// Style de fin qui accompagne l’animation choisie.
@@ -236,21 +236,21 @@ String finaleStyleLabel(FinaleStyle style) => switch (style) {
 
 String finaleStyleHint(FinaleStyle style) => switch (style) {
   FinaleStyle.mythic =>
-    'Le danger couve, le coup traverse, la chute s’inscrit, l’or couronne.',
+    tt('s_le_danger_couve_le_coup_traverse_la_chute_s_552386'),
   FinaleStyle.lotus =>
-    'Une phrase par cause. {nom}, {vainqueur}, {perte}, {cause}.',
+    tt('s_une_phrase_par_cause_nom_vainqueur_perte_cau_f05795'),
   FinaleStyle.carbon =>
     tt('s_trois_traits_graves_sur_le_cadran_nets_puis_9841eb'),
   FinaleStyle.arena =>
-    'Un impact court sur le chiffre, sec et lisible.',
+    tt('s_un_impact_court_sur_le_chiffre_sec_et_lisibl_8d2503'),
   FinaleStyle.seal => tt('s_un_cercle_se_ferme_sur_le_siege_puis_reste_55f1b8'),
   FinaleStyle.lean => tt('s_gestes_tres_courts_peu_de_mouvement_peu_d_en_60267a'),
   FinaleStyle.still => tt('s_aucun_mouvement_seulement_les_messages_34bb4f'),
   FinaleStyle.blanc => tt('s_lumiere_claire_un_cercle_dore_puis_un_soleil_2af3f4'),
   FinaleStyle.noir => tt('s_brume_noire_eclairs_violets_cranes_sombres_45ac5a'),
-  FinaleStyle.bleu => 'Un cercle bleu, une brume, des gouttes.',
-  FinaleStyle.vert => 'Lianes, ronces et pollen.',
-  FinaleStyle.rouge => 'Flammes. Elles grandissent avec les blessures.',
+  FinaleStyle.bleu => tt('s_un_cercle_bleu_une_brume_des_gouttes_c8487e'),
+  FinaleStyle.vert => tt('s_lianes_ronces_et_pollen_fd4572'),
+  FinaleStyle.rouge => tt('s_flammes_elles_grandissent_avec_les_blessures_83078c'),
   FinaleStyle.teinte =>
     tt('s_les_couleurs_du_joueur_jamais_deux_fois_le_m_fa7683'),
 };
@@ -1117,12 +1117,12 @@ final _victories = <CitedVerse>[
     'Pierre Corneille',
   ),
   CitedVerse(
-    'Ceux qui vivent, ce sont ceux qui luttent.',
+    tt('s_ceux_qui_vivent_ce_sont_ceux_qui_luttent_978dd0'),
     'Victor Hugo',
   ),
   CitedVerse(
-    'Heureux qui, comme Ulysse, a fait un beau voyage.',
-    'Joachim du Bellay',
+    tt('s_heureux_qui_comme_ulysse_a_fait_un_beau_voya_66843c'),
+    tt('s_joachim_du_bellay_690358'),
   ),
   CitedVerse(
     tt('s_le_vent_se_leve_il_faut_tenter_de_vivre_f477fe'),
@@ -1133,12 +1133,12 @@ final _victories = <CitedVerse>[
 
 final _defeats = <CitedVerse>[
   CitedVerse(
-    'Seul, le silence est grand ; tout le reste est faiblesse.',
-    'Alfred de Vigny',
+    tt('s_seul_le_silence_est_grand_tout_le_reste_est_fb4c4a'),
+    tt('s_alfred_de_vigny_35be45'),
   ),
   CitedVerse(
     tt('s_gemir_pleurer_prier_est_egalement_lache_fed630'),
-    'Alfred de Vigny',
+    tt('s_alfred_de_vigny_35be45'),
   ),
   CitedVerse(
     tt('s_o_mort_vieux_capitaine_il_est_temps_levons_l_ed1d35'),
@@ -1146,7 +1146,7 @@ final _defeats = <CitedVerse>[
   ),
   CitedVerse(
     tt('s_un_seul_etre_vous_manque_et_tout_est_depeupl_6aa9a6'),
-    'Alphonse de Lamartine',
+    tt('s_alphonse_de_lamartine_eae412'),
   ),
   CitedVerse(
     tt('s_et_rose_elle_a_vecu_ce_que_vivent_les_roses_8b3251'),

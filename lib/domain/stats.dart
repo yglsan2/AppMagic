@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:mtg_table/data/app_log.dart';
 import 'package:mtg_table/domain/models.dart';
 import 'package:mtg_table/domain/session_transfer.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 class ArchivedGame {
   const ArchivedGame({
@@ -276,14 +277,14 @@ class LocalLedger {
   /// Export CSV (`;`) des stats locales + parties.
   String buildCsv() {
     final buf = StringBuffer();
-    buf.writeln('Joueur;Victoires;Parties;Winrate%');
+    buf.writeln(tt('s_joueur_victoires_parties_winrate_d8e142'));
     for (final r in playerRecords()) {
       buf.writeln(
         '${_csv(r.name)};${r.wins};${r.games};${(r.winRate * 100).round()}',
       );
     }
     buf.writeln('');
-    buf.writeln('Date;Format;Joueurs;Vainqueur;Duree_s;Commandants');
+    buf.writeln(tt('s_date_format_joueurs_vainqueur_duree_s_comman_abb15e'));
     for (final game in games) {
       final at = game.endedAt;
       final date =

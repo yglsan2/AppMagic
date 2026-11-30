@@ -87,7 +87,7 @@ class HandicapPicker extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'Personnaliser les PV',
+              tt('s_personnaliser_les_pv_c429b0'),
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 13,

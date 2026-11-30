@@ -71,7 +71,7 @@ class CountersSheet extends StatelessWidget {
             if (controller.game.trackCommanderTax)
               for (final commander in player.commanders)
                 _StatRow(
-                  label: 'Taxe ${commander.name}',
+                  label: tt('d2_taxe_commander_name_8e2bed', {'v0': commander.name}),
                   note: tt('s_taxe_de_commandement_2_a_chaque_lancement_702b23'),
                   tip: tips ? tipTax : null,
                   mark: OptionMarkKind.tax,
@@ -150,10 +150,10 @@ class CountersSheet extends StatelessWidget {
                   Stat.clue => 'Jeton Indice.',
                   Stat.food => 'Jeton Nourriture.',
                   Stat.blood => 'Jeton Sang.',
-                  Stat.trail => 'Jeton Carte, pour l’exploration.',
-                  Stat.gold => 'Jeton Or, un mana de n’importe quelle couleur.',
+                  Stat.trail => tt('s_jeton_carte_pour_l_exploration_0bd97e'),
+                  Stat.gold => tt('s_jeton_or_un_mana_de_n_importe_quelle_couleur_a152d3'),
                   Stat.powerstone =>
-                    'Jeton Pierre de puissance, un mana incolore, pas un sort.',
+                    tt('s_jeton_pierre_de_puissance_un_mana_incolore_p_f6ecb6'),
                   _ => null,
                 },
                 tip: tips ? tipForStat(stat, player) : null,
@@ -164,8 +164,8 @@ class CountersSheet extends StatelessWidget {
             const Divider(),
             bubble(
               tipMana,
-              const Text(
-                'Mana',
+              Text(
+                tt('s_mana_02fcc6'),
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
               ),
             ),
@@ -188,8 +188,8 @@ class CountersSheet extends StatelessWidget {
               ],
             ),
             const Divider(),
-            const Text(
-              'Plus rares',
+            Text(
+              tt('s_plus_rares_577385'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             const SizedBox(height: 4),
@@ -224,8 +224,8 @@ class CountersSheet extends StatelessWidget {
                   ),
                 ],
               ),
-              subtitle: const Text(
-                'Une fois obtenue, elle reste pour la partie.',
+              subtitle: Text(
+                tt('s_une_fois_obtenue_elle_reste_pour_la_partie_b09cf2'),
               ),
               value: player.blessing,
               onChanged: player.blessing

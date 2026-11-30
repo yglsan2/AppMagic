@@ -25,11 +25,11 @@ class L10n {
   };
 
   /// Traduit [key]. Les `{name}` du [vars] remplacent les espaces réservés.
-  String t(String key, [Map<String, String>? vars]) {
+  String t(String key, [Map<String, Object?>? vars]) {
     var text = _map[key] ?? catalogFr[key] ?? key;
     if (vars != null) {
       for (final entry in vars.entries) {
-        text = text.replaceAll('{${entry.key}}', entry.value);
+        text = text.replaceAll('{${entry.key}}', entry.value.toString());
       }
     }
     return text;
@@ -67,5 +67,5 @@ class L10nProvider extends StatelessWidget {
 extension L10nContext on BuildContext {
   L10n get l10n => L10n.of(this);
 
-  String t(String key, [Map<String, String>? vars]) => l10n.t(key, vars);
+  String t(String key, [Map<String, Object?>? vars]) => l10n.t(key, vars);
 }

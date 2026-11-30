@@ -756,8 +756,7 @@ class _CastButton extends StatelessWidget {
       longPress: false,
       title: 'Animations',
       message:
-          'Ce que ce joueur montre quand on le touche. '
-          'Sans animation laisse seulement le rectangle.',
+          tt('s_ce_que_ce_joueur_montre_quand_on_le_touche_s_bac682'),
       child: InkWell(
         onTap: () => _choose(context),
         child: showTips
@@ -1037,7 +1036,7 @@ class _SeatOptions extends StatelessWidget {
         counter(
           tip: poisonTip,
           kind: OptionMarkKind.poison,
-          label: 'Poison ${player.poison}',
+          label: tt('d2_poison_player_poison_bcebdf', {'v0': player.poison}),
           value: player.poison,
           danger: player.poison >= poisonMax - 1 && player.poison > 0,
           onMinus: () {
@@ -1078,8 +1077,7 @@ class _SeatOptions extends StatelessWidget {
               tip: tipTax,
               kind: OptionMarkKind.tax,
               label: player.commanders.length == 1
-                  ? 'Taxe ${commander.tax}'
-                  : 'Taxe ${shortCmd(commander.name)} ${commander.tax}',
+                  ? tt('d2_taxe_commander_tax_31e43a', {'v0': commander.tax}): tt('d2_taxe_shortcmd_commander_name_commander_t_bdb13f', {'v0': shortCmd(commander.name), 'v1': commander.tax}),
               value: commander.tax,
               glow: color,
               onMinus: () {
@@ -1108,7 +1106,7 @@ class _SeatOptions extends StatelessWidget {
     final abandon = toggle(
             tip: tipAbandon,
             kind: OptionMarkKind.abandon,
-            label: 'Abandonner',
+            label: tt('s_abandonner_cb5a9c'),
             active: player.conceded,
             danger: true,
             onTap: () => confirmAbandon(context, controller, player, haptic),
@@ -1256,7 +1254,7 @@ class _SeatOptions extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Abandonner ?'),
+        title: Text(tt('s_abandonner_cace60')),
         content: Text(
           tt('d_concede', {'name': player.name}),
         ),
@@ -1270,7 +1268,7 @@ class _SeatOptions extends StatelessWidget {
             style: TextButton.styleFrom(
               foregroundColor: const Color(0xFFC62828),
             ),
-            child: const Text('Abandonner'),
+            child: Text(tt('s_abandonner_cb5a9c')),
           ),
         ],
       ),
@@ -1425,7 +1423,7 @@ class _LifePad extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final opponent = target.id != seatPlayer.id;
-        final caption = opponent ? 'Vie de ${target.name}' : 'Mes PV';
+        final caption = opponent ? tt('d2_vie_de_target_name_138e4d', {'v0': target.name}): 'Mes PV';
         final room = constraints.maxHeight;
         final histLines = room >= 220
             ? 3
@@ -1453,7 +1451,7 @@ class _LifePad extends StatelessWidget {
                         step: -1,
                         semantics: opponent
                             ? tt('d_remove_point', {'name': target.name})
-                            : 'Retirer un point de ma vie',
+                            : tt('s_retirer_un_point_de_ma_vie_789bea'),
                       ),
                     ),
                     // −5 sur le bord intérieur (côté chiffre) : on ne le vise
@@ -1501,7 +1499,7 @@ class _LifePad extends StatelessWidget {
                       ),
                       onTap: () => showAmountSheet(
                         context,
-                        title: 'PV de ${target.name}',
+                        title: tt('d2_pv_de_target_name_f3ba8d', {'v0': target.name}),
                         subtitle: target.id == seatPlayer.id
                             ? tt('my_life_help'): tt('s_vie_de_l_adversaire_enleve_rend_0c2199'),
                         listenable: controller,
@@ -1659,7 +1657,7 @@ class _CountHistory extends StatelessWidget {
       if (change.reason != null) continue;
       stamped.add((
         at: change.atMs ?? 0,
-        text: 'Vie ${change.deltaLabel} · ${change.from} → ${change.to}',
+        text: tt('d2_vie_change_deltalabel_change_from_change_2b7226', {'v0': change.deltaLabel, 'v1': change.from, 'v2': change.to}),
       ));
     }
     if (trackCommander) {
@@ -1855,7 +1853,7 @@ class _CommanderStrip extends StatelessWidget {
         counters: Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Text(
-            'Touchez le nom du joueur pour ajouter un commandant',
+            tt('s_touchez_le_nom_du_joueur_pour_ajouter_un_com_da0bbf'),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.55),
               fontSize: 12,
@@ -2066,7 +2064,7 @@ class _CmdChipState extends State<_CmdChip> {
                         _CmdSideButton(
                           key: ValueKey('chip-minus-$defenderId-$commanderId'),
                           icon: Icons.remove_rounded,
-                          label: 'ENLEVER 1',
+                          label: tt('s_enlever_1_a8037c'),
                           tooltip: tt('s_enleve_1_point_de_commandant_et_1_vie_59c157'),
                           foreground: const Color(0xFFFFF0F2),
                           background: const Color(0xFFB03A4A),
@@ -2085,7 +2083,7 @@ class _CmdChipState extends State<_CmdChip> {
                             showAmountSheet(
                               this.context,
                               title: label,
-                              subtitle: 'Points restants sur $threshold.',
+                              subtitle: tt('d2_points_restants_sur_threshold_c10c23', {'threshold': threshold}),
                               listenable: controller,
                               current: () => controller.game.commanderRemaining(
                                 controller.playerById(defenderId),
@@ -2121,7 +2119,7 @@ class _CmdChipState extends State<_CmdChip> {
                         _CmdSideButton(
                           key: ValueKey('chip-plus-$defenderId-$commanderId'),
                           icon: Icons.add_rounded,
-                          label: 'RENDRE 1',
+                          label: tt('s_rendre_1_b84377'),
                           tooltip: tt('s_rend_1_point_de_commandant_et_1_vie_4529ce'),
                           foreground: const Color(0xFFE8FFF2),
                           background: const Color(0xFF1F8A58),
@@ -2916,7 +2914,7 @@ class _BandCmdStrip extends StatelessWidget {
                         onDelta: (delta) {
                           if (targets.isEmpty) {
                             controller.flash(
-                              'Choisis qui subit le commandant',
+                              tt('s_choisis_qui_subit_le_commandant_5de99c'),
                             );
                             return;
                           }
@@ -3204,7 +3202,7 @@ class _CmdTick extends StatelessWidget {
                     child: SizedBox(
                       width: w(34),
                       height: 44,
-                      child: const ColoredBox(
+                      child: ColoredBox(
                         color: Color(0xFF421824),
                         child: Center(
                           child: Text(
@@ -3227,7 +3225,7 @@ class _CmdTick extends StatelessWidget {
                     child: SizedBox(
                       width: w(34),
                       height: 44,
-                      child: const ColoredBox(
+                      child: ColoredBox(
                         color: _gainJump,
                         child: Center(
                           child: Text(
@@ -3248,7 +3246,7 @@ class _CmdTick extends StatelessWidget {
                   child: SizedBox(
                     width: w(36),
                     height: 44,
-                    child: const ColoredBox(
+                    child: ColoredBox(
                       color: _gainStep,
                       child: Center(
                         child: Text(
@@ -3309,7 +3307,7 @@ class _BandSeat extends StatelessWidget {
     final own = pane != ScorePane.foes;
     final foes = pane != ScorePane.own;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(6, 2, 6, 2),
+      padding: EdgeInsets.fromLTRB(6, 2, 6, 2),
       child: Stack(
         children: [
           Column(
@@ -3464,14 +3462,14 @@ class _MiniAbandon extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Abandonner',
+      label: tt('s_abandonner_cb5a9c'),
       selected: player.conceded,
       child: InkWell(
         onTap: () =>
             _SeatOptions.confirmAbandon(context, controller, player, haptic),
         borderRadius: BorderRadius.circular(999),
         child: Padding(
-          padding: const EdgeInsets.all(4),
+          padding: EdgeInsets.all(4),
           child: OptionMark(
             kind: OptionMarkKind.abandon,
             lit: player.conceded,
@@ -3530,7 +3528,7 @@ class _BandHeader extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 4),
+            SizedBox(width: 4),
             Expanded(
               flex: 3,
               child: InkWell(
@@ -3557,7 +3555,7 @@ class _BandHeader extends StatelessWidget {
             if (ownLife && compact)
               Flexible(
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 2),
+                  padding: EdgeInsets.only(left: 2),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerRight,
@@ -3650,8 +3648,8 @@ class _BandHeader extends StatelessWidget {
               _StepKey(
                 label: '−',
                 semantics: tt('s_enlever_un_point_de_vie_personnel_ead1bf'),
-                fill: const Color(0xFF5C2432),
-                foreground: const Color(0xFFFFE4E8),
+                fill: Color(0xFF5C2432),
+                foreground: Color(0xFFFFE4E8),
                 width: button,
                 height: button,
                 onStep: () {
@@ -3703,7 +3701,7 @@ class _BandHeader extends StatelessWidget {
                     child: SizedBox(
                       width: button,
                       height: button,
-                      child: const Icon(Icons.settings, size: 22),
+                      child: Icon(Icons.settings, size: 22),
                     ),
                   ),
                 ),
@@ -3771,7 +3769,7 @@ class _TurnConsoleState extends State<_TurnConsole> {
         ? [for (final player in game.players) player.id]
         : selected;
     if (targets.isEmpty) {
-      widget.controller.flash('Choisis une cible');
+      widget.controller.flash(tt('s_choisis_une_cible_21071f'));
       return;
     }
     widget.controller.addLifeMany(
@@ -3798,8 +3796,8 @@ class _TurnConsoleState extends State<_TurnConsole> {
     final chosen = _zone
         ? game.players
         : [for (final player in opponents) if (selected.contains(player.id)) player];
-    const lifeSemantics = 'Enlever un point au profil choisi';
-    const lifeJumpSemantics = 'Enlever cinq points au profil choisi';
+    final lifeSemantics = tt('s_enlever_un_point_au_profil_choisi_aade48');
+    final lifeJumpSemantics = tt('s_enlever_cinq_points_au_profil_choisi_5204a2');
     return LayoutBuilder(
       builder: (context, constraints) {
         final h = constraints.maxHeight;
@@ -3890,10 +3888,10 @@ class _TurnConsoleState extends State<_TurnConsole> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (chosen.isEmpty)
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.fromLTRB(10, 6, 10, 0),
                         child: Text(
-                          'Choisis un joueur',
+                          tt('s_choisis_un_joueur_61289e'),
                           maxLines: 2,
                           textAlign: TextAlign.start,
                           style: TextStyle(
@@ -3923,8 +3921,8 @@ class _TurnConsoleState extends State<_TurnConsole> {
                 child: _JumpPair(
                   stepLabel: '+',
                   jumpLabel: '+5',
-                  stepSemantics: 'Ajouter un point au profil choisi',
-                  jumpSemantics: 'Ajouter cinq points au profil choisi',
+                  stepSemantics: tt('s_ajouter_un_point_au_profil_choisi_80491b'),
+                  jumpSemantics: tt('s_ajouter_cinq_points_au_profil_choisi_b72924'),
                   fill: _gainStep,
                   jumpFill: _gainJump,
                   foreground: _gainInk,

@@ -179,8 +179,8 @@ class NightStatsSheet extends StatelessWidget {
                 ],
                 if (night.games.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  const Text(
-                    'Parties',
+                  Text(
+                    tt('s_parties_c6f1eb'),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 8),
@@ -189,8 +189,7 @@ class NightStatsSheet extends StatelessWidget {
                       contentPadding: EdgeInsets.zero,
                       title: Text(
                         game.winner == null
-                            ? 'Sans vainqueur clair'
-                            : 'Victoire · ${game.winner}',
+                            ? tt('s_sans_vainqueur_clair_5eb50d'): 'Victoire · ${game.winner}',
                       ),
                       subtitle: Text(
                         [

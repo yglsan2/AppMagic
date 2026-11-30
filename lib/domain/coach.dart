@@ -7,21 +7,20 @@ List<String> turnReminders(Game game, Player me) {
   final lines = <String>[];
 
   if (game.initiativeId == me.id) {
-    lines.add('Initiative : en entretien, enfoncez-vous dans le donjon.');
+    lines.add(tt('s_initiative_en_entretien_enfoncez_vous_dans_l_43b744'));
   }
   if (game.monarchId == me.id) {
     lines.add(tt('s_monarque_une_carte_au_debut_de_l_etape_de_fi_263201'));
   }
   if (me.rad > 0) {
     lines.add(
-      'Radiation ${me.rad} : en phase principale, meulez ${me.rad}. '
-      '1 vie par carte non-terrain, puis retirez 1 radiation.',
+      tt('d2_radiation_me_rad_en_phase_principale_meu_1b41a8', {'v0': me.rad, 'v1': me.rad}),
     );
   }
   if (game.trackCommanderTax) {
     final tax = me.commanders.fold<int>(0, (sum, commander) => sum + commander.tax);
     if (tax > 0) {
-      lines.add('Taxe : +$tax pour relancer un commandant depuis la zone de commandement.');
+      lines.add(tt('d2_taxe_tax_pour_relancer_un_commandant_dep_76a145', {'tax': tax}));
     }
   }
   if (game.format == MatchFormat.oathbreaker || me.signatureCasts > 0) {
@@ -29,12 +28,11 @@ List<String> turnReminders(Game game, Player me) {
     final extra = me.signatureCasts * 2;
     lines.add(
       extra > 0
-          ? '$name : +$extra pour le relancer depuis la zone de commandement.'
-          : '$name : premier lancement, sans surcoût.',
+          ? tt('d2_name_extra_pour_le_relancer_depuis_la_zo_3973af', {'name': name, 'extra': extra}): tt('d2_name_premier_lancement_sans_surcout_a20543', {'name': name}),
     );
   }
   if (me.speed > 0 && me.speed < 4) {
-    lines.add('Vitesse ${me.speed}/4 : une seule fois ce tour, si une créature a attaqué.');
+    lines.add(tt('d2_vitesse_me_speed_4_une_seule_fois_ce_tou_a253ff', {'v0': me.speed}));
   }
   if (me.ring > 0 && me.ring < 4) {
     lines.add('Anneau ${me.ring}/4.');
@@ -43,20 +41,19 @@ List<String> turnReminders(Game game, Player me) {
     lines.add(tt('s_faveur_de_la_cite_acquise_pour_le_reste_de_l_9e211c'));
   }
   if (me.poison > 0) {
-    lines.add('Poison ${me.poison}/${game.poisonThreshold}.');
+    lines.add(tt('d2_poison_me_poison_game_poisonthreshold_aa231f', {'v0': me.poison, 'v1': game.poisonThreshold}));
   }
-  if (me.treasure > 0) lines.add('Trésors : ${me.treasure}.');
-  if (me.energy > 0) lines.add('Énergie : ${me.energy}.');
-  if (me.experience > 0) lines.add('Expérience : ${me.experience}.');
+  if (me.treasure > 0) lines.add(tt('d2_tresors_me_treasure_5b8f06', {'v0': me.treasure}));
+  if (me.energy > 0) lines.add(tt('d2_energie_me_energy_9d6af0', {'v0': me.energy}));
+  if (me.experience > 0) lines.add(tt('d2_experience_me_experience_9beb3f', {'v0': me.experience}));
   if (me.storm > 0) {
     lines.add(
       game.resetStormOnTurn
-          ? 'Tempête ${me.storm} : elle repart à zéro en fin de tour.'
-          : 'Tempête ${me.storm}.',
+          ? tt('d2_tempete_me_storm_elle_repart_a_zero_en_f_89fd17', {'v0': me.storm}): tt('d2_tempete_me_storm_55d662', {'v0': me.storm}),
     );
   }
   if (game.resetManaOnTurn && me.mana.values.any((amount) => amount > 0)) {
-    lines.add('Du mana flotte encore : il se vide en fin de tour.');
+    lines.add(tt('s_du_mana_flotte_encore_il_se_vide_en_fin_de_t_9f863d'));
   }
   for (final counter in me.custom) {
     if (counter.value != 0) lines.add('${counter.name} : ${counter.value}.');
@@ -65,18 +62,18 @@ List<String> turnReminders(Game game, Player me) {
     for (final entry in me.damageTaken.entries) {
       final taken = entry.value;
       if (taken <= 0 || taken + 5 < game.commanderThreshold) continue;
-      final name = _commanderName(game, entry.key) ?? 'Un commandant';
-      lines.add('$name : $taken/${game.commanderThreshold} dégâts sur vous.');
+      final name = _commanderName(game, entry.key) ?? tt('s_un_commandant_fbb5a7');
+      lines.add(tt('d2_name_taken_game_commanderthreshold_degat_ada135', {'name': name, 'taken': taken, 'v2': game.commanderThreshold}));
     }
   }
   if (game.planechase) {
     lines.add('Planechase : ${game.currentPlane}.');
   }
   if (game.bounty) {
-    lines.add('Prime : ${game.currentBounty.name}.');
+    lines.add(tt('d2_prime_game_currentbounty_name_3431c6', {'v0': game.currentBounty.name}));
   }
   if (game.archenemy && game.archenemyId == me.id) {
-    lines.add('Vous êtes l’archenemy. Stratagème : ${game.currentScheme}.');
+    lines.add(tt('d2_vous_etes_l_archenemy_stratageme_game_cu_e700ed', {'v0': game.currentScheme}));
   }
   return lines;
 }

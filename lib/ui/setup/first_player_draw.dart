@@ -132,7 +132,7 @@ class _FirstPlayerDrawState extends State<FirstPlayerDraw>
                   duration: const Duration(milliseconds: 220),
                   child: Text(
                     _winner != null
-                        ? '${winner!.name} commence.'
+                        ? tt('d_starts', {'name': winner!.name})
                         : _rolling && spotlight != null
                         ? spotlight.name
                         : tt('s_le_nom_s_arrete_sur_celui_qui_joue_en_premie_7b8f7b'),
@@ -324,8 +324,8 @@ class _SeatTile extends StatelessWidget {
                       ),
                     ),
                     if (won)
-                      const Text(
-                        'Commence',
+                      Text(
+                        tt('s_commence_5f36a4'),
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 14,

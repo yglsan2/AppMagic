@@ -33,7 +33,7 @@ class _CurveScreenState extends State<CurveScreen> {
     final zoned = parseZonedDeck(_list.text);
     if (zoned.isEmpty) {
       setState(() {
-        _error = 'Collez le deck : une carte par ligne, avec le nombre devant.';
+        _error = tt('s_collez_le_deck_une_carte_par_ligne_avec_le_n_2f33ab');
         _audit = null;
       });
       return;
@@ -198,8 +198,8 @@ class _CurveScreenState extends State<CurveScreen> {
               tt('d_audit_types', {'creatures': '${audit.creatures}', 'instants': '${audit.instants}', 'sorceries': '${audit.sorceries}', 'artifacts': '${audit.artifacts}', 'enchantments': '${audit.enchantments}', 'planeswalkers': '${audit.planeswalkers}'}),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Lecture',
+            Text(
+              tt('s_lecture_7d6df6'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             const SizedBox(height: 6),
@@ -215,8 +215,8 @@ class _CurveScreenState extends State<CurveScreen> {
                 child: Text('${i + 1}. ${audit.advice[i]}'),
               ),
             const SizedBox(height: 16),
-            const Text(
-              'Points forts',
+            Text(
+              tt('s_points_forts_14071b'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             for (final line in audit.strengths)
@@ -225,8 +225,8 @@ class _CurveScreenState extends State<CurveScreen> {
                 child: Text(line),
               ),
             const SizedBox(height: 16),
-            const Text(
-              'Points faibles',
+            Text(
+              tt('s_points_faibles_3fe44f'),
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
             if (audit.weaknesses.isEmpty)

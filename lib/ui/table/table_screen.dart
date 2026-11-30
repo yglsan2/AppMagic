@@ -67,8 +67,8 @@ String _layoutName(_BoardLayout layout, int players) => switch (layout) {
   _BoardLayout.phone => players >= 5 ? 'En cercle' : tt('s_facon_telephone_81fb40'),
   _BoardLayout.stack => tt('s_comptes_empiles_bd1d77'),
   _BoardLayout.split => tt('s_4_ecrans_80c1f3'),
-  _BoardLayout.round => 'Table ronde',
-  _BoardLayout.line => 'Liste droite',
+  _BoardLayout.round => tt('s_table_ronde_5def99'),
+  _BoardLayout.line => tt('s_liste_droite_4f37b5'),
   _BoardLayout.auto => 'Automatique',
 };
 
@@ -119,7 +119,7 @@ class _CombatCrownAsk extends StatelessWidget {
                 if (attacker != null)
                   FilledButton(
                     onPressed: () => controller.answerCombat(attacker.id),
-                    child: Text('${attacker.name} prend la couronne'),
+                    child: Text(tt('d2_attacker_name_prend_la_couronne_e04425', {'v0': attacker.name})),
                   )
                 else
                   for (final player in opponents)
@@ -393,7 +393,7 @@ class _TableScreenState extends State<TableScreen>
         _coachPoison = reached;
         if (reached >= game.poisonThreshold - 2) {
           _showToast(
-            'Poison $reached. Le seuil est ${game.poisonThreshold}.',
+            tt('d2_poison_reached_le_seuil_est_game_poisont_4831b4', {'reached': reached, 'v1': game.poisonThreshold}),
             const Duration(seconds: 4),
           );
           return;
@@ -1218,7 +1218,7 @@ class _LifeFeedStrip extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'Tout',
+                    tt('s_tout_4525a5'),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
@@ -1306,7 +1306,7 @@ class _Bar extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Manche ${game.roundNumber}',
+                      tt('d2_manche_game_roundnumber_88492f', {'v0': game.roundNumber}),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -1333,14 +1333,14 @@ class _Bar extends StatelessWidget {
                             }
                           },
                           child: Text(
-                            controller.clockPaused ? 'Reprendre' : 'Pause',
+                            controller.clockPaused ? tt('s_reprendre_99009a'): tt('s_pause_105b29'),
                           ),
                         ),
                       ),
                     ],
                     if (game.tournament)
-                      const Text(
-                        'Tournoi · compteur visible, sans conseil',
+                      Text(
+                        tt('s_tournoi_compteur_visible_sans_conseil_96dcda'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
@@ -1735,10 +1735,8 @@ class _LiveClocksState extends State<_LiveClocks> {
     final chess = game.timerMode == TimerMode.chess;
     final bank = widget.controller.activeBankRemaining;
     final label = chess
-        ? '${active.name} ${_formatClock(bank)} · tour $turn · $match'
-        : over
-        ? 'Tour $turn · alerte ${limit}s · partie $match'
-        : 'Tour $turn · partie $match';
+        ? tt('d2_active_name_formatclock_bank_tour_turn_m_2f2c67', {'v0': active.name, 'v1': _formatClock(bank), 'turn': turn, 'match': match}): over
+        ? tt('d2_tour_turn_alerte_limit_s_partie_match_f589c9', {'turn': turn, 'v1': limit, 'match': match}): tt('d2_tour_turn_partie_match_b1a357', {'turn': turn, 'match': match});
     return Text(
       label,
       maxLines: 1,
@@ -2284,7 +2282,7 @@ class _TableExtrasState extends State<_TableExtras> {
                     selected: effectiveOpen == _ExtraKind.bounty,
                     icon: Icons.military_tech,
                     color: accentGold,
-                    label: 'Prime ${game.bountyLevel + 1}',
+                    label: tt('d2_prime_game_bountylevel_1_da5475', {'v0': game.bountyLevel + 1}),
                     onTap: () => _toggle(_ExtraKind.bounty),
                   ),
                   ),

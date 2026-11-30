@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mtg_table/ui/widgets/help_tip.dart';
+import 'package:mtg_table/l10n/tt.dart';
 
 Future<String?> askName(
   BuildContext context, {
@@ -56,9 +57,9 @@ class _NameDialogState extends State<_NameDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Annuler'),
+          child: Text('Annuler'),
         ),
-        FilledButton(onPressed: _submit, child: const Text('OK')),
+        FilledButton(onPressed: _submit, child: Text('OK')),
       ],
     );
   }
@@ -68,8 +69,9 @@ Future<bool> confirmAction(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Confirmer',
+  String? confirmLabel,
 }) async {
+  final label = confirmLabel ?? tt('s_confirmer_303a74');
   final result = await showSeatDialog<bool>(
     context,
     builder: (context) => AlertDialog(
@@ -82,7 +84,7 @@ Future<bool> confirmAction(
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: Text(confirmLabel),
+          child: Text(label),
         ),
       ],
     ),

@@ -129,7 +129,7 @@ List<String> manaInkList(Iterable<Object?> raw) {
 
 /// Ancien paquet de démo — conservé pour compat lecture sessions.
 final defaultPlaneNames = [
-  'Rivage des lanternes',
+  tt('s_rivage_des_lanternes_6cbf41'),
   'Bois murmurant',
   tt('s_citadelle_brisee_20cc37'),
   'Sables miroir',
@@ -138,8 +138,8 @@ final defaultPlaneNames = [
   tt('s_archipel_voile_43053c'),
   tt('s_bibliotheque_noyee_c503b1'),
   tt('s_necropole_calme_33e490'),
-  'Bazar des ombres',
-  'Jardin de verre',
+  tt('s_bazar_des_ombres_96d0da'),
+  tt('s_jardin_de_verre_124df1'),
   'Forges endormies',
 ];
 
@@ -915,7 +915,7 @@ class Game {
       players.add(
         Player(
           id: newId('p'),
-          name: rawName.isEmpty ? 'Joueur ${i + 1}' : rawName,
+          name: rawName.isEmpty ? tt('d_player_n', {'n': '${i + 1}'}) : rawName,
           color: colors != null && i < colors.length ? colors[i] : i,
           life: start,
           commanders: commanders,
@@ -1312,7 +1312,7 @@ String seatTitle(Game game, Player player) {
   if (!game.sharedLife) return player.name;
   final index = game.indexOf(player.id);
   if (index < 0) return player.name;
-  return 'Éq.${index ~/ 2 + 1} · ${player.name}';
+  return tt('d2_eq_index_2_1_player_name_61321a', {'v0': index ~/ 2 + 1, 'v1': player.name});
 }
 
 String statLabel(Stat stat) {
@@ -1329,7 +1329,7 @@ String statLabel(Stat stat) {
     Stat.blood => 'Sang',
     Stat.trail => 'Carte',
     Stat.gold => 'Or',
-    Stat.powerstone => 'Pierre de puissance',
+    Stat.powerstone => tt('s_pierre_de_puissance_a7c9eb'),
     Stat.signature => 'Sort signature',
   };
 }
@@ -1398,7 +1398,7 @@ class LifeChange {
   String get line {
     if (retracted) {
       final d = deltaLabel == '·' ? '' : ' ($deltaLabel)';
-      return '$playerName$d · annulé';
+      return tt('d2_playername_d_annule_4d13f1', {'playerName': playerName, 'd': d});
     }
     if (from == to && reason != null) {
       return '$playerName · $reason';
@@ -1410,7 +1410,7 @@ class LifeChange {
 
   /// Phrase courte lue sur les autres téléphones.
   String get story {
-    if (retracted) return '$playerName · annulé';
+    if (retracted) return tt('d2_playername_annule_9126c2', {'playerName': playerName});
     if (delta == 0 && reason != null) return '$playerName · $reason';
     final d = delta > 0 ? '+$delta' : '$delta';
     if (reason == null || reason!.isEmpty) return '$playerName $d';
@@ -1528,7 +1528,7 @@ class CmdDamageChange {
   String get summary => '$commanderLabel → $defenderName · $fromTaken → $toTaken';
 
   String get line {
-    if (retracted) return '$summary · annulé';
+    if (retracted) return tt('d2_summary_annule_a705b9', {'summary': summary});
     final life = (lifeFrom != null && lifeTo != null && lifeFrom != lifeTo)
         ? ' · PV $lifeFrom→$lifeTo'
         : '';

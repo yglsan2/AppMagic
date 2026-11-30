@@ -86,14 +86,14 @@ class _HistorySheetState extends State<HistorySheet> {
               tt('s_les_pv_se_recalculent_via_annuler_touchez_un_7dd7fe'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
             Wrap(
               spacing: 8,
               runSpacing: 6,
               children: [
-                for (final entry in const [
-                  (_HistoryFilter.all, 'Tout'),
-                  (_HistoryFilter.life, 'PV'),
+                for (final entry in [
+                  (_HistoryFilter.all, tt('s_tout_4525a5')),
+                  (_HistoryFilter.life, tt('s_pv_a56515')),
                   (_HistoryFilter.cards, 'Cartes'),
                   (_HistoryFilter.notes, 'Notes'),
                 ])
@@ -135,8 +135,8 @@ class _HistorySheetState extends State<HistorySheet> {
                     _filter == _HistoryFilter.cards ||
                     _filter == _HistoryFilter.notes)) ...[
               const Divider(),
-              const Text(
-                'Journal de cartes',
+              Text(
+                tt('s_journal_de_cartes_d1c4ef'),
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
               ),
               const SizedBox(height: 8),
@@ -164,7 +164,7 @@ class _HistorySheetState extends State<HistorySheet> {
             ],
             const SizedBox(height: 12),
             Text(
-              'Cartes : Scryfall · images © Wizards of the Coast',
+              tt('s_cartes_scryfall_images_wizards_of_the_coast_5a1cd2'),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 11,

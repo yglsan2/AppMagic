@@ -157,7 +157,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
               _update(_settings.copyWith(noEndTurn: value)),
         ),
         _help(
-          'Mana en fin de tour',
+          tt('s_mana_en_fin_de_tour_1b3b1f'),
           tt('s_le_mana_flottant_disparait_a_l_etape_de_nett_007f71'),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
@@ -298,8 +298,8 @@ class _SettingsSheetState extends State<SettingsSheet> {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(tt('s_fil_des_decomptes_de_vie_26c371')),
-          subtitle: const Text(
-            'Bandeau des derniers points. Touchez-le pour tout l’historique.',
+          subtitle: Text(
+            tt('s_bandeau_des_derniers_points_touchez_le_pour_8c8f39'),
           ),
           value: _settings.showLifeFeed,
           onChanged: (value) =>
@@ -363,7 +363,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
         ),
         const SizedBox(height: 6),
         Text(
-          'Gros plan : un joueur en grand. Le bandeau change de joueur sans passer le tour.',
+          tt('s_gros_plan_un_joueur_en_grand_le_bandeau_chan_0538ed'),
           style: TextStyle(
             fontSize: 12,
             color: Colors.white.withValues(alpha: 0.5),
@@ -371,7 +371,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
         ),
         const SizedBox(height: 12),
         _help(
-          'Seuil de commandant',
+          tt('s_seuil_de_commandant_9a6584'),
           tt('s_vingt_et_un_points_de_degats_de_combat_du_me_f56d88'),
           _StepperTile(
             label: tt('s_seuil_de_commandant_officiel_21_a494b1'),

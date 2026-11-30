@@ -15,16 +15,16 @@ String buildGameRecap({
   buf.writeln(tt('s_recap_lifestack_50e3e5'));
   buf.writeln(formatInfo(game.format).label);
   buf.writeln(
-    'Durée · ${_formatDuration(duration)} · manche ${game.roundNumber}',
+    tt('d2_duree_formatduration_duration_manche_gam_a0c7ee', {'v0': _formatDuration(duration), 'v1': game.roundNumber}),
   );
   if (winner != null) {
-    buf.writeln('Vainqueur · $winner');
+    buf.writeln(tt('d2_vainqueur_winner_c57a38', {'winner': winner}));
   } else {
     final names = standing.map((p) => p.name).join(', ');
     buf.writeln('Fin · ${names.isEmpty ? '—' : names}');
   }
   buf.writeln('');
-  buf.writeln('Table :');
+  buf.writeln(tt('s_table_099661'));
   for (final player in game.players) {
     final cmds = player.commanders.map((c) => c.name).join(' / ');
     final defeated = game.isDefeated(player);
@@ -43,10 +43,10 @@ String buildGameRecap({
     buf.writeln('Plan · ${game.currentPlane}');
   }
   if (game.archenemy) {
-    buf.writeln('Stratagème · ${game.currentScheme}');
+    buf.writeln(tt('d2_stratageme_game_currentscheme_445f31', {'v0': game.currentScheme}));
   }
   if (game.bounty) {
-    buf.writeln('Prime · ${game.currentBounty.name}');
+    buf.writeln(tt('d2_prime_game_currentbounty_name_7e34c6', {'v0': game.currentBounty.name}));
   }
   if (lifeFeed.isNotEmpty) {
     buf.writeln('');
@@ -56,7 +56,7 @@ String buildGameRecap({
     }
   }
   buf.writeln('');
-  buf.writeln('— LifeStack · sans pub, local');
+  buf.writeln(tt('s_lifestack_sans_pub_local_fa7b92'));
   return buf.toString();
 }
 
@@ -65,10 +65,10 @@ String buildArchivedRecap(ArchivedGame game) {
   buf.writeln(tt('s_recap_lifestack_50e3e5'));
   buf.writeln(game.format);
   buf.writeln(
-    'Durée · ${_formatDuration(Duration(seconds: game.durationSec))}',
+    tt('d2_duree_formatduration_duration_seconds_ga_42ff26', {'v0': _formatDuration(Duration(seconds: game.durationSec))}),
   );
   if (game.winner != null) {
-    buf.writeln('Vainqueur · ${game.winner}');
+    buf.writeln(tt('d2_vainqueur_game_winner_8b286f', {'v0': game.winner}));
   }
   buf.writeln('Joueurs · ${game.players.join(', ')}');
   if (game.commanders.isNotEmpty) {
@@ -92,12 +92,11 @@ String buildJournalExport(GameController controller) {
   buf.writeln('Journal LifeStack');
   buf.writeln(formatInfo(game.format).label);
   buf.writeln(
-    'Manche ${game.roundNumber} · tour ${game.turnCount} · '
-    '${_formatDuration(controller.matchElapsed)}',
+    tt('d2_manche_game_roundnumber_tour_game_turnco_7bcf70', {'v0': game.roundNumber, 'v1': game.turnCount, 'v2': _formatDuration(controller.matchElapsed)}),
   );
   buf.writeln('');
   if (controller.journal.isNotEmpty) {
-    buf.writeln('Journal de cartes :');
+    buf.writeln(tt('s_journal_de_cartes_3d7cab'));
     for (final event in controller.journal) {
       final at = event.createdAt;
       final clock =
@@ -108,7 +107,7 @@ String buildJournalExport(GameController controller) {
     buf.writeln('');
   }
   if (controller.lifeFeed.isNotEmpty) {
-    buf.writeln('Fil PV :');
+    buf.writeln(tt('s_fil_pv_3c4817'));
     for (final line in controller.lifeFeed) {
       buf.writeln('· $line');
     }

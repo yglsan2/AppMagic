@@ -72,13 +72,13 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Chacun garde ses 21 points. Ils ne s’additionnent pas.',
+            tt('s_chacun_garde_ses_21_points_ils_ne_s_addition_61b8e1'),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
           ),
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(child: _countButton(1, 'Un')),
+              Expanded(child: _countButton(1, tt('s_un_80a9a9'))),
               const SizedBox(width: 8),
               Expanded(child: _countButton(2, 'Deux')),
             ],
@@ -241,8 +241,7 @@ class MyCommanderButton extends StatelessWidget {
       longPress: false,
       title: tt('s_mon_commandant_7becae'),
       message:
-          'Un ou deux commandants, avec un nom si tu veux. '
-          'Un champ vide laisse Cdt et ton nom, ou Cdt 1 et Cdt 2.',
+          tt('s_un_ou_deux_commandants_avec_un_nom_si_tu_veu_2af729'),
       child: button,
     );
   }

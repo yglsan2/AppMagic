@@ -21,7 +21,7 @@ class StatsScreen extends StatelessWidget {
     final duels = ledger.headToHeads();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Parties & stats'),
+        title: Text(tt('s_parties_stats_bdf79f')),
         actions: [
           IconButton(
             tooltip: tt('s_analyse_de_deck_fff702'),
@@ -56,7 +56,7 @@ class StatsScreen extends StatelessWidget {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (context) => AlertDialog(
-                    title: const Text('Effacer l’historique ?'),
+                    title: Text(tt('s_effacer_l_historique_ae44f2')),
                     content: Text(
                       tt('s_supprime_les_parties_enregistrees_sur_cet_ap_b12548'),
                     ),
@@ -181,8 +181,7 @@ class StatsScreen extends StatelessWidget {
                     child: ListTile(
                       title: Text(
                         game.winner == null
-                            ? 'Sans vainqueur clair'
-                            : '${game.winner} gagne',
+                            ? tt('s_sans_vainqueur_clair_5eb50d'): '${game.winner} gagne',
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       subtitle: Text(

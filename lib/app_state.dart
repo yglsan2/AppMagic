@@ -1,3 +1,4 @@
+import 'package:mtg_table/l10n/tt.dart';
 import 'dart:async';
 
 import 'package:flutter/scheduler.dart';
@@ -76,7 +77,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
         final names = preview.game.players
             .map((player) => player.name)
             .join(', ');
-        resumeLabel = 'Reprendre · manche ${preview.game.roundNumber} · $names';
+        resumeLabel = tt('d_resume', {'round': '${preview.game.roundNumber}', 'names': names});
         preview.dispose();
       }
     } on Object catch (error, stack) {
@@ -410,7 +411,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
       final names = current.game.players
           .map((player) => player.name)
           .join(', ');
-      resumeLabel = 'Reprendre · manche ${current.game.roundNumber} · $names';
+      resumeLabel = tt('d_resume', {'round': '${current.game.roundNumber}', 'names': names});
       await repo.saveGroup(Playgroup.fromGame(current.game));
       group = Playgroup.fromGame(current.game);
     }

@@ -112,7 +112,7 @@ class _RestartSheet extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Manche suivante · sans tirage automatique · vous choisissez qui commence.',
+              tt('s_manche_suivante_sans_tirage_automatique_vous_4d38af'),
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.white.withValues(alpha: 0.55),

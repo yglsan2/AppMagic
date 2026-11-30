@@ -29,12 +29,12 @@ bool textRamps(String text) {
   return lower.contains('add {') ||
       lower.contains('ajoutez {') ||
       lower.contains('ajoute {') ||
-      lower.contains('search your library for a basic land') ||
-      lower.contains('search your library for a land') ||
-      lower.contains('cherchez un terrain') ||
-      lower.contains('cherchez une carte de terrain') ||
-      lower.contains('put a land card from') ||
-      lower.contains('mettez un terrain');
+      lower.contains(tt('s_search_your_library_for_a_basic_land_4219be')) ||
+      lower.contains(tt('s_search_your_library_for_a_land_4c81c1')) ||
+      lower.contains(tt('s_cherchez_un_terrain_7816dc')) ||
+      lower.contains(tt('s_cherchez_une_carte_de_terrain_e49ba8')) ||
+      lower.contains(tt('s_put_a_land_card_from_cddfec')) ||
+      lower.contains(tt('s_mettez_un_terrain_c50088'));
 }
 
 bool textInteracts(String text) {
@@ -55,13 +55,13 @@ bool textWipes(String text) {
       lower.contains('exile all') ||
       lower.contains('return all') ||
       lower.contains(tt('s_detruisez_toutes_934fe1')) ||
-      lower.contains('exilez toutes');
+      lower.contains(tt('s_exilez_toutes_a70bb5'));
 }
 
 bool textAnyNumber(String text) {
   final lower = text.toLowerCase();
   return lower.contains('any number of cards named') ||
-      lower.contains('un nombre quelconque de cartes');
+      lower.contains(tt('s_un_nombre_quelconque_de_cartes_790679'));
 }
 
 bool textDraws(String text) {
@@ -92,14 +92,12 @@ List<String> deckStructureNotes({
   final notes = <String>[];
   if (lands >= 38 && ramp >= 6 && creatures < 24) {
     notes.add(
-      '$lands terrains et $ramp accélérations. '
-      'Il ne reste que $creatures créatures : la préparation prend leur place.',
+      tt('d2_lands_terrains_et_ramp_accelerations_il_66b219', {'lands': lands, 'ramp': ramp, 'creatures': creatures}),
     );
   }
   if (lands >= 36 && draw >= 8 && threats < 6 && spells >= 20) {
     notes.add(
-      '$draw sorts de pioche et $lands terrains, pour $threats sorts de 6 ou plus. '
-      'Le deck prépare longtemps et a peu de grosses menaces.',
+      tt('d2_draw_sorts_de_pioche_et_lands_terrains_p_17ef98', {'draw': draw, 'lands': lands, 'threats': threats}),
     );
   }
   if (lands >= 38 && ramp >= 8 && draw >= 8 && creatures < 20) {
@@ -116,9 +114,7 @@ List<String> playedStructureNotes(SeatStructure seat) {
   final setup = seat.lands + seat.ramp + seat.draw;
   if (seat.lands >= 30 && seat.ramp >= 4 && seat.creatures + seat.threats < seat.lands / 2) {
     notes.add(
-      '${seat.name} a noté ${seat.lands} terrains et ${seat.ramp} accélérations, '
-      'pour ${seat.creatures} créatures et ${seat.threats} gros sorts. '
-      'La préparation étouffe les menaces.',
+      tt('d2_seat_name_a_note_seat_lands_terrains_et_23a402', {'v0': seat.name, 'v1': seat.lands, 'v2': seat.ramp, 'v3': seat.creatures, 'v4': seat.threats}),
     );
   } else if (setup > seat.creatures + seat.threats && seat.threats <= 1) {
     notes.add(
@@ -160,8 +156,7 @@ List<SeatStructure> journalStructure(Game game, List<JournalEvent> events) {
   final seats = <SeatStructure>[];
   for (final entry in byId.entries) {
     final playerName = entry.key.isEmpty
-        ? 'La table'
-        : _playerName(game, entry.key);
+        ? tt('s_la_table_55e682'): _playerName(game, entry.key);
     final draft = SeatStructure(
       name: playerName,
       lands: entry.value.lands,

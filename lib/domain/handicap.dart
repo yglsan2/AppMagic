@@ -32,7 +32,7 @@ extension DeckBracketX on DeckBracket {
 
   String get label => switch (this) {
     DeckBracket.precon => tt('s_preconstruit_62e16b'),
-    DeckBracket.budget => 'Petit budget',
+    DeckBracket.budget => tt('s_petit_budget_ac2dd1'),
     DeckBracket.fair => tt('s_equilibre_009928'),
     DeckBracket.strong => tt('s_optimise_74ec3f'),
     DeckBracket.cedh => tt('s_competitif_cedh_c62169'),
@@ -43,7 +43,7 @@ extension DeckBracketX on DeckBracket {
     DeckBracket.precon =>
       tt('s_deck_pret_a_jouer_ou_tres_tranquille_10_poin_1f7936'),
     DeckBracket.budget =>
-      'Deck modeste. +5 points de vie.',
+      tt('s_deck_modeste_5_points_de_vie_31cac4'),
     DeckBracket.fair =>
       tt('s_meme_niveau_que_la_table_aucun_bonus_ni_malu_35bb79'),
     DeckBracket.strong =>
@@ -56,15 +56,15 @@ extension DeckBracketX on DeckBracket {
 
   String detailFor(int lifeDelta) {
     if (this == DeckBracket.custom) {
-      return 'Personnalisé · ${formatLifeDelta(lifeDelta)} PV';
+      return tt('d2_personnalise_formatlifedelta_lifedelta_p_693055', {'v0': formatLifeDelta(lifeDelta)});
     }
     return switch (this) {
       DeckBracket.precon => tt('s_2_pts_10_pv_preconstruit_3519cc'),
-      DeckBracket.budget => '+1 pt · +5 PV — petit budget',
+      DeckBracket.budget => tt('s_1_pt_5_pv_petit_budget_4e0c5c'),
       DeckBracket.fair => tt('s_0_table_au_meme_niveau_d98148'),
       DeckBracket.strong => tt('s_1_pt_5_pv_deck_optimise_25f660'),
       DeckBracket.cedh => tt('s_2_pts_10_pv_competitif_cedh_70a7cf'),
-      DeckBracket.custom => 'Personnalisé · ${formatLifeDelta(lifeDelta)} PV',
+      DeckBracket.custom => tt('d2_personnalise_formatlifedelta_lifedelta_p_693055', {'v0': formatLifeDelta(lifeDelta)}),
     };
   }
 

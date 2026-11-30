@@ -8,7 +8,7 @@ import 'package:mtg_table/l10n/catalog_lv.dart';
 AppLang ttLang = AppLang.fr;
 
 /// Traduit [key] dans la langue courante. Repli : français, puis la clé.
-String tt(String key, [Map<String, String>? vars]) {
+String tt(String key, [Map<String, Object?>? vars]) {
   var text = switch (ttLang) {
     AppLang.fr => catalogFr[key] ?? key,
     AppLang.en => catalogEn[key] ?? catalogFr[key] ?? key,
@@ -16,7 +16,7 @@ String tt(String key, [Map<String, String>? vars]) {
   };
   if (vars != null) {
     for (final entry in vars.entries) {
-      text = text.replaceAll('{${entry.key}}', entry.value);
+      text = text.replaceAll('{${entry.key}}', entry.value.toString());
     }
   }
   return text;

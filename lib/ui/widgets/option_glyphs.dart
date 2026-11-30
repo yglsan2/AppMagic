@@ -119,7 +119,7 @@ String? markCaption(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.poison => 'Poison',
   OptionMarkKind.crown => 'Monarque',
   OptionMarkKind.initiative => 'Initiative',
-  OptionMarkKind.tax => 'Taxe',
+  OptionMarkKind.tax => tt('s_taxe_20c864'),
   OptionMarkKind.blessing => tt('s_cite_92f6cb'),
   OptionMarkKind.energy => tt('s_energie_c4debb'),
   OptionMarkKind.experience => 'XP',
@@ -136,18 +136,18 @@ String? markCaption(OptionMarkKind kind) => switch (kind) {
   OptionMarkKind.ring => 'Anneau',
   OptionMarkKind.signature => 'Sort',
   OptionMarkKind.letter => null,
-  OptionMarkKind.abandon => 'Abandon',
+  OptionMarkKind.abandon => tt('s_abandon_9aa31f'),
 };
 
 
 String manaSpoken(String key) => switch (key) {
-  'W' => 'Mana blanc',
-  'U' => 'Mana bleu',
-  'B' => 'Mana noir',
-  'R' => 'Mana rouge',
-  'G' => 'Mana vert',
-  'C' => 'Mana incolore',
-  _ => 'Mana',
+  'W' => tt('s_mana_blanc_73c306'),
+  'U' => tt('s_mana_bleu_8caee7'),
+  'B' => tt('s_mana_noir_961d0d'),
+  'R' => tt('s_mana_rouge_07127e'),
+  'G' => tt('s_mana_vert_db73ce'),
+  'C' => tt('s_mana_incolore_79cb6d'),
+  _ => tt('s_mana_02fcc6'),
 };
 
 

@@ -128,7 +128,7 @@ class _TableLinkSheet extends StatelessWidget {
                     : () async {
                         final code = await _askJoin(
                           context,
-                          hint: 'Code, ou 192.168.1.12:port',
+                          hint: tt('s_code_ou_192_168_1_12_port_500a0c'),
                         );
                         if (code == null || !context.mounted) return;
                         final ok = await link.joinTable(code);
@@ -205,7 +205,7 @@ class _TableLinkSheet extends StatelessWidget {
                     : () async {
                         final code = await _askJoin(
                           context,
-                          hint: 'Code du salon',
+                          hint: tt('s_code_du_salon_3e2190'),
                         );
                         if (code == null || !context.mounted) return;
                         final ok = await link.joinOnline(code);
@@ -396,12 +396,12 @@ Future<Map<String, dynamic>?> promptJoinTable(
   if (path == null || !context.mounted) return null;
   switch (path) {
     case TablePath.lan:
-      final code = await _askJoin(context, hint: 'Code, ou 192.168.1.12:port');
+      final code = await _askJoin(context, hint: tt('s_code_ou_192_168_1_12_port_500a0c'));
       if (code == null) return null;
       final ok = await link.joinTable(code);
       return ok ? link.latestSession : null;
     case TablePath.online:
-      final code = await _askJoin(context, hint: 'Code du salon');
+      final code = await _askJoin(context, hint: tt('s_code_du_salon_3e2190'));
       if (code == null) return null;
       final ok = await link.joinOnline(code);
       return ok ? link.latestSession : null;
@@ -418,7 +418,7 @@ Future<Map<String, dynamic>?> promptJoinTable(
               listenable: link,
               builder: (context, _) {
                 if (link.nearby.isEmpty) {
-                  return Text(link.status ?? 'Recherche…');
+                  return Text(link.status ?? tt('s_recherche_eac971'));
                 }
                 return Column(
                   mainAxisSize: MainAxisSize.min,
@@ -464,11 +464,11 @@ String _hostHint(TableLinkController link) {
   if (!link.hosting) return tt('d_you_on_table', {'code': link.code ?? ''});
   return switch (link.path) {
     TablePath.lan =>
-      'Les autres saisissent le code, ou collent l’adresse lue sur le QR.',
+      tt('s_les_autres_saisissent_le_code_ou_collent_l_a_68d493'),
     TablePath.direct =>
       tt('s_quatre_telephones_au_plus_les_autres_groupe_aed086'),
     TablePath.online =>
-      'Les autres saisissent ce code, ou le collent depuis le QR.',
+      tt('s_les_autres_saisissent_ce_code_ou_le_collent_8eca1c'),
   };
 }
 
@@ -480,7 +480,7 @@ String _seatPlace(TableLinkController link, String playerId, int life) {
   if (owner == null) {
     return link.linked ? tt('d_life_table', {'life': '$life'}) : '$life PV';
   }
-  if (owner == link.deviceId) return '$life PV · cet appareil';
+  if (owner == link.deviceId) return tt('d2_life_pv_cet_appareil_68057e', {'life': life});
   return tt('d_life_other_phone', {'life': '$life'});
 }
 
@@ -618,7 +618,7 @@ class LinkedPanelPicker extends StatelessWidget {
             ),
             title: Text(tt('d_side_label', {'side': panelLabel(i)})),
             subtitle: Text(
-              '${panelSeatIndexes(players: game.players.length, panelIndex: i, panelCount: panelCount, shift: game.seatShift).length} joueurs',
+              tt('d2_panelseatindexes_players_game_players_le_973b1c', {'v0': panelSeatIndexes(players: game.players.length, panelIndex: i, panelCount: panelCount, shift: game.seatShift).length}),
             ),
             trailing: FilledButton(
               onPressed: taken.contains(i)
@@ -769,9 +769,9 @@ class _OpponentCard extends StatelessWidget {
     final active = game.players[game.activeIndex].id == player.id;
     final marks = [
       player.name,
-      if (active) '· tour',
+      if (active) tt('s_tour_55c40a'),
       if (player.poison > 0) '· poison ${player.poison}',
-      if (game.monarchId == player.id) '· monarque',
+      if (game.monarchId == player.id) tt('s_monarque_f7fd4c'),
     ].join(' ');
     return Padding(
       key: ValueKey('rail-${player.id}'),

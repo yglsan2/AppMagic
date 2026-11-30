@@ -316,8 +316,8 @@ class _NightHubScreenState extends State<NightHubScreen> {
                     context: context,
                     builder: (context) => AlertDialog(
                       title: Text(context.t('night_clear_title')),
-                      content: const Text(
-                        'Supprime le hub local (l’historique global reste).',
+                      content: Text(
+                        tt('s_supprime_le_hub_local_l_historique_global_re_763f96'),
                       ),
                       actions: [
                         TextButton(
@@ -409,7 +409,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
           const SizedBox(height: 8),
           if (board.isEmpty)
             Text(
-              'Aucune partie encore. Lancez une table ci-dessous.',
+              tt('s_aucune_partie_encore_lancez_une_table_ci_des_0239d1'),
               style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             )
           else
@@ -520,8 +520,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
                         onPressed: () => _launchPod(pod),
                         child: Text(
                           pod.session != null
-                              ? 'Reprendre la table'
-                              : pod.status == PodStatus.playing
+                              ? tt('s_reprendre_la_table_abb5a8'): pod.status == PodStatus.playing
                               ? tt('return_to_table'): tt('s_lancer_la_table_255ac5'),
                         ),
                       ),
@@ -626,7 +625,7 @@ class _PodBadge extends StatelessWidget {
     final (label, color) = switch (status) {
       PodStatus.idle => ('Libre', Colors.white54),
       PodStatus.playing => ('En cours', accent),
-      PodStatus.paused => ('En pause', accentGold),
+      PodStatus.paused => (tt('s_en_pause_e1a1b2'), accentGold),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

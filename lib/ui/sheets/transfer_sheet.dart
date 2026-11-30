@@ -117,7 +117,7 @@ class _ImportSheetState extends State<_ImportSheet> {
       final data = await Clipboard.getData(Clipboard.kTextPlain);
       final text = data?.text;
       if (text == null || text.isEmpty) {
-        setState(() => _error = 'Presse-papiers vide.');
+        setState(() => _error = tt('s_presse_papiers_vide_fee957'));
         return;
       }
       setState(() {
@@ -125,7 +125,7 @@ class _ImportSheetState extends State<_ImportSheet> {
         _error = null;
       });
     } on Object {
-      setState(() => _error = 'Impossible de lire le presse-papiers.');
+      setState(() => _error = tt('s_impossible_de_lire_le_presse_papiers_0e664a'));
     }
   }
 
@@ -133,12 +133,12 @@ class _ImportSheetState extends State<_ImportSheet> {
     try {
       final decoded = decodeSessionTransfer(_controller.text);
       if (decoded == null) {
-        setState(() => _error = 'Code invalide. Collez un code MTGS1…');
+        setState(() => _error = tt('s_code_invalide_collez_un_code_mtgs1_6a3cd8'));
         return;
       }
       Navigator.pop(context, decoded);
     } on Object {
-      setState(() => _error = 'Lecture du code impossible.');
+      setState(() => _error = tt('s_lecture_du_code_impossible_28da0c'));
     }
   }
 
@@ -155,8 +155,8 @@ class _ImportSheetState extends State<_ImportSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'Importer une partie',
+          Text(
+            tt('s_importer_une_partie_bf20c9'),
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 6),
@@ -184,7 +184,7 @@ class _ImportSheetState extends State<_ImportSheet> {
                 child: OutlinedButton.icon(
                   onPressed: _paste,
                   icon: const Icon(Icons.paste),
-                  label: const Text('Coller'),
+                  label: Text(tt('s_coller_210809')),
                 ),
               ),
               const SizedBox(width: 10),

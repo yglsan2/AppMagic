@@ -302,9 +302,7 @@ class _CmdEntries extends StatelessWidget {
                 initial: owner == null ? '?' : playerInitial(owner.name),
                 title: entry.summary,
                 subtitle:
-                    'Manche ${entry.roundNumber} · tour ${entry.turnCount}'
-                    ' · pris ${entry.toTaken} · reste $remain'
-                    '$lifeBit',
+                    tt('d2_manche_entry_roundnumber_tour_entry_turn_42c056', {'v0': entry.roundNumber, 'v1': entry.turnCount, 'v2': entry.toTaken, 'remain': remain, 'lifeBit': lifeBit}),
                 trailing: entry.deltaLabel,
                 trailingColor: tint,
               );

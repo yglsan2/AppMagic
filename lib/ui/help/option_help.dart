@@ -55,7 +55,7 @@ final tipStorm = OptionTip(
 );
 
 final tipMana = OptionTip(
-  'Mana flottant',
+  tt('s_mana_flottant_64a054'),
   tt('s_mana_encore_en_reserve_w_blanc_u_bleu_b_noir_91732b'),
 );
 
@@ -117,10 +117,10 @@ final tipClue = OptionTip('Indice', tt('s_jeton_indice_on_le_sacrifie_en_general
 final tipFood = OptionTip('Nourriture', tt('s_jeton_nourriture_on_le_sacrifie_en_general_p_a78f67'));
 final tipBlood = OptionTip('Sang', tt('s_jeton_sang_on_le_sacrifie_en_general_pour_pi_078259'));
 final tipTrail = OptionTip(tt('s_carte_a2ce94'), 'Jeton Carte, celui de l’exploration. On le sacrifie pour chercher un terrain.');
-final tipGold = OptionTip('Or', 'Jeton Or. Il se sacrifie pour un mana de n’importe quelle couleur.');
+final tipGold = OptionTip('Or', tt('s_jeton_or_il_se_sacrifie_pour_un_mana_de_n_im_4e8e74'));
 final tipPowerstone = OptionTip(
-  'Pierre de puissance',
-  'Jeton Pierre de puissance. Il se tape pour un mana incolore, pas pour un sort.',
+  tt('s_pierre_de_puissance_a7c9eb'),
+  tt('s_jeton_pierre_de_puissance_il_se_tape_pour_un_031e96'),
 );
 
 final tipDayNight = OptionTip(
@@ -150,7 +150,7 @@ final tipUndo = OptionTip(
 
 final tipRedo = OptionTip(
   tt('bar_redo'),
-  'Refait l’action que vous venez d’annuler.',
+  tt('s_refait_l_action_que_vous_venez_d_annuler_fc47e5'),
 );
 
 final tipHistory = OptionTip(
@@ -184,6 +184,6 @@ final tipLayout = OptionTip(
 );
 
 final tipAbandon = OptionTip(
-  'Abandonner',
+  tt('s_abandonner_cb5a9c'),
   tt('s_le_drapeau_blanc_fait_abandonner_ce_joueur_i_582fff'),
 );

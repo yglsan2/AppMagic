@@ -151,7 +151,7 @@ class _SetupScreenState extends State<SetupScreen> {
       _drafts.add(
         _DraftPlayer(
           id: newId('draft'),
-          name: 'Joueur ${index + 1}',
+          name: tt('d2_joueur_index_1_febcea', {'v0': index + 1}),
           color: index,
           commanders: _damage || _tax
               ? [_DraftCmd(id: newId('dcmd'), name: 'Commandant')]
