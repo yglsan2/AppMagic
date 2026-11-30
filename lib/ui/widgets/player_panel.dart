@@ -2990,9 +2990,7 @@ class _CmdTick extends StatelessWidget {
     this.remaining,
     this.hint,
     this.label,
-    this.note,
     this.onChoose,
-    this.expand = false,
   });
   final GameController controller;
   final bool haptic;
@@ -3003,11 +3001,8 @@ class _CmdTick extends StatelessWidget {
   final int? remaining;
   final String? hint;
   final String? label;
-  final String? note;
   final VoidCallback? onChoose;
   final void Function(int delta) onDelta;
-  /// Remplit la largeur du bandeau (4 joueurs téléphone).
-  final bool expand;
   void _openMemory(BuildContext context) {
     final who = defender;
     if (!controller.rememberCommanderLog || who == null) return;
@@ -3032,7 +3027,7 @@ class _CmdTick extends StatelessWidget {
         : tt('d_reste_55a1e8', {'v0': remaining});
     final warn = remaining != null && remaining! <= 6 && hint == null;
     final lethal = remaining != null && remaining! <= 0 && hint == null;
-    final line = note ?? (detail == null ? number : '$number · $detail');
+    final line = detail == null ? number : '$number · $detail';
     final labelBlock = LayoutBuilder(
       builder: (context, box) {
         final room = box.maxWidth.isFinite ? box.maxWidth : 120.0;
@@ -3101,15 +3096,13 @@ class _CmdTick extends StatelessWidget {
     final middle = GestureDetector(
       onTap: onChoose ?? () => _openMemory(context),
       onLongPress: () => _openMemory(context),
-      child: expand
-          ? labelBlock
-          : ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 72, maxWidth: 120),
-              child: labelBlock,
-            ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 72, maxWidth: 120),
+        child: labelBlock,
+      ),
     );
     Widget row(double usedStep, {bool showJumps = true}) {
-      double w(double fallback) => expand ? usedStep : fallback;
+      double w(double fallback) => fallback;
       return DecoratedBox(
         decoration: BoxDecoration(
           color: lethal ? const Color(0xFF3A1822) : panelInk,
@@ -3119,10 +3112,10 @@ class _CmdTick extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(11),
           child: SizedBox(
-            width: expand ? double.infinity : null,
+            width: null,
             height: 44,
             child: Row(
-              mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 RepeatTap(
                   onTick: () => onDelta(1),
@@ -3170,7 +3163,7 @@ class _CmdTick extends StatelessWidget {
                       ),
                     ),
                   ),
-                expand ? Expanded(child: middle) : middle,
+                middle,
                 if (showJumps)
                   RepeatTap(
                     onTick: () => onDelta(-5),
@@ -3220,18 +3213,7 @@ class _CmdTick extends StatelessWidget {
         ),
       );
     }
-    if (!expand) return row(0);
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final maxW = constraints.maxWidth;
-        // Si l'espace est très restreint (< 130px), masquer les boutons ±5
-        // pour éviter tout overflow et garder − / libellé / + confortables.
-        final showJumps = maxW >= 130;
-        final buttonsCount = showJumps ? 4 : 2;
-        final step = ((maxW - 44) / buttonsCount).clamp(20.0, 44.0).toDouble();
-        return row(step, showJumps: showJumps);
-      },
-    );
+    return row(0);
   }
 }
 class _BandSeat extends StatelessWidget {
