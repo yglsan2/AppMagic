@@ -171,7 +171,22 @@ class _SetupScreenState extends State<SetupScreen> {
   }
 
   TextEditingController _field(String id, String text) {
-    return _fields.putIfAbsent(id, () => TextEditingController(text: text));
+    final existing = _fields[id];
+    if (existing != null) {
+      // Nom par défaut (« Joueur 1 ») : re-traduit si la langue a changé.
+      // Un nom personnalisé n'est jamais écrasé.
+      final translated = displayPlayerName(existing.text);
+      if (translated != existing.text) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (_fields[id] == existing &&
+              displayPlayerName(existing.text) == translated) {
+            existing.text = translated;
+          }
+        });
+      }
+      return existing;
+    }
+    return _fields[id] = TextEditingController(text: displayPlayerName(text));
   }
 
   void _ensureCommanders() {

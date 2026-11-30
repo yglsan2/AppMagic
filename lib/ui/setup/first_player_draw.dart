@@ -302,7 +302,7 @@ class _SeatTile extends StatelessWidget {
                       radius: 22,
                       backgroundColor: color,
                       child: Text(
-                        playerInitial(player.name),
+                        playerTag(player.name),
                         style: const TextStyle(
                           color: Colors.black,
                           fontWeight: FontWeight.w900,
