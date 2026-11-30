@@ -2877,21 +2877,11 @@ class _BandCmdStrip extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: _CmdTick(
-                      key: ValueKey('cmd-tick-${seat.id}-${hit.commander.id}'),
                       controller: controller,
                       haptic: haptic,
                       owner: hit.owner,
                       commander: hit.commander,
                       defender: seat,
-                      label: hit.owner.commanders.length > 1
-                          ? commanderChipLabel(hit.owner, hit.commander)
-                          : context.t('cmd_abbrev'),
-                      onChoose: () => showCommanderPicker(
-                            context,
-                            controller: controller,
-                            seat: seat,
-                            incoming: incoming,
-                          ),
                       taken: seat.damageTaken[hit.commander.id] ?? 0,
                       remaining: game.commanderRemaining(
                         seat,
@@ -2929,8 +2919,8 @@ class _BandCmdStrip extends StatelessWidget {
                             ? null
                             : '×${targets.length}',
                         label: isGenericCommanderName(commander.name)
-                            ? context.t('cmd_abbrev')
-                            : displayCommanderName(commander.name),
+                            ? 'Cdt'
+                            : commander.name,
                         onDelta: (delta) {
                           if (targets.isEmpty) {
                             controller.flash(
@@ -2953,50 +2943,9 @@ class _BandCmdStrip extends StatelessWidget {
         ],
       ),
     );
-    // Compteurs pleine largeur ; le bouton de fin de tour passe en dessous
-    // pour garder de grosses zones tactiles sur téléphone.
-    if (endTurn == null) return counters;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        counters,
-        const SizedBox(height: 4),
-        Align(alignment: Alignment.centerRight, child: endTurn),
-      ],
-    );
+    return _placeEndTurn(counters: counters, turn: endTurn);
   }
 }
-/// Dialogue de choix d'un commandant adverse : libellé + compteur de dégâts.
-Future<void> showCommanderPicker(
-  BuildContext context, {
-  required GameController controller,
-  required Player seat,
-  required List<({Player owner, Commander commander})> incoming,
-}) async {
-  final game = controller.game;
-  await showSeatDialog<String>(
-    context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(tt('setup_default_commander')),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final hit in incoming)
-            ListTile(
-              dense: true,
-              title: Text(commanderChipLabel(hit.owner, hit.commander)),
-              trailing: Text(
-                '${seat.damageTaken[hit.commander.id] ?? 0}/${game.commanderThreshold}',
-              ),
-              onTap: () => Navigator.pop(dialogContext, hit.commander.id),
-            ),
-        ],
-      ),
-    ),
-  );
-}
-
 /// Un commandant adverse à la fois. Le nom ouvre la liste des autres.
 class _ReceivedPick extends StatefulWidget {
   const _ReceivedPick({
@@ -3059,7 +3008,6 @@ class _ReceivedPickState extends State<_ReceivedPick> {
     final remaining = game.commanderRemaining(seat, hit.commander.id);
     final waiting = several && chosen == null;
     return _CmdTick(
-      key: ValueKey('cmd-tick-${seat.id}-${hit.commander.id}'),
       controller: widget.controller,
       haptic: widget.haptic,
       owner: hit.owner,
@@ -3092,7 +3040,6 @@ class _ReceivedPickState extends State<_ReceivedPick> {
 }
 class _CmdTick extends StatelessWidget {
   const _CmdTick({
-    super.key,
     required this.controller,
     required this.haptic,
     required this.owner,
@@ -3136,9 +3083,7 @@ class _CmdTick extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = playerColor(owner.color);
     final name = label ??
-        (isGenericCommanderName(commander.name)
-            ? displayPlayerName(owner.name)
-            : displayCommanderName(commander.name));
+        (isGenericCommanderName(commander.name) ? owner.name : commander.name);
     final number = hint ?? (taken == null ? '—' : '$taken');
     final detail = hint != null || remaining == null
         ? null
@@ -3346,7 +3291,8 @@ class _CmdTick extends StatelessWidget {
       },
     );
   }
-}class _BandSeat extends StatelessWidget {
+}
+class _BandSeat extends StatelessWidget {
   const _BandSeat({
     required this.controller,
     required this.player,

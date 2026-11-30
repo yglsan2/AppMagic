@@ -50,14 +50,6 @@ class _HoldSettingsState extends State<_HoldSettings> {
 }
 
 void main() {
-    Finder cmdTickOf(String seatId) => find.byWidgetPredicate(
-          (w) =>
-              w.key is ValueKey &&
-              (w.key as ValueKey).value.toString().startsWith(
-                    'cmd-tick-$seatId-',
-                  ),
-        );
-
   GameController sample() {
     return GameController(
       game: Game.start(
@@ -499,15 +491,20 @@ void main() {
     );
     expect(find.text('Cdt'), findsWidgets);
     expect(find.text('Cdt Celia'), findsNothing);
-    final ana = picked.game.players.firstWhere((p) => p.name == 'Ana');
-    // Le tap sur le compteur ouvre le sélecteur de commandants.
-    await tester.tap(cmdTickOf(ana.id).first);
+    final anaPanel = find.ancestor(
+      of: find.text('Ana'),
+      matching: find.byType(PlayerPanel),
+    ).first;
+    await tester.tap(
+      find.descendant(of: anaPanel, matching: find.text('Cdt')),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Cdt Celia'), findsOneWidget);
     await tester.tap(find.text('Cdt Celia'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
+    expect(find.textContaining('Cdt Celia'), findsOneWidget);
     expect(find.text('Cdt Bo'), findsNothing);
     noOverflow(tester.takeException(), 'choix commandant');
 
@@ -712,10 +709,14 @@ void main() {
     final ana = controller.game.players[0];
     final kraum = controller.game.players[1].commanders[0];
     final before = controller.playerById(ana.id).life;
-    await tester.tap(cmdTickOf(ana.id).first);
+    final anaPanel = find.ancestor(
+      of: find.text('Ana'),
+      matching: find.byType(PlayerPanel),
+    ).first;
+    await tester.tap(find.descendant(of: anaPanel, matching: find.text('Cdt')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('Cdt Bo · Kraum').last);
+    await tester.tap(find.text('Cdt Bo · Kraum'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
     await tester.tap(find.byKey(ValueKey('chip-minus-${ana.id}-${kraum.id}')));
@@ -1073,14 +1074,20 @@ void main() {
     expect(find.text('Cdt Celia'), findsNothing);
     expect(find.byType(CommanderEmblem), findsWidgets);
     expect(find.text('2e'), findsNothing);
-    final ana = three.game.players.firstWhere((p) => p.name == 'Ana');
-    await tester.tap(cmdTickOf(ana.id).first);
+    final anaPanel = find.ancestor(
+      of: find.text('Ana'),
+      matching: find.byType(PlayerPanel),
+    ).first;
+    await tester.tap(
+      find.descendant(of: anaPanel, matching: find.text('Cdt')),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Cdt Celia'), findsOneWidget);
     await tester.tap(find.text('Cdt Celia'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
+    expect(find.textContaining('Cdt Celia'), findsOneWidget);
     expect(find.text('Cdt Bo'), findsNothing);
     expect(find.byIcon(Icons.visibility), findsNothing);
   });
@@ -1114,13 +1121,14 @@ void main() {
     expect(ana.commanders[0].name, 'Atraxa');
     expect(ana.commanders[1].name, '@cmd:2');
     expect(displayCommanderName(ana.commanders[1].name), 'Cdt 2');
-    final bo = three.game.players.firstWhere((p) => p.name == 'Bo');
-    await tester.tap(cmdTickOf(bo.id).first);
+    final boPanel = find
+        .ancestor(of: find.text('Bo'), matching: find.byType(PlayerPanel))
+        .first;
+    await tester.tap(find.descendant(of: boPanel, matching: find.text('Cdt')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    // Le picker liste les deux commandants d'Ana (Atraxa + Cdt 2).
-    expect(find.text('Cdt Ana · Atraxa'), findsWidgets);
-    expect(find.text('Cdt Ana · 2'), findsWidgets);
+    expect(find.text('Cdt Ana · Atraxa'), findsOneWidget);
+    expect(find.text('Cdt Ana · 2'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -1437,66 +1445,6 @@ void main() {
       isFalse,
       reason: 'désactivée après second toggle : logo repasse gris',
     );
-  });
-
-  testWidgets('à 4 joueurs, le sélecteur choisit le commandant et affiche son compteur', (
-    tester,
-  ) async {
-    final controller = GameController(
-      game: Game.start(
-        playerCount: 4,
-        names: ['J1', 'J2', 'J3', 'J4'],
-        commanderNames: [
-          ['Cmd1'],
-          ['Cmd2'],
-          ['Cmd3'],
-          ['Cmd4'],
-        ],
-      ),
-    );
-    addTearDown(controller.dispose);
-    await pumpTable(tester, const Size(390, 844), controller);
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(tester.takeException(), isNull);
-    final j1 = controller.game.players[0];
-    // Un seul compteur, pleine largeur, tap -> sélecteur des commandants adverses.
-    final tick = cmdTickOf(j1.id).first;
-    expect(cmdTickOf(j1.id), findsOneWidget);
-    await tester.tap(tick);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Cdt Cmd2'), findsOneWidget);
-    expect(find.text('Cdt Cmd3'), findsOneWidget);
-    expect(find.text('Cdt Cmd4'), findsOneWidget);
-    // On choisit J3 : son compteur s'affiche.
-    await tester.tap(find.text('Cdt Cmd3'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('reste'), findsWidgets);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('à 2 joueurs le compteur commandant occupe toute la largeur', (
-    tester,
-  ) async {
-    final controller = GameController(
-      game: Game.start(playerCount: 2, names: ['J1', 'J2']),
-    );
-    addTearDown(controller.dispose);
-    await pumpTable(tester, const Size(390, 844), controller);
-    await tester.pump(const Duration(milliseconds: 300));
-    final ana = controller.game.players.first;
-    final tick = cmdTickOf(ana.id).first;
-    expect(cmdTickOf(ana.id), findsOneWidget);
-    final tickW = tester.getRect(tick.first).width;
-    final panel = find
-        .ancestor(of: find.text('J1'), matching: find.byType(PlayerPanel))
-        .first;
-    final panelW = tester.getRect(panel).width;
-    // Le compteur s'étire sur (presque) toute la largeur du panneau.
-    expect(tickW, greaterThan(panelW * 0.8),
-        reason: 'tick=$tickW panel=$panelW');
-    expect(tester.takeException(), isNull);
   });
 
 }
