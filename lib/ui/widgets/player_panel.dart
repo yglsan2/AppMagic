@@ -2862,14 +2862,7 @@ class _BandCmdStrip extends StatelessWidget {
             ),
           if (!received) const SizedBox(width: 6),
           Expanded(
-            child: received && incoming.isNotEmpty
-                ? _ReceivedPick(
-                    controller: controller,
-                    haptic: haptic,
-                    seat: seat,
-                    incoming: incoming,
-                  )
-                : ListView(
+            child: ListView(
               scrollDirection: Axis.horizontal,
               children: [
                 if (received)
@@ -2877,11 +2870,19 @@ class _BandCmdStrip extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: _CmdTick(
+                      key: ValueKey('cmd-tick-${seat.id}-${hit.commander.id}'),
                       controller: controller,
                       haptic: haptic,
                       owner: hit.owner,
                       commander: hit.commander,
                       defender: seat,
+                      label: context.t('cmd_abbrev'),
+                      onChoose: () => showCommanderPicker(
+                            context,
+                            controller: controller,
+                            seat: seat,
+                            incoming: incoming,
+                          ),
                       taken: seat.damageTaken[hit.commander.id] ?? 0,
                       remaining: game.commanderRemaining(
                         seat,
@@ -2919,8 +2920,8 @@ class _BandCmdStrip extends StatelessWidget {
                             ? null
                             : '×${targets.length}',
                         label: isGenericCommanderName(commander.name)
-                            ? 'Cdt'
-                            : commander.name,
+                            ? context.t('cmd_abbrev')
+                            : displayCommanderName(commander.name),
                         onDelta: (delta) {
                           if (targets.isEmpty) {
                             controller.flash(
@@ -2946,100 +2947,39 @@ class _BandCmdStrip extends StatelessWidget {
     return _placeEndTurn(counters: counters, turn: endTurn);
   }
 }
-/// Un commandant adverse à la fois. Le nom ouvre la liste des autres.
-class _ReceivedPick extends StatefulWidget {
-  const _ReceivedPick({
-    required this.controller,
-    required this.haptic,
-    required this.seat,
-    required this.incoming,
-  });
-  final GameController controller;
-  final bool haptic;
-  final Player seat;
-  final List<({Player owner, Commander commander})> incoming;
-  @override
-  State<_ReceivedPick> createState() => _ReceivedPickState();
-}
-class _ReceivedPickState extends State<_ReceivedPick> {
-  String? _id;
-  ({Player owner, Commander commander})? get _chosen {
-    for (final hit in widget.incoming) {
-      if (hit.commander.id == _id) return hit;
-    }
-    return null;
-  }
-  Future<void> _choose(BuildContext context) async {
-    final current = _chosen?.commander.id;
-    final seat = widget.seat;
-    final game = widget.controller.game;
-    final picked = await showSeatDialog<String>(
-      context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(tt('setup_default_commander')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final hit in widget.incoming)
-              ListTile(
-                dense: true,
-                selected: hit.commander.id == current,
-                title: Text(commanderChipLabel(hit.owner, hit.commander)),
-                trailing: Text(
-                  '${seat.damageTaken[hit.commander.id] ?? 0}/${game.commanderThreshold}',
-                ),
-                onTap: () => Navigator.pop(dialogContext, hit.commander.id),
+/// Dialogue de choix d'un commandant adverse : libellé + compteur de dégâts.
+Future<void> showCommanderPicker(
+  BuildContext context, {
+  required GameController controller,
+  required Player seat,
+  required List<({Player owner, Commander commander})> incoming,
+}) async {
+  final game = controller.game;
+  await showSeatDialog<String>(
+    context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(tt('setup_default_commander')),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final hit in incoming)
+            ListTile(
+              dense: true,
+              title: Text(commanderChipLabel(hit.owner, hit.commander)),
+              trailing: Text(
+                '${seat.damageTaken[hit.commander.id] ?? 0}/${game.commanderThreshold}',
               ),
-          ],
-        ),
+              onTap: () => Navigator.pop(dialogContext, hit.commander.id),
+            ),
+        ],
       ),
-    );
-    if (picked == null || !mounted) return;
-    setState(() => _id = picked);
-  }
-  @override
-  Widget build(BuildContext context) {
-    final chosen = _chosen;
-    final several = widget.incoming.length > 1;
-    final hit = chosen ?? widget.incoming.first;
-    final game = widget.controller.game;
-    final seat = widget.seat;
-    final taken = seat.damageTaken[hit.commander.id] ?? 0;
-    final remaining = game.commanderRemaining(seat, hit.commander.id);
-    final waiting = several && chosen == null;
-    return _CmdTick(
-      controller: widget.controller,
-      haptic: widget.haptic,
-      owner: hit.owner,
-      commander: hit.commander,
-      defender: seat,
-      taken: waiting ? null : taken,
-      remaining: waiting ? null : remaining,
-      expand: true,
-      label: context.t('cmd_abbrev'),
-      note: waiting
-          ? context.t('cmd_pick')
-          : several
-          ? tt('d_reste_c1a415', {'v0': commanderChipLabel(hit.owner, hit.commander), 'v1': remaining})
-          : null,
-      onChoose: () => _choose(context),
-      onDelta: (delta) {
-        if (waiting) {
-          _choose(context);
-          return;
-        }
-        widget.controller.addCommanderDamage(
-          defenderId: seat.id,
-          commanderId: hit.commander.id,
-          delta: delta,
-        );
-        buzz(widget.haptic);
-      },
-    );
-  }
+    ),
+  );
 }
+
 class _CmdTick extends StatelessWidget {
   const _CmdTick({
+    super.key,
     required this.controller,
     required this.haptic,
     required this.owner,
@@ -3083,7 +3023,9 @@ class _CmdTick extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = playerColor(owner.color);
     final name = label ??
-        (isGenericCommanderName(commander.name) ? owner.name : commander.name);
+        (isGenericCommanderName(commander.name)
+            ? displayPlayerName(owner.name)
+            : displayCommanderName(commander.name));
     final number = hint ?? (taken == null ? '—' : '$taken');
     final detail = hint != null || remaining == null
         ? null

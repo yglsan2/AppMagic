@@ -491,20 +491,21 @@ void main() {
     );
     expect(find.text('Cdt'), findsWidgets);
     expect(find.text('Cdt Celia'), findsNothing);
-    final anaPanel = find.ancestor(
-      of: find.text('Ana'),
-      matching: find.byType(PlayerPanel),
-    ).first;
-    await tester.tap(
-      find.descendant(of: anaPanel, matching: find.text('Cdt')),
-    );
+    final ana = picked.game.players.firstWhere((p) => p.name == 'Ana');
+    final celiaCmd = picked.game.players
+        .firstWhere((p) => p.name == 'Celia')
+        .commanders
+        .first
+        .id;
+    // Tous les compteurs sont visibles ; le tap ouvre le picker.
+    expect(find.textContaining('reste'), findsWidgets);
+    await tester.tap(find.byKey(ValueKey('cmd-tick-${ana.id}-$celiaCmd')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Cdt Celia'), findsOneWidget);
     await tester.tap(find.text('Cdt Celia'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    expect(find.textContaining('Cdt Celia'), findsOneWidget);
     expect(find.text('Cdt Bo'), findsNothing);
     noOverflow(tester.takeException(), 'choix commandant');
 
@@ -713,7 +714,7 @@ void main() {
       of: find.text('Ana'),
       matching: find.byType(PlayerPanel),
     ).first;
-    await tester.tap(find.descendant(of: anaPanel, matching: find.text('Cdt')));
+    await tester.tap(find.descendant(of: anaPanel, matching: find.text('Cdt')).first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Cdt Bo · Kraum'));
@@ -1074,20 +1075,20 @@ void main() {
     expect(find.text('Cdt Celia'), findsNothing);
     expect(find.byType(CommanderEmblem), findsWidgets);
     expect(find.text('2e'), findsNothing);
-    final anaPanel = find.ancestor(
-      of: find.text('Ana'),
-      matching: find.byType(PlayerPanel),
-    ).first;
-    await tester.tap(
-      find.descendant(of: anaPanel, matching: find.text('Cdt')),
-    );
+    final ana = three.game.players.firstWhere((p) => p.name == 'Ana');
+    final celiaCmd = three.game.players
+        .firstWhere((p) => p.name == 'Celia')
+        .commanders
+        .first
+        .id;
+    expect(find.textContaining('reste'), findsWidgets);
+    await tester.tap(find.byKey(ValueKey('cmd-tick-${ana.id}-$celiaCmd')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Cdt Celia'), findsOneWidget);
     await tester.tap(find.text('Cdt Celia'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
-    expect(find.textContaining('Cdt Celia'), findsOneWidget);
     expect(find.text('Cdt Bo'), findsNothing);
     expect(find.byIcon(Icons.visibility), findsNothing);
   });
@@ -1124,7 +1125,7 @@ void main() {
     final boPanel = find
         .ancestor(of: find.text('Bo'), matching: find.byType(PlayerPanel))
         .first;
-    await tester.tap(find.descendant(of: boPanel, matching: find.text('Cdt')));
+    await tester.tap(find.descendant(of: boPanel, matching: find.text('Cdt')).first);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Cdt Ana · Atraxa'), findsOneWidget);
@@ -1445,6 +1446,37 @@ void main() {
       isFalse,
       reason: 'désactivée après second toggle : logo repasse gris',
     );
+  });
+
+  testWidgets('les compteurs de dégâts de commandant sont visibles à 4 joueurs', (
+    tester,
+  ) async {
+    final controller = GameController(
+      game: Game.start(
+        playerCount: 4,
+        names: ['J1', 'J2', 'J3', 'J4'],
+        commanderNames: [
+          ['Cmd1'],
+          ['Cmd2'],
+          ['Cmd3'],
+          ['Cmd4'],
+        ],
+      ),
+    );
+    addTearDown(controller.dispose);
+    for (final size in [Size(390, 844), Size(844, 390), Size(1280, 800)]) {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      await pumpTable(tester, size, controller);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull,
+          reason: 'exception en ${size.width}x${size.height}');
+      if (size.height >= 800) {
+        // Chaque panneau affiche les compteurs des commandants adverses.
+        expect(find.textContaining('reste'), findsWidgets,
+            reason: 'compteurs commandant manquants en ${size.width}x${size.height}');
+      }
+    }
   });
 
 }
