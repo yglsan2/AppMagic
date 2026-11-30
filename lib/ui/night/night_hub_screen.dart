@@ -248,7 +248,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
       colors.add(fromRoster?.color ?? fromProfile?.color ?? colors.length);
       commanderNames.add(
         fromProfile == null || fromProfile.commanders.isEmpty
-            ? [tt('setup_default_commander')]
+            ? [defaultCommanderMarker]
             : fromProfile.commanders,
       );
     }

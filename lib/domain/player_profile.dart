@@ -52,7 +52,7 @@ class PlayerProfile {
     final artsRaw = json['commanderArts'] as List? ?? const [];
     return PlayerProfile(
       id: json['id'] as String? ?? newId('prof'),
-      name: json['name'] as String? ?? tt('night_player'),
+      name: normalizePlayerName(json['name'] as String? ?? tt('night_player')),
       color: asInt(json['color']),
       commanders: commanders,
       commanderArts: [
@@ -72,7 +72,7 @@ class PlayerProfile {
   }) {
     return PlayerProfile(
       id: newId('prof'),
-      name: name.trim().isEmpty ? tt('night_player') : name.trim(),
+      name: normalizePlayerName(name.trim().isEmpty ? tt('night_player') : name.trim()),
       color: color,
       commanders: commanders,
       commanderArts: arts,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mtg_table/domain/player_profile.dart';
 import 'package:mtg_table/theme/app_theme.dart';
 import 'package:mtg_table/l10n/tt.dart';
+import 'package:mtg_table/domain/models.dart';
 
 Future<PlayerProfile?> showPickProfileSheet(
   BuildContext context,
@@ -49,7 +50,7 @@ Future<PlayerProfile?> showPickProfileSheet(
                             ),
                           ),
                         ),
-                        title: Text(profile.name),
+                        title: Text(displayPlayerName(profile.name)),
                         subtitle: Text(
                           profile.commanders.isEmpty
                               ? tt('profile_no_commander')

@@ -151,10 +151,10 @@ class _SetupScreenState extends State<SetupScreen> {
       _drafts.add(
         _DraftPlayer(
           id: newId('draft'),
-          name: tt('d2_joueur_index_1_febcea', {'v0': index + 1}),
+          name: '$defaultPlayerMarker${index + 1}',
           color: index,
           commanders: _damage || _tax
-              ? [_DraftCmd(id: newId('dcmd'), name: tt('setup_default_commander'))]
+              ? [_DraftCmd(id: newId('dcmd'), name: defaultCommanderMarker)]
               : [],
         ),
       );
@@ -196,7 +196,7 @@ class _SetupScreenState extends State<SetupScreen> {
     if (!_damage && !_tax) return;
     for (final player in _drafts) {
       if (player.commanders.isEmpty) {
-        player.commanders.add(_DraftCmd(id: newId('dcmd'), name: tt('setup_default_commander')));
+        player.commanders.add(_DraftCmd(id: newId('dcmd'), name: defaultCommanderMarker));
       }
     }
   }
@@ -743,7 +743,7 @@ class _SetupScreenState extends State<SetupScreen> {
                           ];
                           if (player.commanders.isEmpty && (_damage || _tax)) {
                             player.commanders.add(
-                              _DraftCmd(id: newId('dcmd'), name: tt('setup_default_commander')),
+                              _DraftCmd(id: newId('dcmd'), name: defaultCommanderMarker),
                             );
                           }
                         });
@@ -890,7 +890,7 @@ class _SetupScreenState extends State<SetupScreen> {
                                 player.commanders.add(
                                   _DraftCmd(
                                     id: newId('dcmd'),
-                                    name: tt('setup_default_commander'),
+                                    name: defaultCommanderMarker,
                                   ),
                                 );
                               }),
@@ -941,7 +941,7 @@ class _SetupScreenState extends State<SetupScreen> {
                         const SizedBox(height: 8),
                         Text(
                           _field(player.id, player.name).text.trim().isEmpty
-                              ? player.name
+                              ? displayPlayerName(player.name)
                               : _field(player.id, player.name).text.trim(),
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),

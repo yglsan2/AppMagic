@@ -69,13 +69,38 @@ String scorePaneLabel(ScorePane pane) => switch (pane) {
 
 String playerNameKey(String name) => name.trim().toLowerCase();
 
-/// Nom affiché : re-traduit à la volée les noms par défaut stockés dans une
-/// partie ("Joueur 3", "Player 3", "Spēlētājs 3") dans la langue courante.
-String displayPlayerName(String name) {
+/// Marqueur neutre de langue stocké à la place d'un nom de joueur par défaut.
+/// Le nom affiché est résolu à la volée : il suit toujours la langue courante.
+const defaultPlayerMarker = '@joueur:';
+
+/// Marqueur neutre pour un nom de commandant par défaut (« @cmd: » ou « @cmd:2 »).
+const defaultCommanderMarker = '@cmd:';
+
+/// Numéro du nom par défaut ([defaultPlayerMarker] ou ancien nom localisé
+/// « Joueur 3 » / « Player 3 » / « Spēlētājs 3 »), sinon null.
+String? defaultPlayerNumber(String name) {
+  final t = name.trim();
+  if (t.startsWith(defaultPlayerMarker)) {
+    return t.substring(defaultPlayerMarker.length);
+  }
   final m = RegExp(r'^(?:joueur|player|spēlētājs)\s*(\d+)$', caseSensitive: false)
-      .firstMatch(name.trim());
-  if (m == null) return name;
-  return tt('d_player_n', {'n': m.group(1)!});
+      .firstMatch(t);
+  return m?.group(1);
+}
+
+/// Nom de joueur stocké : tout nom par défaut devient le marqueur neutre,
+/// un pseudo personnalisé est conservé tel quel.
+String normalizePlayerName(String name) {
+  final n = defaultPlayerNumber(name);
+  return n == null ? name : '$defaultPlayerMarker$n';
+}
+
+/// Nom affiché : résout le marqueur (ou un ancien nom localisé) dans la
+/// langue courante.
+String displayPlayerName(String name) {
+  final n = defaultPlayerNumber(name);
+  if (n == null) return name;
+  return tt('d_player_n', {'n': n});
 }
 
 final RegExp _embeddedNamePattern = RegExp(
@@ -86,7 +111,18 @@ final RegExp _embeddedNamePattern = RegExp(
 /// Re-traduit dans un texte composé les noms par défaut embarqués
 /// (« Joueur 2 » -> « Player 2 », « Cdt 2 » -> « Cdr 2 », « Commandant » -> ...).
 String translateEmbeddedNames(String text) {
-  var out = text.replaceAllMapped(_embeddedNamePattern, (m) {
+  var out = text.replaceAllMapped(
+    RegExp(RegExp.escape(defaultPlayerMarker) + r'(\d+)\b'),
+    (m) => tt('d_player_n', {'n': m.group(1)!}),
+  );
+  out = out.replaceAllMapped(
+    RegExp(RegExp.escape(defaultCommanderMarker) + r'(\d*)\b'),
+    (m) {
+      final n = m.group(1)!;
+      return n.isEmpty ? tt('setup_default_commander') : tt('d_cdt_n', {'n': n});
+    },
+  );
+  out = out.replaceAllMapped(_embeddedNamePattern, (m) {
     return tt('d_player_n', {'n': m.group(1)!});
   });
   out = out.replaceAllMapped(
@@ -100,10 +136,26 @@ String translateEmbeddedNames(String text) {
   return out;
 }
 
+/// Nom de commandant stocké : nom par défaut -> marqueur neutre, pseudo conservé.
+String normalizeCommanderName(String name) {
+  final t = name.trim();
+  if (t.startsWith(defaultCommanderMarker)) return t;
+  final m = RegExp(r'^(?:cdt|cdr|kmd)\s*(\d+)$', caseSensitive: false).firstMatch(t);
+  if (m != null) return '$defaultCommanderMarker${m.group(1)}';
+  if (RegExp(r'^(?:commandant|komandieris)$', caseSensitive: false).hasMatch(t)) {
+    return defaultCommanderMarker;
+  }
+  return name;
+}
+
 /// Nom de commandant par défaut (« Commandant », « Cdt 2 ») re-traduit.
 /// (« commander » anglais exclu volontairement : trop proche des textes de cartes.)
 String displayCommanderName(String name) {
   final t = name.trim();
+  if (t.startsWith(defaultCommanderMarker)) {
+    final n = t.substring(defaultCommanderMarker.length);
+    return n.isEmpty ? tt('setup_default_commander') : tt('d_cdt_n', {'n': n});
+  }
   final m = RegExp(r'^(?:cdt|cdr|kmd)\s*(\d+)$', caseSensitive: false)
       .firstMatch(t);
   if (m != null) return tt('d_cdt_n', {'n': m.group(1)!});
@@ -425,7 +477,7 @@ class Commander {
   factory Commander.fromJson(Map<String, dynamic> json) {
     return Commander(
       id: json['id'] as String? ?? newId('cmd'),
-      name: json['name'] as String? ?? tt('setup_default_commander'),
+      name: normalizeCommanderName(json['name'] as String? ?? tt('setup_default_commander')),
       casts: asInt(json['casts']),
       artUrl: json['artUrl'] as String?,
     );
@@ -720,6 +772,9 @@ class Player {
     'timeSpentMs': timeSpentMs,
   };
 
+  /// Nom affiché, toujours résolu dans la langue courante.
+  String get displayName => displayPlayerName(name);
+
   factory Player.fromJson(Map<String, dynamic> json) {
     final mana = {for (final key in manaKeys) key: 0};
     mana.addAll(intMap(json['mana']));
@@ -731,7 +786,7 @@ class Player {
         : clampHandicapLife(bracket.suggestedLifeDelta + legacyFine);
     return Player(
       id: json['id'] as String? ?? newId('p'),
-      name: json['name'] as String? ?? tt('night_player'),
+      name: normalizePlayerName(json['name'] as String? ?? tt('night_player')),
       color: asInt(json['color']),
       inks: manaInkList(json['inks'] is List ? json['inks'] as List : const []),
       cast: CastTone.values.firstWhere(
@@ -949,7 +1004,7 @@ class Game {
           );
         }
       } else if (damage || tax) {
-        commanders.add(Commander(id: newId('cmd'), name: tt('setup_default_commander')));
+        commanders.add(Commander(id: newId('cmd'), name: defaultCommanderMarker));
       }
       final rawName = names != null && i < names.length ? names[i].trim() : '';
       final bracket =
@@ -970,7 +1025,7 @@ class Game {
       players.add(
         Player(
           id: newId('p'),
-          name: rawName.isEmpty ? tt('d_player_n', {'n': '${i + 1}'}) : rawName,
+          name: rawName.isEmpty ? '$defaultPlayerMarker${i + 1}' : normalizePlayerName(rawName),
           color: colors != null && i < colors.length ? colors[i] : i,
           life: start,
           commanders: commanders,
@@ -1339,8 +1394,9 @@ class Game {
 
 bool isGenericCommanderName(String name) {
   final trimmed = name.trim();
+  if (trimmed.startsWith(defaultCommanderMarker)) return true;
   return RegExp(
-    r'^(Commandant|Cdt|Cmd)( \d+)?$',
+    r'^(Commandant|Commander|Komandieris|Cdt|Cdr|Kmd|Cmd)( \d+)?$',
     caseSensitive: false,
   ).hasMatch(trimmed);
 }
@@ -2067,7 +2123,7 @@ class PlaygroupPlayer {
         ? clampHandicapLife(asInt(stored))
         : clampHandicapLife(bracket.suggestedLifeDelta + legacyFine);
     return PlaygroupPlayer(
-      name: json['name'] as String? ?? '',
+      name: normalizePlayerName(json['name'] as String? ?? ''),
       color: asInt(json['color']),
       commanders: commanders,
       commanderArts: [
@@ -2123,7 +2179,7 @@ class Playgroup {
       players: [
         for (final player in game.players)
           PlaygroupPlayer(
-            name: player.name,
+            name: normalizePlayerName(player.name),
             color: player.color,
             commanders: [
               for (final commander in player.commanders) commander.name,

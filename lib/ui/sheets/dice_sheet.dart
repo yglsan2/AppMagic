@@ -50,7 +50,7 @@ class _DiceSheetState extends State<DiceSheet> {
   void _coin() {
     final face = _random.nextBool();
     setState(() {
-      _result = face ? 'Pile' : tt('s_face_8af586');
+      _result = face ? tt('s_pile_face') : tt('s_face_8af586');
       _detail = tt('s_piece_153d91');
     });
   }
@@ -75,7 +75,7 @@ class _DiceSheetState extends State<DiceSheet> {
     final index = open[_random.nextInt(open.length)];
     widget.controller.setActive(index);
     setState(() {
-      _result = players[index].name;
+      _result = displayPlayerName(players[index].name);
       _detail = tt('s_commence_5f36a4');
     });
   }

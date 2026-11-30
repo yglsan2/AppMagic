@@ -1339,4 +1339,7 @@ const Map<String, String> catalogLv = {
   'd_cdt_name': 'Kmd {name}',
   'd_owner_renomme_cmd': '{owner} pārdēvē {cmd}',
   'd_owner_retire_cmd': '{owner} noņem {cmd}',
+  'd_ajout_de': 'Pievienots {name}',
+  'd_rename_deviens': '{old} kļūst par {new}',
+  's_pile_face': 'Astes',
 };

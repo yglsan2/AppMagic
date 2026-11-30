@@ -1119,7 +1119,8 @@ void main() {
     final ana = three.game.players.firstWhere((player) => player.name == 'Ana');
     expect(ana.commanders, hasLength(2));
     expect(ana.commanders[0].name, 'Atraxa');
-    expect(ana.commanders[1].name, 'Cdt 2');
+    expect(ana.commanders[1].name, '@cmd:2');
+    expect(displayCommanderName(ana.commanders[1].name), 'Cdt 2');
     final boPanel = find
         .ancestor(of: find.text('Bo'), matching: find.byType(PlayerPanel))
         .first;

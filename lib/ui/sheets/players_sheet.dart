@@ -84,7 +84,7 @@ class PlayersSheet extends StatelessWidget {
                   final name = await askName(
                     context,
                     title: tt('s_nom_du_joueur_169a0c'),
-                    initial: player.name,
+                    initial: playerTag(player.name),
                   );
                   if (name == null) return;
                   controller.renamePlayer(player.id, name);

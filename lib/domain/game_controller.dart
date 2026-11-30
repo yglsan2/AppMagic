@@ -1036,16 +1036,16 @@ class GameController extends ChangeNotifier {
     if (game.sharedLife && game.players.length.isOdd) return;
     final index = game.players.length;
     final label = (name ?? '').trim().isEmpty
-        ? tt('d_player_n', {'n': '${index + 1}'})
+        ? '$defaultPlayerMarker${index + 1}'
         : name!.trim();
-    _commit('Ajout de $label', () {
+    _commit(tt('d_ajout_de', {'name': displayPlayerName(label)}), () {
       final commanders = <Commander>[];
       if (game.tracksCommanders) {
-        commanders.add(Commander(id: newId('cmd'), name: tt('setup_default_commander')));
+        commanders.add(Commander(id: newId('cmd'), name: defaultCommanderMarker));
       }
       final newbie = Player(
         id: newId('p'),
-        name: label,
+        name: normalizePlayerName(label),
         color: index % 8,
         life: game.startingLife,
         commanders: commanders,
@@ -1165,11 +1165,11 @@ class GameController extends ChangeNotifier {
         final index = game.players.length;
         final commanders = <Commander>[];
         if (game.tracksCommanders) {
-          commanders.add(Commander(id: newId('cmd'), name: tt('setup_default_commander')));
+          commanders.add(Commander(id: newId('cmd'), name: defaultCommanderMarker));
         }
         final newbie = Player(
           id: newId('p'),
-          name: tt('d_player_n', {'n': '${index + 1}'}),
+          name: '$defaultPlayerMarker${index + 1}',
           color: index % 8,
           life: game.startingLife,
           commanders: commanders,
@@ -1236,7 +1236,7 @@ class GameController extends ChangeNotifier {
     for (var i = 0; i < count; i++) {
       final raw = names[i].trim();
       resolved.add(
-        raw.isEmpty ? (count == 1 ? tt('setup_default_commander') : tt('d_cdt_n', {'n': '${i + 1}'})) : raw,
+        raw.isEmpty ? (count == 1 ? tt('setup_default_commander') : '$defaultCommanderMarker${i + 1}') : raw,
       );
     }
     final unchanged = player.commanders.length == count &&
@@ -1250,7 +1250,7 @@ class GameController extends ChangeNotifier {
     _commit(label, () {
       while (player.commanders.length < count) {
         player.commanders.add(
-          Commander(id: newId('cmd'), name: tt('setup_default_commander')),
+          Commander(id: newId('cmd'), name: defaultCommanderMarker),
         );
       }
       while (player.commanders.length > count) {
@@ -1368,7 +1368,7 @@ class GameController extends ChangeNotifier {
     final player = playerById(playerId);
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed == player.name) return;
-    _commitSeat(playerId, '${displayPlayerName(player.name)} devient $trimmed', () => player.name = trimmed);
+    _commitSeat(playerId, tt('d_rename_deviens', {'old': displayPlayerName(player.name), 'new': trimmed}), () => player.name = normalizePlayerName(trimmed));
   }
 
   void setColor(String playerId, int color) {

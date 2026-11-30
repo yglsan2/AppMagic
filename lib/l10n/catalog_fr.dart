@@ -1339,4 +1339,7 @@ const Map<String, String> catalogFr = {
   'd_cdt_name': 'Cdt {name}',
   'd_owner_renomme_cmd': '{owner} renomme {cmd}',
   'd_owner_retire_cmd': '{owner} retire {cmd}',
+  'd_ajout_de': 'Ajout de {name}',
+  'd_rename_deviens': '{old} devient {new}',
+  's_pile_face': 'Pile',
 };

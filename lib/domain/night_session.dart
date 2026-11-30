@@ -28,9 +28,11 @@ class NightPlayer {
   factory NightPlayer.fromJson(Map<String, dynamic> json) {
     return NightPlayer(
       id: json['id'] as String? ?? newId('np'),
-      name: (json['name'] as String? ?? tt('night_player')).trim().isEmpty
-          ? tt('night_player')
-          : (json['name'] as String).trim(),
+      name: normalizePlayerName(
+        (json['name'] as String? ?? '').trim().isEmpty
+            ? tt('night_player')
+            : (json['name'] as String).trim(),
+      ),
       color: asInt(json['color']),
     );
   }
@@ -204,7 +206,7 @@ class NightSession {
     if (roster.any((p) => p.name.toLowerCase() == trimmed.toLowerCase())) {
       return;
     }
-    roster.add(NightPlayer(id: newId('np'), name: trimmed, color: color));
+    roster.add(NightPlayer(id: newId('np'), name: normalizePlayerName(trimmed), color: color));
   }
 
   void removePlayer(String playerId) {

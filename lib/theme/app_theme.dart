@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mtg_table/domain/models.dart';
 
 const playerPalette = <Color>[
   Color(0xFFE4B15C),
@@ -73,11 +74,8 @@ String playerInitial(String name) {
 
 /// « Joueur 3 » → « 3 », sinon la première lettre. Évite que tout le monde soit « J ».
 String playerTag(String name) {
-  final match = RegExp(
-    r'^(?:joueur|player|spēlētājs)\s*(\d+)$',
-    caseSensitive: false,
-  ).firstMatch(name.trim());
-  if (match != null) return match.group(1)!;
+  final n = defaultPlayerNumber(name);
+  if (n != null) return n;
   return playerInitial(name);
 }
 
