@@ -53,11 +53,11 @@ final officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Feeding Grounds',
-    chaos: 'Chaos : chaque joueur gagne 1d20 points de vie.',
+    chaos: tt('s_chaos_chaque_joueur_gagne_1d20_points_de_4afb08'),
   ),
   PlaneCard(
     name: 'Fields of Summer',
-    chaos: 'Chaos : chaque joueur gagne 10 points de vie.',
+    chaos: tt('s_chaos_chaque_joueur_gagne_10_points_de_v_101122'),
   ),
   PlaneCard(
     name: 'Glimmervoid Basin',
@@ -69,7 +69,7 @@ final officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Horizon Boughs',
-    chaos: 'Chaos : chaque joueur peut mettre un terrain de sa main sur le champ.',
+    chaos: tt('s_chaos_chaque_joueur_peut_mettre_un_terra_d0954b'),
   ),
   PlaneCard(
     name: 'Immersturm',
@@ -77,7 +77,7 @@ final officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Iquatana',
-    chaos: 'Chaos : chaque joueur pioche une carte.',
+    chaos: tt('s_chaos_chaque_joueur_pioche_une_carte_d340fc'),
   ),
   PlaneCard(
     name: 'Isle of Vesuva',
@@ -145,7 +145,7 @@ final officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Sanctum of Serra',
-    chaos: 'Chaos : chaque joueur gagne 7 points de vie.',
+    chaos: tt('s_chaos_chaque_joueur_gagne_7_points_de_vi_b81839'),
   ),
   PlaneCard(
     name: 'Sea of Sand',
@@ -173,7 +173,7 @@ final officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'The Dark Barony',
-    chaos: 'Chaos : chaque joueur perd 1 point de vie pour chaque carte en main.',
+    chaos: tt('s_chaos_chaque_joueur_perd_1_point_de_vie__001561'),
   ),
   PlaneCard(
     name: 'The Eon Fog',
@@ -185,7 +185,7 @@ final officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'The Great Forest',
-    chaos: 'Chaos : chaque joueur cherche deux cartes terrain.',
+    chaos: tt('s_chaos_chaque_joueur_cherche_deux_cartes__4561c1'),
   ),
   PlaneCard(
     name: 'The Hippodrome',
@@ -221,7 +221,7 @@ final officialPlanes = <PlaneCard>[
   ),
   PlaneCard(
     name: 'Esper',
-    chaos: 'Chaos : l’artifice gagne du terrain.',
+    chaos: tt('s_chaos_l_artifice_gagne_du_terrain_37abe0'),
   ),
   PlaneCard(
     name: 'Ravnica',
@@ -291,7 +291,7 @@ final officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'I Delight in Your Convulsions',
-    effect: 'Chaque adversaire perd 3 PV ; vous gagnez autant.',
+    effect: tt('s_chaque_adversaire_perd_3_pv_vous_gagnez__48ca23'),
   ),
   SchemeCard(
     name: 'Know Naught but Fire',
@@ -319,7 +319,7 @@ final officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Realms Befitting My Majesty',
-    effect: 'Cherchez deux terrains basiques et mettez-les sur le champ.',
+    effect: tt('s_cherchez_deux_terrains_basiques_et_mette_3c3bb8'),
   ),
   SchemeCard(
     name: 'Root Out the Evil Doers',
@@ -339,7 +339,7 @@ final officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Your Puny Minds Cannot Fathom',
-    effect: 'Piochez quatre cartes.',
+    effect: tt('s_piochez_quatre_cartes_af2342'),
   ),
   SchemeCard(
     name: 'Your Will Is Not Your Own',
@@ -351,7 +351,7 @@ final officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Approach My Molten Realm',
-    effect: 'Les terres deviennent des montagnes pour un tour.',
+    effect: tt('s_les_terres_deviennent_des_montagnes_pour_4c9fde'),
   ),
   SchemeCard(
     name: 'Behold My Power',
@@ -359,11 +359,11 @@ final officialSchemes = <SchemeCard>[
   ),
   SchemeCard(
     name: 'Choose Your Demise',
-    effect: 'Chaque adversaire choisit comment il souffre.',
+    effect: tt('s_chaque_adversaire_choisit_comment_il_sou_4d140d'),
   ),
   SchemeCard(
     name: 'My Wish Is Your Command',
-    effect: 'Un adversaire joue un sort pour vous.',
+    effect: tt('s_un_adversaire_joue_un_sort_pour_vous_4ebc09'),
   ),
   SchemeCard(
     name: 'Nothing Can Stop Me Now',
@@ -398,7 +398,7 @@ final officialBounties = <BountyCard>[
   ),
   BountyCard(
     name: 'Outlaw Country',
-    reward: 'Chaque joueur commence avec une prime personnelle.',
+    reward: tt('s_chaque_joueur_commence_avec_une_prime_pe_a4f5d7'),
   ),
   BountyCard(
     name: 'Showdown',
@@ -471,9 +471,9 @@ PlanarFace planarFaceOf(int roll) {
 }
 
 String planarFaceLabel(PlanarFace face) => switch (face) {
-  PlanarFace.blank => 'Vide',
-  PlanarFace.chaos => 'Chaos',
-  PlanarFace.planeswalk => 'Planeswalk',
+  PlanarFace.blank => tt('face_blank'),
+  PlanarFace.chaos => tt('btn_chaos'),
+  PlanarFace.planeswalk => tt('face_planeswalk'),
 };
 
 bool isPhenomenon(String name) {

@@ -70,7 +70,7 @@ extension DeckBracketX on DeckBracket {
 
   String chipLabel(int lifeDelta) {
     if (this == DeckBracket.custom) {
-      return 'Perso ${formatLifeDelta(lifeDelta)}';
+      return tt('d_perso_d8ce49', {'v0': formatLifeDelta(lifeDelta)});
     }
     return '$label ${formatLifeDelta(suggestedLifeDelta)}';
   }

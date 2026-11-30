@@ -194,11 +194,11 @@ class PlayerSheet extends StatelessWidget {
                             ),
                             child: Text(
                               switch (key) {
-                                'W' => 'Blanc',
-                                'U' => 'Bleu',
-                                'B' => 'Noir',
-                                'R' => 'Rouge',
-                                _ => 'Vert',
+                                'W' => tt('color_W'),
+                                'U' => tt('color_U'),
+                                'B' => tt('color_B'),
+                                'R' => tt('color_R'),
+                                _ => tt('color_G'),
                               },
                               style: TextStyle(
                                 fontWeight: FontWeight.w800,

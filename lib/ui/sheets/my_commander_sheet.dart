@@ -80,7 +80,7 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
             children: [
               Expanded(child: _countButton(1, tt('s_un_80a9a9'))),
               SizedBox(width: 8),
-              Expanded(child: _countButton(2, 'Deux')),
+              Expanded(child: _countButton(2, tt('s_deux_65936c'))),
             ],
           ),
           SizedBox(height: 12),
@@ -89,7 +89,7 @@ class _MyCommanderDialogState extends State<_MyCommanderDialog> {
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(
               labelText: _count == 1 ? tt('setup_name_label') : tt('s_cdt_1_0b64f2'),
-              hintText: _count == 1 ? 'Vide : Cdt ${player.name}' : tt('s_vide_cdt_1_df69bb'),
+              hintText: _count == 1 ? tt('d_vide_cdt_343113', {'v0': player.name}) : tt('s_vide_cdt_1_df69bb'),
               isDense: true,
             ),
           ),

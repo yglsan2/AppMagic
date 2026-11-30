@@ -118,7 +118,7 @@ class _FirstPlayerDrawState extends State<FirstPlayerDraw>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Qui commence ?',
+                  tt('restart_who_starts'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: MediaQuery.sizeOf(context).width < 380 ? 26 : 32,

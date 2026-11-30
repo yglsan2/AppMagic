@@ -156,17 +156,17 @@ const chiselGroove = Color(0xFF050608);
 
 String castToneLabel(CastTone tone) => switch (tone) {
   CastTone.aucune => tt('s_sans_animation_23bfb4'),
-  CastTone.standard => 'Standard',
-  CastTone.faille => 'Faille',
-  CastTone.sceau => 'Sceau',
-  CastTone.pilier => 'Pilier',
-  CastTone.nova => 'Nova',
-  CastTone.blanc => 'Blanc',
-  CastTone.bleu => 'Bleu',
-  CastTone.noir => 'Noir',
-  CastTone.rouge => 'Rouge',
-  CastTone.vert => 'Vert',
-  CastTone.teinte => 'Mes couleurs',
+  CastTone.standard => tt('anim_standard'),
+  CastTone.faille => tt('anim_faille'),
+  CastTone.sceau => tt('anim_sceau'),
+  CastTone.pilier => tt('anim_pilier'),
+  CastTone.nova => tt('anim_nova'),
+  CastTone.blanc => tt('color_W'),
+  CastTone.bleu => tt('color_U'),
+  CastTone.noir => tt('color_B'),
+  CastTone.rouge => tt('color_R'),
+  CastTone.vert => tt('color_G'),
+  CastTone.teinte => tt('anim_mes_couleurs'),
 };
 
 String castToneHint(CastTone tone) => switch (tone) {
@@ -219,19 +219,19 @@ CastTone? sharedCast(Iterable<Player> players) {
 }
 
 String finaleStyleLabel(FinaleStyle style) => switch (style) {
-  FinaleStyle.mythic => 'Sacre',
+  FinaleStyle.mythic => tt('finale_sacre'),
   FinaleStyle.lotus => tt('s_epitaphe_5fb8fc'),
-  FinaleStyle.carbon => 'Ciselure',
+  FinaleStyle.carbon => tt('finale_ciselure'),
   FinaleStyle.arena => tt('s_arene_4dcfee'),
-  FinaleStyle.seal => 'Sceau',
-  FinaleStyle.lean => 'Sobre',
+  FinaleStyle.seal => tt('anim_sceau'),
+  FinaleStyle.lean => tt('finale_sobre'),
   FinaleStyle.still => tt('s_aucune_99ffba'),
-  FinaleStyle.blanc => 'Blanc',
-  FinaleStyle.noir => 'Noir',
-  FinaleStyle.bleu => 'Bleu',
-  FinaleStyle.vert => 'Vert',
-  FinaleStyle.rouge => 'Rouge',
-  FinaleStyle.teinte => 'Teintes',
+  FinaleStyle.blanc => tt('color_W'),
+  FinaleStyle.noir => tt('color_B'),
+  FinaleStyle.bleu => tt('color_U'),
+  FinaleStyle.vert => tt('color_G'),
+  FinaleStyle.rouge => tt('color_R'),
+  FinaleStyle.teinte => tt('finale_teintes'),
 };
 
 String finaleStyleHint(FinaleStyle style) => switch (style) {
@@ -1214,11 +1214,11 @@ class CitedLineView extends StatelessWidget {
 }
 
 String _inkLabel(String key) => switch (key) {
-  'W' => 'Blanc',
-  'U' => 'Bleu',
-  'B' => 'Noir',
-  'R' => 'Rouge',
-  'G' => 'Vert',
+  'W' => tt('color_W'),
+  'U' => tt('color_U'),
+  'B' => tt('color_B'),
+  'R' => tt('color_R'),
+  'G' => tt('color_G'),
   _ => '',
 };
 

@@ -40,7 +40,7 @@ class DungeonDef {
 
 final lostMine = DungeonDef(
   id: 'mine',
-  name: 'Mine perdue',
+  name: tt('s_mine_perdue_1ccdd8'),
   rooms: [
     DungeonRoom(
       id: 'entrance',
@@ -50,7 +50,7 @@ final lostMine = DungeonDef(
     ),
     DungeonRoom(
       id: 'goblins',
-      name: 'Repaire gobelin',
+      name: tt('s_repaire_gobelin_14edce'),
       hint: tt('s_une_salle_de_gobelins_choisis_la_suite_a949e7'),
       exits: ['storeroom', 'pool'],
     ),
@@ -68,19 +68,19 @@ final lostMine = DungeonDef(
     ),
     DungeonRoom(
       id: 'pool',
-      name: 'Bassin sombre',
-      hint: 'Un bassin. Le temple est au bout.',
+      name: tt('s_bassin_sombre_83023c'),
+      hint: tt('s_un_bassin_le_temple_est_au_bout_10ad04'),
       exits: ['temple'],
     ),
     DungeonRoom(
       id: 'fungi',
-      name: 'Caverne aux champignons',
-      hint: 'Des champignons. Le temple est au bout.',
+      name: tt('s_caverne_aux_champignons_467c28'),
+      hint: tt('s_des_champignons_le_temple_est_au_bout_7522b0'),
       exits: ['temple'],
     ),
     DungeonRoom(
       id: 'temple',
-      name: 'Temple de Dumathoin',
+      name: tt('s_temple_de_dumathoin_ab478d'),
       hint: tt('s_derni_re_salle_le_donjon_est_achev_d4b4c6'),
     ),
   ],
@@ -88,24 +88,24 @@ final lostMine = DungeonDef(
 
 final undercity = DungeonDef(
   id: 'undercity',
-  name: 'Ville souterraine',
+  name: tt('s_ville_souterraine_58b007'),
   rooms: [
     DungeonRoom(
       id: 'secret',
       name: tt('s_entr_e_secr_te_2b85f5'),
-      hint: 'Trois portes. Une seule se prend.',
+      hint: tt('s_trois_portes_une_seule_se_prend_094f29'),
       exits: ['forge', 'well', 'arena'],
     ),
     DungeonRoom(
       id: 'forge',
-      name: 'Forge',
-      hint: 'La forge. Deux suites.',
+      name: tt('s_forge_60f97a'),
+      hint: tt('s_la_forge_deux_suites_d3b494'),
       exits: ['trap', 'vault'],
     ),
     DungeonRoom(
       id: 'well',
-      name: 'Puits perdu',
-      hint: 'Le puits. Deux suites.',
+      name: tt('s_puits_perdu_8ec1ff'),
+      hint: tt('s_le_puits_deux_suites_8eb310'),
       exits: ['vault', 'catacombs'],
     ),
     DungeonRoom(
@@ -122,13 +122,13 @@ final undercity = DungeonDef(
     ),
     DungeonRoom(
       id: 'vault',
-      name: 'Chambre forte',
+      name: tt('s_chambre_forte_117fc0'),
       hint: tt('s_une_chambre_le_tr_ne_est_ensuite_8d24a5'),
       exits: ['throne'],
     ),
     DungeonRoom(
       id: 'catacombs',
-      name: 'Catacombes',
+      name: tt('s_catacombes_e341f7'),
       hint: tt('s_les_catacombes_le_tr_ne_est_ensuite_1b6b2d'),
       exits: ['throne'],
     ),

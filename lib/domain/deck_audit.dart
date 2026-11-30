@@ -526,7 +526,7 @@ _Reading _counsel({
           .where((card) => !shownNames.contains(card.name))
           .length;
       final list = shownNames.join(', ');
-      final tail = hidden > 0 ? '$list, et $hidden autres noms' : list;
+      final tail = hidden > 0 ? tt('d_et_autres_noms_ae5976', {'v0': list, 'v1': hidden}) : list;
       weaknesses.add(
         tt('d_cartes_inconnues_leurs_r_les_ne_sont_pas_265fc8', {'v0': unknown, 'v1': tail}),
       );

@@ -717,7 +717,7 @@ class TableLinkController extends ChangeNotifier {
     await _closeLink();
     if (epoch != _epoch) return false;
     searching = true;
-    status = 'Recherche…';
+    status = tt('s_recherche_eac971');
     notifyListeners();
     final parsed = _parseAddress(input);
     String? host;
@@ -936,7 +936,7 @@ class TableLinkController extends ChangeNotifier {
       return false;
     }
     _attachRelay(relay, host: true, room: room, session: session);
-    status = 'Salon ouvert';
+    status = tt('s_salon_ouvert_b6ee50');
     notifyListeners();
     return true;
   }
@@ -953,7 +953,7 @@ class TableLinkController extends ChangeNotifier {
     if (epoch != _epoch) return false;
     final relay = RelayRoom(deviceId: deviceId, code: room);
     searching = true;
-    status = 'Connexion au salon…';
+    status = tt('s_connexion_au_salon_08343f');
     notifyListeners();
     try {
       await relay.open();
@@ -990,7 +990,7 @@ class TableLinkController extends ChangeNotifier {
     if (_rejected || epoch != _epoch) {
       if (_rejected) {
         await _closeLink();
-        status = 'Ce salon est plein.';
+        status = tt('s_ce_salon_est_plein_e20cc8');
         notifyListeners();
       }
       return false;
@@ -1107,7 +1107,7 @@ class TableLinkController extends ChangeNotifier {
       final hello = _hello;
       if (hello == null || hello.isCompleted) return;
       _rejected = true;
-      status = 'Ce salon est plein.';
+      status = tt('s_ce_salon_est_plein_e20cc8');
       hello.complete();
       notifyListeners();
       return;

@@ -234,7 +234,7 @@ class _CardSearchScreenState extends State<CardSearchScreen> {
                       tt('s_chacun_commence_a_40_points_de_vie_un_joueur_593bb1'),
                 ),
                 _Memo(
-                  title: 'Plusieurs commandants',
+                  title: tt('s_plusieurs_commandants_eb0944'),
                   body:
                       tt('s_partenaire_partenaire_de_amis_pour_la_vie_un_918a2b'),
                 ),

@@ -63,7 +63,7 @@ enum ScorePane { own, both, foes }
 
 String scorePaneLabel(ScorePane pane) => switch (pane) {
   ScorePane.own => 'Mes pertes',
-  ScorePane.both => 'Les deux',
+  ScorePane.both => tt('score_pane_both'),
   ScorePane.foes => 'Adversaires',
 };
 
@@ -276,10 +276,7 @@ final formatCatalog = <FormatInfo>[
     label: 'Briseur de serment (Oathbreaker)',
     detail: tt('format_oathbreaker_detail'),
     help:
-        'Chaque joueur a un planeswalker comme commandant, et un sort '
-        'signature. 20 points de vie. La taxe s’ajoute quand on le lance '
-        'depuis la zone de commandement. Partie plus courte que le '
-        'Commander.',
+        tt('s_chaque_joueur_a_un_planeswalker_comme_co_eb0250'),
     startingLife: 20,
     commanderDamage: true,
     commanderTax: true,
@@ -374,7 +371,7 @@ class Commander {
   factory Commander.fromJson(Map<String, dynamic> json) {
     return Commander(
       id: json['id'] as String? ?? newId('cmd'),
-      name: json['name'] as String? ?? 'Commandant',
+      name: json['name'] as String? ?? tt('setup_default_commander'),
       casts: asInt(json['casts']),
       artUrl: json['artUrl'] as String?,
     );
@@ -898,7 +895,7 @@ class Game {
           );
         }
       } else if (damage || tax) {
-        commanders.add(Commander(id: newId('cmd'), name: 'Commandant'));
+        commanders.add(Commander(id: newId('cmd'), name: tt('setup_default_commander')));
       }
       final rawName = names != null && i < names.length ? names[i].trim() : '';
       final bracket =
@@ -1105,7 +1102,7 @@ class Game {
   }
 
   String get currentPlane {
-    if (planes.isEmpty) return 'Plan';
+    if (planes.isEmpty) return tt('s_plan_0b6cbd');
     final index = planeIndex.clamp(0, planes.length - 1);
     return planes[index];
   }

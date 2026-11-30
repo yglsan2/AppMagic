@@ -744,7 +744,7 @@ class GameController extends ChangeNotifier {
     final sign = delta > 0 ? '+$delta' : '$delta';
     final everyone = ids.length == game.players.length;
     final label = everyone
-        ? 'Tous $sign'
+        ? tt('d_tous_30814e', {'v0': sign})
         : tt('d2_plans_length_joueurs_sign_8a8df2', {'v0': plans.length, 'sign': sign});
     final monarchBefore = game.monarchId;
     final initiativeBefore = game.initiativeId;
@@ -1374,13 +1374,13 @@ class GameController extends ChangeNotifier {
   void setColor(String playerId, int color) {
     final player = playerById(playerId);
     if (player.color == color) return;
-    _commitSeat(playerId, 'Couleur de ${player.name}', () => player.color = color);
+    _commitSeat(playerId, tt('d_couleur_de_10caf0', {'v0': player.name}), () => player.color = color);
   }
 
   void setCast(String playerId, CastTone cast) {
     final player = playerById(playerId);
     if (player.cast == cast) return;
-    _commitSeat(playerId, 'Animations de ${player.name}', () => player.cast = cast);
+    _commitSeat(playerId, tt('d_animations_de_421160', {'v0': player.name}), () => player.cast = cast);
   }
 
   void setCastAll(CastTone cast) {
@@ -1569,8 +1569,8 @@ class GameController extends ChangeNotifier {
   void setDay(DayState state) {
     if (game.dayState == state) return;
     final label = switch (state) {
-      DayState.day => 'Jour',
-      DayState.night => 'Nuit',
+      DayState.day => tt('s_jour_45760b'),
+      DayState.night => tt('s_nuit_7750f9'),
       DayState.unset => tt('s_jour_nuit_efface_b3d429'),
     };
     _commit(label, () => game.dayState = state);
@@ -1745,7 +1745,7 @@ class GameController extends ChangeNotifier {
     _commit(tt('d2_de_planaire_cost_dbe9c4', {'cost': cost}), () => game.planarRolls += 1);
     final detail = switch (face) {
       PlanarFace.blank => tt('s_face_vide_c139ab'),
-      PlanarFace.chaos => 'Chaos\n${game.currentPlaneChaos}',
+      PlanarFace.chaos => tt('d_chaos_n_012b92', {'v0': game.currentPlaneChaos}),
       PlanarFace.planeswalk => tt('s_planeswalk_touchez_marcher_pour_changer__45bcb7'),
     };
     flash(tt('d_d_planaire_co_t_01f3d5', {'v0': cost, 'v1': detail}));
@@ -1780,7 +1780,7 @@ class GameController extends ChangeNotifier {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return;
     final index = game.planeIndex.clamp(0, game.planes.length - 1);
-    _commit('Plan : $trimmed', () => game.planes[index] = trimmed);
+    _commit(tt('d_plan_e1064a', {'v0': trimmed}), () => game.planes[index] = trimmed);
   }
 
   void nextScheme() {
@@ -1833,7 +1833,7 @@ class GameController extends ChangeNotifier {
   void setPanelArt(String playerId, String? artUrl) {
     final player = playerById(playerId);
     if (player.panelArtUrl == artUrl) return;
-    _commitSeat(playerId, '${player.name} · fond', () => player.panelArtUrl = artUrl);
+    _commitSeat(playerId, tt('d_fond_48a56c', {'v0': player.name}), () => player.panelArtUrl = artUrl);
   }
 
   void setSignatureName(String playerId, String name) {
@@ -1928,7 +1928,7 @@ class GameController extends ChangeNotifier {
 
   /// Nouvelle manche : scores à zéro, numéro de manche +1, siège actif inchangé.
   void rematch() {
-    _commit('Revanche', () {
+    _commit(tt('banner_rematch'), () {
       _wipeBoard(resetRoundNumber: false, resetActiveSeat: false);
     });
     final now = DateTime.now();
@@ -1940,7 +1940,7 @@ class GameController extends ChangeNotifier {
   void revenge() {
     final starter = lastFallenId;
     final index = starter == null ? -1 : game.indexOf(starter);
-    _commit('Revanche', () {
+    _commit(tt('banner_rematch'), () {
       _wipeBoard(resetRoundNumber: false, resetActiveSeat: false);
       if (index >= 0) game.activeIndex = index;
     });

@@ -30,7 +30,7 @@ String buildGameRecap({
     final defeated = game.isDefeated(player);
     final status = defeated ? tt('s_elimine_cc0878'): '${player.life} PV';
     final cmdBit = cmds.isEmpty ? '' : ' ($cmds)';
-    final poisonBit = player.poison > 0 ? ' · poison ${player.poison}' : '';
+    final poisonBit = player.poison > 0 ? tt('d_poison_c3330f', {'v0': player.poison}) : '';
     final lethal = defeated ? game.lethalBanner(player) : null;
     final reasonBit = lethal == null ? '' : ' · $lethal';
     final timeBit = player.timeSpentMs <= 0
@@ -70,7 +70,7 @@ String buildArchivedRecap(ArchivedGame game) {
   if (game.winner != null) {
     buf.writeln(tt('d2_vainqueur_game_winner_8b286f', {'v0': game.winner}));
   }
-  buf.writeln('Joueurs · ${game.players.join(', ')}');
+  buf.writeln(tt('d_recap_players', {'v0': game.players.join(', ')}));
   if (game.commanders.isNotEmpty) {
     buf.writeln('Commandants · ${game.commanders.join(' · ')}');
   }
@@ -89,7 +89,7 @@ String buildControllerRecap(GameController controller) {
 String buildJournalExport(GameController controller) {
   final game = controller.game;
   final buf = StringBuffer();
-  buf.writeln('Journal LifeStack');
+  buf.writeln(tt('s_journal_lifestack_dbe541'));
   buf.writeln(formatInfo(game.format).label);
   buf.writeln(
     tt('d2_manche_game_roundnumber_tour_game_turnco_7bcf70', {'v0': game.roundNumber, 'v1': game.turnCount, 'v2': _formatDuration(controller.matchElapsed)}),

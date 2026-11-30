@@ -280,11 +280,11 @@ int countRole(List<CurveCard> cards, bool Function(CurveCard card) test) {
 }
 
 String _colorName(String color) => switch (color) {
-  'W' => 'Le blanc',
-  'U' => 'Le bleu',
-  'B' => 'Le noir',
-  'R' => 'Le rouge',
-  'G' => 'Le vert',
+  'W' => tt('color_the_W'),
+  'U' => tt('color_the_U'),
+  'B' => tt('color_the_B'),
+  'R' => tt('color_the_R'),
+  'G' => tt('color_the_G'),
   _ => color,
 };
 

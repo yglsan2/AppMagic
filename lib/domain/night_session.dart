@@ -459,7 +459,7 @@ class NightSession {
       buf.writeln(tt('s_parties_ab77dd'));
       for (final game in games.take(20)) {
         final pod = game.podId == null ? null : podById(game.podId!);
-        final table = pod?.label ?? 'Table';
+        final table = pod?.label ?? tt('settings_view_table');
         final win = game.winner ?? '—';
         final dur = _fmt(Duration(seconds: game.durationSec));
         buf.writeln('· $table · ${game.format} · $win · $dur');
@@ -478,7 +478,7 @@ class NightSession {
     final buf = StringBuffer();
     buf.writeln(tt('d2_soiree_title_520b7b', {'title': title}));
     buf.writeln(tt('d2_code_code_652ca0', {'code': code}));
-    buf.writeln('Parties;${games.length}');
+    buf.writeln(tt('d_parties_9be143', {'v0': games.length}));
     buf.writeln('');
     buf.writeln(tt('s_rang_joueur_points_victoires_solo_equipe_par_e51725'));
     final board = standings();

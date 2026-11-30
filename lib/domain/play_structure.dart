@@ -184,7 +184,7 @@ String _playerName(Game game, String id) {
   for (final player in game.players) {
     if (player.id == id) return player.name;
   }
-  return 'Joueur';
+  return tt('night_player');
 }
 
 class _Tally {

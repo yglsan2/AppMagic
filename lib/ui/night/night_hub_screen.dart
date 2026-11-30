@@ -389,7 +389,7 @@ class _NightHubScreenState extends State<NightHubScreen> {
             children: [
               Expanded(
                 child: Text(
-                  'Classement',
+                  tt('s_classement_8bf7f9'),
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                 ),
               ),
