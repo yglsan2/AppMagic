@@ -1091,7 +1091,7 @@ class _SeatOptions extends StatelessWidget {
           tip: tipBlessing,
           kind: OptionMarkKind.blessing,
           label: tt('label_citys_blessing'),
-          active: true,
+          active: player.blessing,
           onTap: () {
             controller.toggleBlessing(player.id);
             buzz(haptic);
