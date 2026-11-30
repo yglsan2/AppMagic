@@ -2153,6 +2153,7 @@ class _CmdChipState extends State<_CmdChip> {
     final lethal = widget.hit.remaining <= 0;
     final label = _label;
     final side = widget.width < 170 ? 44.0 : 48.0;
+    final edge = (lethal ? dangerCrit : color).withValues(alpha: 0.55);
     return SizedBox(
       width: widget.width,
       child: DecoratedBox(
@@ -2161,223 +2162,235 @@ class _CmdChipState extends State<_CmdChip> {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: lethal ? dangerCrit : color.withValues(alpha: 0.7),
+            width: 1.5,
           ),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(13),
-          child: Row(
-            children: [
-              // − gauche = enlever un point (vie comprise).
-              SizedBox(
-                width: side,
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        label: tt('s_enlever_un_point_de_commandant_4b7cc1'),
-                        child: RepeatTap(
+          borderRadius: BorderRadius.circular(12.5),
+          child: Padding(
+            padding: const EdgeInsets.all(3),
+            child: Row(
+              children: [
+                // − gauche = enlever un point (vie comprise).
+                SizedBox(
+                  width: side,
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: _sideBtn(
+                          key: ValueKey(
+                            'chip-minus-${widget.defenderId}-${widget.hit.commander.id}',
+                          ),
+                          text: '−',
+                          fontSize: 22,
+                          fill: const Color(0xFF6A2A38),
+                          textColor: const Color(0xFFFFE4E8),
+                          border: edge,
                           onTick: () => _hit(1),
-                          child: ColoredBox(
-                            key: ValueKey(
-                              'chip-minus-${widget.defenderId}-${widget.hit.commander.id}',
-                            ),
-                            color: const Color(0xFF6A2A38),
-                            child: const Center(
-                              child: Text(
-                                '−',
-                                style: TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color(0xFFFFE4E8),
-                                  height: 1,
-                                ),
-                              ),
-                            ),
-                          ),
+                          semantics: tt('s_enlever_un_point_de_commandant_4b7cc1'),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        label: tt('s_enlever_cinq_points_de_commandant_ce54f4'),
-                        child: RepeatTap(
+                      const SizedBox(height: 3),
+                      Expanded(
+                        child: _sideBtn(
+                          text: '−5',
+                          fontSize: 13,
+                          fill: const Color(0xFF421824),
+                          textColor: const Color(0xFFFFE4E8),
+                          border: edge,
                           onTick: () => _hit(5),
-                          child: const ColoredBox(
-                            color: Color(0xFF421824),
-                            child: Center(
-                              child: Text(
-                                '−5',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w800,
-                                  color: Color(0xFFFFE4E8),
-                                  height: 1,
-                                ),
-                              ),
-                            ),
-                          ),
+                          semantics: tt('s_enlever_cinq_points_de_commandant_ce54f4'),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              Expanded(
-                child: InkWell(
-                  key: ValueKey(
-                    'chip-open-${widget.defenderId}-${widget.hit.commander.id}',
-                  ),
-                  onTap: _openZoom,
-                  onLongPress: () => showLifeLogSheet(
-                    context,
-                    widget.controller,
-                    playerId: widget.defenderId,
-                    initialTab: LifeLogTab.commander,
-                    commanderId: widget.hit.commander.id,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: ListenableBuilder(
-                      listenable: widget.controller,
-                      builder: (context, _) {
-                        final taken =
-                            widget.controller
-                                .playerById(widget.defenderId)
-                                .damageTaken[widget.hit.commander.id] ??
-                            0;
-                        final remaining = (widget.threshold - taken).clamp(
-                          0,
-                          widget.threshold,
-                        );
-                        final ko = remaining <= 0;
-                        final liveColor = ko
-                            ? const Color(0xFFFFB4BC)
-                            : remaining <= 6
-                            ? const Color(0xFFFFC46B)
-                            : Colors.white;
-                        final dense = widget.dense;
-                        return FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Row(
+                const SizedBox(width: 3),
+                // Centre bien délimité : bords gauche/droite nets, haut/bas
+                // donnés par le conteneur externe.
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.045),
+                      border: Border(
+                        left: BorderSide(color: edge, width: 1.5),
+                        right: BorderSide(color: edge, width: 1.5),
+                      ),
+                    ),
+                    child: InkWell(
+                      key: ValueKey(
+                        'chip-open-${widget.defenderId}-${widget.hit.commander.id}',
+                      ),
+                      onTap: _openZoom,
+                      onLongPress: () => showLifeLogSheet(
+                        context,
+                        widget.controller,
+                        playerId: widget.defenderId,
+                        initialTab: LifeLogTab.commander,
+                        commanderId: widget.hit.commander.id,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: ListenableBuilder(
+                          listenable: widget.controller,
+                          builder: (context, _) {
+                            final taken =
+                                widget.controller
+                                    .playerById(widget.defenderId)
+                                    .damageTaken[widget.hit.commander.id] ??
+                                0;
+                            final remaining = (widget.threshold - taken).clamp(
+                              0,
+                              widget.threshold,
+                            );
+                            final ko = remaining <= 0;
+                            final liveColor = ko
+                                ? const Color(0xFFFFB4BC)
+                                : remaining <= 6
+                                ? const Color(0xFFFFC46B)
+                                : Colors.white;
+                            final dense = widget.dense;
+                            return FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  CircleAvatar(
-                                    radius: dense ? 7 : 8,
-                                    backgroundColor: color,
-                                    child: Text(
-                                      playerInitial(widget.hit.owner.name),
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontSize: dense ? 8 : 9,
-                                        fontWeight: FontWeight.w900,
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      CircleAvatar(
+                                        radius: dense ? 7 : 8,
+                                        backgroundColor: color,
+                                        child: Text(
+                                          playerInitial(widget.hit.owner.name),
+                                          style: TextStyle(
+                                            color: Colors.black,
+                                            fontSize: dense ? 8 : 9,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                        ),
                                       ),
-                                    ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        label,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: dense ? 9 : 10,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(width: 4),
                                   Text(
-                                    label,
+                                    '$remaining',
+                                    style: lifeStyle(dense ? 18 : 22, liveColor),
+                                  ),
+                                  Text(
+                                    ko ? 'KO' : '$taken / ${widget.threshold}',
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
                                       fontSize: dense ? 9 : 10,
                                       fontWeight: FontWeight.w800,
+                                      color: liveColor.withValues(alpha: 0.9),
                                     ),
                                   ),
                                 ],
                               ),
-                              Text(
-                                '$remaining',
-                                style: lifeStyle(dense ? 18 : 22, liveColor),
-                              ),
-                              Text(
-                                ko ? 'KO' : '$taken / ${widget.threshold}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: dense ? 9 : 10,
-                                  fontWeight: FontWeight.w800,
-                                  color: liveColor.withValues(alpha: 0.9),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
+                            );
+                          },
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              // + droite = rendre le point.
-              SizedBox(
-                width: side,
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        label: tt('s_rendre_un_point_de_commandant_cfcb6f'),
-                        child: RepeatTap(
+                const SizedBox(width: 3),
+                // + droite = rendre le point.
+                SizedBox(
+                  width: side,
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: _sideBtn(
+                          key: ValueKey(
+                            'chip-plus-${widget.defenderId}-${widget.hit.commander.id}',
+                          ),
+                          text: '+',
+                          fontSize: 22,
+                          fill: _gainStep,
+                          textColor: const Color(0xFFE8FFF2),
+                          border: edge,
                           onTick: () => _hit(-1),
-                          child: ColoredBox(
-                            key: ValueKey(
-                              'chip-plus-${widget.defenderId}-${widget.hit.commander.id}',
-                            ),
-                            color: _gainStep,
-                            child: const Center(
-                              child: Text(
-                                '+',
-                                style: TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color(0xFFE8FFF2),
-                                  height: 1,
-                                ),
-                              ),
-                            ),
-                          ),
+                          semantics: tt('s_rendre_un_point_de_commandant_cfcb6f'),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        label: tt('s_rendre_cinq_points_de_commandant_796feb'),
-                        child: RepeatTap(
+                      const SizedBox(height: 3),
+                      Expanded(
+                        child: _sideBtn(
+                          text: '+5',
+                          fontSize: 13,
+                          fill: _gainJump,
+                          textColor: const Color(0xFFE8FFF2),
+                          border: edge,
                           onTick: () => _hit(-5),
-                          child: const ColoredBox(
-                            color: _gainJump,
-                            child: Center(
-                              child: Text(
-                                '+5',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w800,
-                                  color: Color(0xFFE8FFF2),
-                                  height: 1,
-                                ),
-                              ),
-                            ),
-                          ),
+                          semantics: tt('s_rendre_cinq_points_de_commandant_796feb'),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+
+  /// Bouton latéral encadré (même langage visuel que les gros −/+ de vie) :
+  /// fond plein, bord fin, coins arrondis, centré.
+  Widget _sideBtn({
+    Key? key,
+    required String text,
+    required double fontSize,
+    required Color fill,
+    required Color textColor,
+    required Color border,
+    required VoidCallback onTick,
+    required String semantics,
+  }) {
+    return Semantics(
+      button: true,
+      label: semantics,
+      child: RepeatTap(
+        onTick: onTick,
+        child: DecoratedBox(
+          key: key,
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: border, width: 1),
+          ),
+          child: Center(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: fontSize,
+                fontWeight: fontSize > 16 ? FontWeight.w500 : FontWeight.w800,
+                color: textColor,
+                height: 1,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
 }
 class _CmdSideButton extends StatelessWidget {
   const _CmdSideButton({
