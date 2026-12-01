@@ -2256,15 +2256,27 @@ class _CmdChipState extends State<_CmdChip> {
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      CircleAvatar(
-                                        radius: dense ? 7 : 8,
-                                        backgroundColor: color,
-                                        child: Text(
-                                          playerInitial(widget.hit.owner.name),
-                                          style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: dense ? 8 : 9,
-                                            fontWeight: FontWeight.w900,
+                                      GestureDetector(
+                                        onLongPress: () => showPlayerSheet(
+                                          context,
+                                          widget.controller,
+                                          widget.hit.owner.id,
+                                        ),
+                                        onSecondaryTap: () => showPlayerSheet(
+                                          context,
+                                          widget.controller,
+                                          widget.hit.owner.id,
+                                        ),
+                                        child: CircleAvatar(
+                                          radius: dense ? 7 : 8,
+                                          backgroundColor: color,
+                                          child: Text(
+                                            playerInitial(widget.hit.owner.name),
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: dense ? 8 : 9,
+                                              fontWeight: FontWeight.w900,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -3103,15 +3115,23 @@ class _CmdTick extends StatelessWidget {
               Row(
                 children: [
                   if (showMarks) ...[
-                    CircleAvatar(
-                      radius: 7,
-                      backgroundColor: color,
-                      child: Text(
-                        playerTag(owner.name),
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontSize: 8,
-                          fontWeight: FontWeight.w900,
+                    // Logo colore du commandant : appui long (tactile) ou
+                    // clic droit (PC) = personnalisation des commandants.
+                    GestureDetector(
+                      onLongPress: () =>
+                          showPlayerSheet(context, controller, owner.id),
+                      onSecondaryTap: () =>
+                          showPlayerSheet(context, controller, owner.id),
+                      child: CircleAvatar(
+                        radius: 7,
+                        backgroundColor: color,
+                        child: Text(
+                          playerTag(owner.name),
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 8,
+                            fontWeight: FontWeight.w900,
+                          ),
                         ),
                       ),
                     ),
